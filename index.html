@@ -3,24 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>URBAN-15 | Kapsayıcı Yaya Erişilebilirliği Karar Destek Sistemi</title>
+    <title>URBAN-15 | Gerçek Yol Ağı & Kapsayıcı Erişilebilirlik CBS</title>
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <!-- Google Fonts & FontAwesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
-    
+
     <style>
         :root {
             --bg-base: #090d16;
             --bg-surface: #111827;
-            --bg-card: rgba(17, 24, 39, 0.85);
+            --bg-card: rgba(17, 24, 39, 0.90);
             --border-subtle: rgba(255, 255, 255, 0.08);
-            --border-active: rgba(56, 189, 248, 0.4);
             --primary: #38bdf8;
-            --primary-glow: rgba(56, 189, 248, 0.15);
+            --primary-glow: rgba(56, 189, 248, 0.14);
             --accent: #10b981;
             --warning: #f59e0b;
             --danger: #f43f5e;
@@ -44,41 +43,51 @@
 
         /* Üst Menü */
         header {
-            height: 60px;
-            background: rgba(17, 24, 39, 0.95);
+            height: 58px;
+            background: rgba(17, 24, 39, 0.96);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 0 24px;
+            padding: 0 22px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             z-index: 1000;
         }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+        .brand { display: flex; align-items: center; gap: 10px; }
         .brand-badge {
             background: linear-gradient(135deg, #0284c7, #0369a1);
-            color: white;
+            color: #fff;
             font-size: 11px;
             font-weight: 700;
             padding: 4px 8px;
             border-radius: 6px;
             letter-spacing: 0.05em;
         }
-        .brand-title {
-            font-size: 15px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: #fff;
+        .brand-title { font-size: 15px; font-weight: 700; color: #fff; }
+        .brand-sub { font-size: 12px; color: var(--text-muted); margin-left: 4px; }
+
+        .header-right { display: flex; align-items: center; gap: 12px; }
+        .engine-pill {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 4px 9px;
+            border-radius: 99px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #34d399;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
-        .brand-sub {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-left: 6px;
-            font-weight: 400;
+        .engine-pill.loading {
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.4);
+            color: #fbbf24;
+        }
+        .engine-pill.error {
+            background: rgba(244, 63, 94, 0.14);
+            border-color: rgba(244, 63, 94, 0.4);
+            color: #fb7185;
         }
 
         .city-selector {
@@ -92,13 +101,13 @@
         .city-tab {
             padding: 6px 14px;
             border-radius: 6px;
-            border: none;
+            border: 1px solid transparent;
             background: transparent;
             color: var(--text-muted);
             font-size: 12px;
             font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.2s;
             display: flex;
             align-items: center;
             gap: 6px;
@@ -106,28 +115,28 @@
         .city-tab.active {
             background: #1e293b;
             color: #fff;
+            border-color: rgba(255,255,255,0.1);
             box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-            border: 1px solid rgba(255,255,255,0.08);
         }
 
         /* Ana Alan */
         .workspace {
             display: flex;
             flex: 1;
-            height: calc(100vh - 60px);
+            height: calc(100vh - 58px);
             position: relative;
         }
 
-        /* Sol Kontrol Paneli */
+        /* Sol Panel */
         .panel-left {
-            width: 380px;
+            width: 385px;
             background: var(--bg-surface);
             border-right: 1px solid var(--border-subtle);
             overflow-y: auto;
-            padding: 22px;
+            padding: 16px;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 13px;
             z-index: 10;
         }
         .panel-left::-webkit-scrollbar { width: 5px; }
@@ -137,87 +146,111 @@
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: 12px;
-            padding: 16px;
+            padding: 14px;
         }
         .card-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
+            margin-bottom: 11px;
         }
         .card-title {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: var(--text-muted);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
         }
 
         /* Biyometrik Form */
-        .input-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .form-group label {
-            font-size: 11px;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
+        .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .form-group { display: flex; flex-direction: column; gap: 5px; }
+        .form-group label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
         .form-control {
             background: #090d16;
             border: 1px solid var(--border-subtle);
             color: #fff;
-            padding: 8px 10px;
+            padding: 7px 10px;
             border-radius: 6px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-family: var(--font-mono);
             outline: none;
             transition: 0.2s;
         }
-        .form-control:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 2px var(--primary-glow);
-        }
-        select.form-control {
-            cursor: pointer;
-            font-family: var(--font-sans);
-        }
+        .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-glow); }
+        select.form-control { cursor: pointer; font-family: var(--font-sans); }
 
-        /* Hareket Kısıtı Seçici */
-        .mobility-options {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-            margin-top: 10px;
-        }
+        /* Hareket Durumu */
+        .mobility-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .mobility-btn {
             background: #090d16;
             border: 1px solid var(--border-subtle);
             border-radius: 8px;
-            padding: 10px 8px;
+            padding: 9px 8px;
             color: var(--text-muted);
             cursor: pointer;
             text-align: left;
-            transition: all 0.2s;
+            transition: 0.2s;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 3px;
         }
-        .mobility-btn i { font-size: 14px; color: var(--primary); }
+        .mobility-btn i { font-size: 13px; color: var(--primary); }
         .mobility-btn span { font-size: 12px; font-weight: 600; color: #fff; }
         .mobility-btn small { font-size: 10px; color: var(--text-muted); line-height: 1.2; }
-        .mobility-btn.active {
-            background: var(--primary-glow);
-            border-color: var(--primary);
+        .mobility-btn.active { background: var(--primary-glow); border-color: var(--primary); }
+
+        /* Kategori Filtreleri */
+        .filter-actions { display: flex; gap: 8px; }
+        .link-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 11px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .link-btn:hover { text-decoration: underline; }
+
+        .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+        .cat-chip {
+            background: #090d16;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: 0.18s;
+            opacity: 0.45;
+            user-select: none;
+        }
+        .cat-chip.active {
+            opacity: 1;
+            border-color: var(--chip-color, var(--primary));
+            background: rgba(255, 255, 255, 0.04);
+        }
+        .cat-chip-left {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+        .cat-chip-left i { font-size: 12px; width: 15px; text-align: center; }
+        .cat-count {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 1px 6px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.08);
+            color: #cbd5e1;
         }
 
         /* Süre Butonları */
@@ -231,7 +264,7 @@
         }
         .time-pill {
             flex: 1;
-            padding: 7px 0;
+            padding: 6px 0;
             text-align: center;
             background: transparent;
             border: none;
@@ -248,36 +281,50 @@
             box-shadow: 0 2px 4px rgba(0,0,0,0.4);
         }
 
-        /* Fizyolojik Telemetri Kartı */
+        /* Telemetri */
         .telemetry-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 7px 0;
+            padding: 6px 0;
             border-bottom: 1px solid rgba(255,255,255,0.04);
             font-size: 12px;
         }
         .telemetry-row:last-child { border-bottom: none; }
-        .telemetry-val {
-            font-family: var(--font-mono);
-            font-weight: 600;
-            color: #fff;
-        }
+        .telemetry-val { font-family: var(--font-mono); font-weight: 600; color: #fff; }
 
         /* Harita */
-        #map {
-            flex: 1;
-            height: 100%;
-            background: #06090e;
+        #map { flex: 1; height: 100%; background: #0b1120; }
+
+        /* Özel Harita İkonları */
+        .custom-poi-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 11px;
+            box-shadow: 0 2px 7px rgba(0,0,0,0.5);
+            border: 2px solid #fff;
+        }
+        .custom-poi-icon.outside {
+            opacity: 0.42;
+            filter: grayscale(70%);
+            border-color: rgba(255,255,255,0.6);
+        }
+        .custom-poi-icon.blocked {
+            opacity: 0.78;
+            border-color: #f43f5e;
+            box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.55);
         }
 
-        /* Sağ Veri Paneli */
+        /* Sağ Analiz Paneli */
         .panel-right {
             position: absolute;
-            top: 20px;
-            right: 20px;
-            width: 320px;
-            max-height: calc(100vh - 100px);
+            top: 16px;
+            right: 16px;
+            width: 345px;
+            max-height: calc(100vh - 96px);
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -287,114 +334,225 @@
         .panel-right > * { pointer-events: auto; }
 
         .stat-banner {
-            background: rgba(17, 24, 39, 0.92);
+            background: rgba(17, 24, 39, 0.93);
             backdrop-filter: blur(14px);
             border: 1px solid var(--border-subtle);
             border-radius: 12px;
-            padding: 16px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+            padding: 15px;
+            box-shadow: 0 10px 32px rgba(0,0,0,0.55);
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 104px);
         }
         .stat-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-top: 10px;
+            gap: 9px;
+            margin-top: 9px;
         }
         .stat-box {
             background: #090d16;
-            padding: 10px;
+            padding: 9px 10px;
             border-radius: 8px;
-            border: 1px solid rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.05);
         }
         .stat-box-title { font-size: 10px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
-        .stat-box-val { font-size: 16px; font-weight: 700; color: var(--primary); font-family: var(--font-mono); margin-top: 4px; }
+        .stat-box-val { font-size: 15px; font-weight: 700; color: var(--primary); font-family: var(--font-mono); margin-top: 3px; }
 
         /* Donatı Listesi */
+        .list-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px;
+            margin-bottom: 8px;
+        }
+        .only-reachable-toggle {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
         .poi-scroll {
-            max-height: 260px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
             gap: 6px;
-            margin-top: 10px;
+            flex: 1;
+            min-height: 120px;
+            max-height: 330px;
+            padding-right: 3px;
         }
         .poi-scroll::-webkit-scrollbar { width: 4px; }
-        .poi-scroll::-webkit-scrollbar-thumb { background: #334155; }
+        .poi-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
         .poi-card {
             background: #090d16;
             border: 1px solid rgba(255,255,255,0.05);
-            padding: 10px 12px;
+            padding: 9px 11px;
             border-radius: 8px;
             cursor: pointer;
             transition: 0.15s;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
         }
-        .poi-card:hover {
-            border-color: var(--primary);
-            background: rgba(56, 189, 248, 0.05);
-        }
-        .poi-name { font-size: 12px; font-weight: 600; color: #fff; }
-        .poi-dist { font-size: 11px; font-family: var(--font-mono); color: var(--primary); }
-
-        /* Harita Bilgi Rozeti */
-        .map-legend {
-            position: absolute;
-            bottom: 24px;
-            right: 24px;
-            background: rgba(17, 24, 39, 0.9);
-            backdrop-filter: blur(8px);
-            border: 1px solid var(--border-subtle);
-            padding: 10px 14px;
-            border-radius: 8px;
-            font-size: 11px;
-            color: var(--text-muted);
-            z-index: 500;
+        .poi-card:hover { border-color: var(--primary); background: rgba(56, 189, 248, 0.06); }
+        .poi-card.selected { border-color: var(--primary); background: rgba(56, 189, 248, 0.12); }
+        .poi-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+        .poi-badge-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
             display: flex;
             align-items: center;
-            gap: 14px;
+            justify-content: center;
+            font-size: 11px;
+            color: #fff;
+            flex-shrink: 0;
         }
-        .legend-item { display: flex; align-items: center; gap: 6px; }
-        .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+        .poi-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 175px;
+        }
+        .poi-meta { font-size: 10px; display: flex; gap: 5px; align-items: center; margin-top: 2px; }
+        .poi-right { text-align: right; flex-shrink: 0; }
+        .poi-time { font-size: 11.5px; font-family: var(--font-mono); font-weight: 600; color: var(--primary); }
+        .poi-dist { font-size: 10px; font-family: var(--font-mono); color: var(--text-muted); }
+
+        /* Alt Rota Kartı & Lejant */
+        .route-card {
+            position: absolute;
+            bottom: 20px;
+            left: 445px;
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 10px;
+            padding: 12px 15px;
+            z-index: 500;
+            min-width: 310px;
+            max-width: 440px;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.55);
+            display: none;
+        }
+        .route-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .route-card-title { font-size: 12.5px; font-weight: 700; color: #fff; }
+        .route-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .route-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        .rm-item {
+            background: #090d16;
+            padding: 6px 8px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .rm-label { font-size: 9.5px; color: var(--text-muted); text-transform: uppercase; }
+        .rm-val { font-size: 12px; font-family: var(--font-mono); font-weight: 700; color: var(--primary); margin-top: 2px; }
+
+        .map-legend {
+            position: absolute;
+            bottom: 20px;
+            right: 16px;
+            background: rgba(17, 24, 39, 0.92);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-subtle);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 10.5px;
+            color: var(--text-muted);
+            z-index: 450;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .legend-item { display: flex; align-items: center; gap: 5px; }
+        .legend-line { width: 14px; height: 3px; border-radius: 2px; }
+
+        /* Hata / Yükleme Uyarısı */
+        #cors-banner {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #7f1d1d;
+            border: 1px solid #f43f5e;
+            color: #ffe4e6;
+            padding: 12px 18px;
+            border-radius: 10px;
+            z-index: 2000;
+            font-size: 12.5px;
+            max-width: 540px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+        }
     </style>
 </head>
 <body>
+
+<div id="cors-banner"></div>
 
 <header>
     <div class="brand">
         <span class="brand-badge">URBAN-15</span>
         <span class="brand-title">Kapsayıcı Kent Erişilebilirlik Modeli</span>
-        <span class="brand-sub">| Fizyolojik ve Eğim Odaklı CBS</span>
+        <span class="brand-sub">| Gerçek Sokak Ağı & Eğimli Dijkstra</span>
     </div>
 
-    <div class="city-selector">
-        <button class="city-tab active" onclick="switchLocation('besiktas', this)">
-            <i class="fa-solid fa-map-pin"></i> İstanbul (Beşiktaş)
-        </button>
-        <button class="city-tab" onclick="switchLocation('sf', this)">
-            <i class="fa-solid fa-mountain-city"></i> San Francisco (Nob Hill)
-        </button>
+    <div class="header-right">
+        <div class="engine-pill loading" id="engine-status">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+            <span>Yol Ağı Yükleniyor...</span>
+        </div>
+        <div class="city-selector">
+            <button class="city-tab active" onclick="switchLocation('besiktas', this)">
+                <i class="fa-solid fa-map-pin"></i> İstanbul (Beşiktaş)
+            </button>
+            <button class="city-tab" onclick="switchLocation('sf', this)">
+                <i class="fa-solid fa-mountain-city"></i> San Francisco (Nob Hill)
+            </button>
+        </div>
     </div>
 </header>
 
 <div class="workspace">
     <!-- Sol Kontrol Paneli -->
     <aside class="panel-left">
-        <!-- Bireysel Parametreler -->
+        <!-- 1. Bireysel Fizyoloji -->
         <div class="card">
             <div class="card-header">
                 <span class="card-title"><i class="fa-solid fa-user"></i> 1. Bireysel Fizyoloji</span>
                 <span id="bmi-badge" style="font-size:11px; font-family:var(--font-mono); color:var(--accent);">BMI: 22.5</span>
             </div>
-            
             <div class="input-grid">
                 <div class="form-group">
                     <label>Yaş</label>
-                    <input type="number" id="inp-age" class="form-control" value="24" min="5" max="95" oninput="calculatePhysiology()">
+                    <input type="number" id="inp-age" class="form-control" value="24" min="6" max="95" oninput="calculatePhysiology()">
                 </div>
                 <div class="form-group">
-                    <label>Cinsiyet / Profil</label>
+                    <label>Cinsiyet</label>
                     <select id="inp-gender" class="form-control" onchange="calculatePhysiology()">
                         <option value="male">Erkek</option>
                         <option value="female">Kadın</option>
@@ -406,11 +564,10 @@
                 </div>
                 <div class="form-group">
                     <label>Kilo (kg)</label>
-                    <input type="number" id="inp-weight" class="form-control" value="69" min="30" max="180" oninput="calculatePhysiology()">
+                    <input type="number" id="inp-weight" class="form-control" value="69" min="25" max="180" oninput="calculatePhysiology()">
                 </div>
             </div>
-
-            <div class="form-group" style="margin-top: 12px;">
+            <div class="form-group" style="margin-top: 10px;">
                 <label>Fiziksel Aktivite Düzeyi</label>
                 <select id="inp-activity" class="form-control" onchange="calculatePhysiology()">
                     <option value="sedentary">Hareketsiz / Düşük Efor (Sedanter)</option>
@@ -420,7 +577,7 @@
             </div>
         </div>
 
-        <!-- Hareket Kısıtı / Özel Durum -->
+        <!-- 2. Hareket Durumu -->
         <div class="card">
             <div class="card-header">
                 <span class="card-title"><i class="fa-solid fa-wheelchair"></i> 2. Hareket Durumu & Kısıt</span>
@@ -429,31 +586,44 @@
                 <button class="mobility-btn active" onclick="setCondition('standard', this)">
                     <i class="fa-solid fa-person-walking"></i>
                     <span>Engelsiz / Serbest</span>
-                    <small>Merdiven ve rampaları kullanabilir</small>
+                    <small>Merdiven ve dik yokuşlara girebilir</small>
                 </button>
                 <button class="mobility-btn" onclick="setCondition('stroller', this)">
                     <i class="fa-solid fa-baby-carriage"></i>
                     <span>Pusetli / Hamile</span>
-                    <small>Merdivensiz, düşük eğimli rotalar</small>
+                    <small>Merdivenler kapalı, yokuş cezalı</small>
                 </button>
                 <button class="mobility-btn" onclick="setCondition('cane', this)">
                     <i class="fa-solid fa-person-cane"></i>
-                    <span>Baston / Yürüteç</span>
-                    <small>Yüksek eğim hassasiyeti, sık dinlenme</small>
+                    <span>Baston / Yaşlı</span>
+                    <small>Merdivensiz, yüksek eğim hassasiyeti</small>
                 </button>
                 <button class="mobility-btn" onclick="setCondition('blind', this)">
                     <i class="fa-solid fa-person-walking-with-cane"></i>
                     <span>Görme Engelli</span>
-                    <small>Kılavuz iz ve sinyalizasyon öncelikli</small>
+                    <small>Kılavuz izli (tactile) yol önceliği</small>
                 </button>
             </div>
         </div>
 
-        <!-- Zaman Hedefi -->
+        <!-- 3. Hedef Donatı Seçimi -->
         <div class="card">
             <div class="card-header">
-                <span class="card-title"><i class="fa-solid fa-clock"></i> 3. Hedef Süre</span>
-                <span id="target-time-label" style="font-family:var(--font-mono); color:var(--primary); font-weight:600; font-size:13px;">15 Dk</span>
+                <span class="card-title"><i class="fa-solid fa-sliders"></i> 3. Hedef Donatı Seçimi</span>
+                <div class="filter-actions">
+                    <button class="link-btn" onclick="toggleAllCategories(true)">Tümü</button>
+                    <span style="color:#475569;">|</span>
+                    <button class="link-btn" onclick="toggleAllCategories(false)">Temizle</button>
+                </div>
+            </div>
+            <div class="cat-grid" id="category-filters"></div>
+        </div>
+
+        <!-- 4. Hedef Süre -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title"><i class="fa-solid fa-clock"></i> 4. Yürüme Süresi</span>
+                <span id="target-time-label" style="font-family:var(--font-mono); color:var(--primary); font-weight:600; font-size:12.5px;">15 Dk</span>
             </div>
             <div class="time-pill-group">
                 <button class="time-pill" onclick="setTime(5, this)">5 dk</button>
@@ -463,162 +633,292 @@
             </div>
         </div>
 
-        <!-- Hesaplanan Telemetri & Tobler Modeli -->
+        <!-- Biyomekanik & Topoğrafik Telemetri -->
         <div class="card">
             <div class="card-header">
-                <span class="card-title"><i class="fa-solid fa-microchip"></i> Biyomekanik Çıktılar</span>
-                <span style="font-size:10px; color:var(--text-muted);">Knoblauch & Tobler</span>
+                <span class="card-title"><i class="fa-solid fa-microchip"></i> Ağ & Biyomekanik Telemetri</span>
+                <span style="font-size:10px; color:var(--text-muted);">Dijkstra + Tobler</span>
             </div>
             <div class="telemetry-row">
                 <span style="color:var(--text-muted);">Baz Düz Yol Hızı</span>
-                <span class="telemetry-val" id="tele-base-speed">4.82 km/sa</span>
+                <span class="telemetry-val" id="tele-base-speed">4.86 km/sa</span>
             </div>
             <div class="telemetry-row">
-                <span style="color:var(--text-muted);">Ortalama Arazi Eğimi</span>
-                <span class="telemetry-val" id="tele-slope" style="color:var(--warning);">%8.4 (Yokuş)</span>
+                <span style="color:var(--text-muted);">Başlangıç Noktası Rakımı</span>
+                <span class="telemetry-val" id="tele-elev" style="color:var(--warning);">— m</span>
             </div>
             <div class="telemetry-row">
-                <span style="color:var(--text-muted);">Topoğrafik Efektif Hız</span>
-                <span class="telemetry-val" id="tele-eff-speed" style="color:var(--primary);">3.41 km/sa</span>
+                <span style="color:var(--text-muted);">Erişilen Ağ Ort. Eğimi</span>
+                <span class="telemetry-val" id="tele-avg-grade" style="color:var(--primary);">—</span>
             </div>
             <div class="telemetry-row">
-                <span style="color:var(--text-muted);">Tahmini Enerji Tüketimi</span>
-                <span class="telemetry-val" id="tele-calories">68 kcal</span>
+                <span style="color:var(--text-muted);">Merdiven Engeli Durumu</span>
+                <span class="telemetry-val" id="tele-steps-status" style="color:var(--accent);">Açık</span>
+            </div>
+            <div class="telemetry-row">
+                <span style="color:var(--text-muted);">Tahmini Enerji (15 dk)</span>
+                <span class="telemetry-val" id="tele-calories">— kcal</span>
             </div>
         </div>
     </aside>
 
-    <!-- Harita Ekranı -->
+    <!-- Harita -->
     <main id="map"></main>
 
-    <!-- Sağ Veri Paneli -->
+    <!-- Seçili Rota Özet Kartı -->
+    <div class="route-card" id="route-card">
+        <div class="route-card-top">
+            <div>
+                <div style="font-size:10px; color:var(--primary); font-weight:700; text-transform:uppercase;" id="rc-cat">GERÇEK DİJKSTRA ROTASI</div>
+                <div class="route-card-title" id="rc-name">—</div>
+            </div>
+            <button class="route-close" onclick="clearSelectedRoute()" title="Rotayı Kapat"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="route-metrics">
+            <div class="rm-item">
+                <div class="rm-label">Yol Mesafesi</div>
+                <div class="rm-val" id="rc-dist">—</div>
+            </div>
+            <div class="rm-item">
+                <div class="rm-label">Gerçek Süre</div>
+                <div class="rm-val" id="rc-time">—</div>
+            </div>
+            <div class="rm-item">
+                <div class="rm-label">Tırmanış</div>
+                <div class="rm-val" id="rc-climb" style="color:#f59e0b;">—</div>
+            </div>
+            <div class="rm-item">
+                <div class="rm-label">Maks. Eğim</div>
+                <div class="rm-val" id="rc-slope" style="color:#f43f5e;">—</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sağ Analiz Paneli -->
     <div class="panel-right">
         <div class="stat-banner">
-            <span class="card-title"><i class="fa-solid fa-chart-pie"></i> Erişilebilirlik Analitiği</span>
+            <span class="card-title"><i class="fa-solid fa-chart-pie"></i> Gerçek Ağ Erişilebilirlik Özeti</span>
             <div class="stat-grid">
                 <div class="stat-box">
-                    <div class="stat-box-title">Erişilen Alan</div>
-                    <div class="stat-box-val" id="stat-area">0.98 km²</div>
+                    <div class="stat-box-title">İzokron Alanı</div>
+                    <div class="stat-box-val" id="stat-area">— km²</div>
                 </div>
                 <div class="stat-box">
-                    <div class="stat-box-title">Efektif Yarıçap</div>
-                    <div class="stat-box-val" id="stat-radius">852 m</div>
+                    <div class="stat-box-title">Erişilen Sokak Ağı</div>
+                    <div class="stat-box-val" id="stat-street-km">— km</div>
                 </div>
             </div>
             <div class="stat-grid">
                 <div class="stat-box">
-                    <div class="stat-box-title">Erişilen Parklar</div>
-                    <div class="stat-box-val" id="stat-parks-count" style="color:var(--accent);">6 Adet</div>
+                    <div class="stat-box-title">Erişilen Donatı</div>
+                    <div class="stat-box-val" id="stat-poi-count" style="color:var(--accent);">0 / 0</div>
                 </div>
                 <div class="stat-box">
                     <div class="stat-box-title">Kentsel Adalet Skoru</div>
-                    <div class="stat-box-val" id="stat-equity-score">%74</div>
+                    <div class="stat-box-val" id="stat-equity-score">%0</div>
                 </div>
             </div>
 
-            <div style="margin-top:14px;">
-                <span class="card-title" style="font-size:11px;"><i class="fa-solid fa-tree"></i> 15 Dk Menzilindeki Kamusal Alanlar</span>
-                <div class="poi-scroll" id="poi-container"></div>
+            <div class="list-header-row">
+                <span class="card-title" style="font-size:10.5px;"><i class="fa-solid fa-route"></i> Donatılar (Rota İçin Tıkla)</span>
+                <label class="only-reachable-toggle">
+                    <input type="checkbox" id="chk-only-reachable" onchange="renderCurrentAnalysis()"> Sadece Erişilebilir
+                </label>
             </div>
+            <div class="poi-scroll" id="poi-container"></div>
         </div>
     </div>
 
-    <!-- Lejant -->
+    <!-- Harita Lejantı -->
     <div class="map-legend">
-        <div class="legend-item">
-            <div class="legend-dot" style="background:var(--primary);"></div>
-            <span>Hesaplanan İzokron (Menzil)</span>
-        </div>
-        <div class="legend-item">
-            <div class="legend-dot" style="background:var(--accent);"></div>
-            <span>Kentsel Park / Kamusal Alan</span>
-        </div>
-        <div class="legend-item">
-            <div class="legend-dot" style="background:#ef4444;"></div>
-            <span>Başlangıç (Ev)</span>
-        </div>
+        <div class="legend-item"><div class="legend-line" style="background:#22d3ee;"></div><span>0–5 dk</span></div>
+        <div class="legend-item"><div class="legend-line" style="background:#38bdf8;"></div><span>5–10 dk</span></div>
+        <div class="legend-item"><div class="legend-line" style="background:#3b82f6;"></div><span>10–15+ dk</span></div>
+        <div class="legend-item"><div class="legend-line" style="background:#f43f5e;"></div><span>Merdiven Bariyeri</span></div>
     </div>
 </div>
 
-<!-- Leaflet JS -->
+<!-- Leaflet & Turf.js (Gerçek Concave Hull & Alan Hesabı) -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
 
 <script>
     /* =====================================================================
-       1. ENTEGRE EDİLMİŞ ŞEHİR & GEOJSON DONATI VERİLERİ (OSM Verisinden)
+       1. KATEGORİLER VE GERÇEK DONATI (POI) VERİ TABANI
        ===================================================================== */
-    const cityDatabase = {
+    const categories = {
+        pharmacy: { label: "Eczane",          icon: "fa-pills",           color: "#f43f5e" },
+        hospital: { label: "Hastane / ASM",   icon: "fa-hospital",        color: "#3b82f6" },
+        food:     { label: "Restoran & Kafe", icon: "fa-utensils",        color: "#f59e0b" },
+        park:     { label: "Park / Alan",     icon: "fa-tree",            color: "#10b981" },
+        market:   { label: "Market & Fırın",  icon: "fa-basket-shopping", color: "#a855f7" },
+        transit:  { label: "Ulaşım / Durak",  icon: "fa-train-subway",    color: "#06b6d4" }
+    };
+
+    let activeCategories = new Set(Object.keys(categories));
+
+    const cityConfig = {
         besiktas: {
-            name: "İstanbul (Beşiktaş - Nişantaşı)",
-            center: [41.0450, 29.0020],
-            avgSlope: 8.5, // %8.5 Beşiktaş yokuşları
-            features: [
-                { name: "Taksim Gezi Parkı", coords: [41.0385, 28.9868], area: "38.000 m²", stairRisk: false },
-                { name: "Abbasağa Parkı", coords: [41.0465, 29.0063], area: "14.500 m²", stairRisk: true },
-                { name: "Ihlamur Kasırları", coords: [41.0510, 29.0015], area: "24.000 m²", stairRisk: false },
-                { name: "Maçka Demokrasi Parkı", coords: [41.0445, 28.9935], area: "156.000 m²", stairRisk: true },
-                { name: "Dünya Barış Parkı", coords: [41.0502, 29.0030], area: "3.200 m²", stairRisk: true },
-                { name: "Cihangir Parkı", coords: [41.0318, 28.9858], area: "4.100 m²", stairRisk: true },
-                { name: "Fındıklı Parkı", coords: [41.0315, 28.9908], area: "8.500 m²", stairRisk: false },
-                { name: "İnönü Parkı", coords: [41.0418, 28.9968], area: "5.400 m²", stairRisk: false },
-                { name: "Dolmabahçe Sarayı Bahçesi", coords: [41.0390, 28.9995], area: "64.000 m²", stairRisk: false },
-                { name: "Şairler Sofrası Parkı", coords: [41.0418, 29.0008], area: "3.800 m²", stairRisk: true },
-                { name: "Dikilitaş Parkı", coords: [41.0560, 29.0045], area: "2.800 m²", stairRisk: false },
-                { name: "Çetin Emeç Parkı", coords: [41.0528, 29.0042], area: "5.100 m²", stairRisk: true }
+            name: "İstanbul (Beşiktaş)",
+            graphFile: "besiktas_graph.json",
+            center: [41.0442, 29.0038],
+            pois: [
+                // Eczaneler
+                { name: "Beşiktaş Merkez Eczanesi",   cat: "pharmacy", coords: [41.0427, 29.0056], detail: "Köyiçi Çarşı" },
+                { name: "Çarşı Eczanesi",             cat: "pharmacy", coords: [41.0436, 29.0046], detail: "Sinanpaşa" },
+                { name: "Akaretler Eczanesi",         cat: "pharmacy", coords: [41.0412, 29.0018], detail: "Süleyman Seba Cd." },
+                { name: "Ihlamur Eczanesi",           cat: "pharmacy", coords: [41.0472, 29.0032], detail: "Ihlamurdere Cd." },
+                { name: "Abbasağa Eczanesi",          cat: "pharmacy", coords: [41.0468, 29.0050], detail: "Abbasağa Mh." },
+                { name: "Maçka Eczanesi",             cat: "pharmacy", coords: [41.0462, 28.9958], detail: "Vişnezade / Maçka" },
+                { name: "Fulya Eczanesi",             cat: "pharmacy", coords: [41.0525, 29.0005], detail: "Hakkı Yeten Cd." },
+                // Hastane / ASM
+                { name: "Sait Çiftçi Devlet Hastanesi", cat: "hospital", coords: [41.0492, 29.0076], detail: "Barbaros Bulvarı" },
+                { name: "Acıbadem Fulya Hastanesi",     cat: "hospital", coords: [41.0536, 28.9995], detail: "Fulya / Dikilitaş" },
+                { name: "Amerikan Hastanesi",           cat: "hospital", coords: [41.0513, 28.9929], detail: "Nişantaşı" },
+                { name: "Vişnezade Aile Sağlığı Mrk.",  cat: "hospital", coords: [41.0428, 29.0016], detail: "Aile Hekimliği" },
+                { name: "Sinanpaşa Aile Sağlığı Mrk.",  cat: "hospital", coords: [41.0446, 29.0059], detail: "Aile Hekimliği" },
+                // Restoran & Kafe
+                { name: "Beşiktaş Kahvaltıcılar Sokağı", cat: "food", coords: [41.0439, 29.0049], detail: "Çelebioğlu Sk." },
+                { name: "Balkan Lokantası (Beşiktaş)",   cat: "food", coords: [41.0434, 29.0058], detail: "Ev Yemekleri" },
+                { name: "Karadeniz Döner (Asım Usta)",   cat: "food", coords: [41.0429, 29.0052], detail: "Mumcu Bakkal Sk." },
+                { name: "Akaretler Kafe & Bistro Hattı", cat: "food", coords: [41.0405, 29.0012], detail: "Restoran & Kafe" },
+                { name: "Ihlamurdere Esnaf Lokantası",   cat: "food", coords: [41.0482, 29.0028], detail: "Türk Mutfağı" },
+                { name: "Maçka Kafe & Fırın",            cat: "food", coords: [41.0475, 28.9948], detail: "Kafe & Pastane" },
+                // Market & Fırın
+                { name: "Beşiktaş Balık Pazarı & Manav", cat: "market", coords: [41.0431, 29.0054], detail: "Taze Gıda Pazarı" },
+                { name: "Migros Jet (Barbaros)",         cat: "market", coords: [41.0448, 29.0072], detail: "Süpermarket" },
+                { name: "CarrefourSA (Ihlamurdere)",     cat: "market", coords: [41.0462, 29.0035], detail: "Market" },
+                { name: "Tarihi Beşiktaş Fırını",        cat: "market", coords: [41.0435, 29.0041], detail: "Fırın & Unlu Mam." },
+                { name: "Macrocenter (Akaretler)",       cat: "market", coords: [41.0410, 29.0005], detail: "Süpermarket" },
+                // Ulaşım
+                { name: "Beşiktaş Vapur İskelesi",       cat: "transit", coords: [41.0408, 29.0069], detail: "Şehir Hatları" },
+                { name: "Beşiktaş Meydan İETT",          cat: "transit", coords: [41.0422, 29.0072], detail: "Ana Otobüs Durağı" },
+                { name: "Yıldız Metro İstasyonu (M7)",   cat: "transit", coords: [41.0518, 29.0082], detail: "Asansörlü Metro" },
+                { name: "Maçka Teleferik Durağı",        cat: "transit", coords: [41.0440, 28.9922], detail: "TF1 Hattı" },
+                // Parklar
+                { name: "Abbasağa Parkı",                cat: "park", coords: [41.0465, 29.0063], detail: "14.500 m² Park" },
+                { name: "Şairler Sofrası Parkı",         cat: "park", coords: [41.0418, 29.0008], detail: "Vişnezade" },
+                { name: "Maçka Demokrasi Parkı",         cat: "park", coords: [41.0445, 28.9935], detail: "156.000 m² Park" },
+                { name: "Ihlamur Kasırları Parkı",       cat: "park", coords: [41.0510, 29.0015], detail: "24.000 m² Bahçe" },
+                { name: "Dünya Barış Parkı",             cat: "park", coords: [41.0502, 29.0030], detail: "Mahalle Parkı" },
+                { name: "İnönü Parkı",                   cat: "park", coords: [41.0418, 28.9968], detail: "Vişnezade" },
+                { name: "Dolmabahçe Sarayı Bahçesi",     cat: "park", coords: [41.0390, 28.9995], detail: "Sahil Parkı" },
+                { name: "Çetin Emeç Parkı",              cat: "park", coords: [41.0528, 29.0042], detail: "Dikilitaş" },
+                { name: "Taksim Gezi Parkı",             cat: "park", coords: [41.0385, 28.9868], detail: "38.000 m² Park" }
             ]
         },
         sf: {
-            name: "San Francisco (Nob Hill & Çevresi)",
+            name: "San Francisco (Nob Hill)",
+            graphFile: "sf_graph.json",
             center: [37.7925, -122.4145],
-            avgSlope: 13.2, // %13.2 Nob Hill yokuşları
-            features: [
-                { name: "Huntington Park", coords: [37.7922, -122.4121], area: "9.200 m²", stairRisk: false },
-                { name: "Ina Coolbrith Park", coords: [37.7981, -122.4132], area: "3.400 m²", stairRisk: true },
-                { name: "Washington Square Park", coords: [37.8008, -122.4101], area: "18.000 m²", stairRisk: false },
-                { name: "Union Square", coords: [37.7878, -122.4075], area: "10.500 m²", stairRisk: false },
-                { name: "Yerba Buena Gardens", coords: [37.7848, -122.4022], area: "22.000 m²", stairRisk: false },
-                { name: "Alta Plaza Park", coords: [37.7910, -122.4375], area: "48.000 m²", stairRisk: true },
-                { name: "Lafayette Park", coords: [37.7915, -122.4275], area: "42.000 m²", stairRisk: true },
-                { name: "Duboce Park", coords: [37.7695, -122.4335], area: "19.000 m²", stairRisk: false },
-                { name: "Mission Dolores Park", coords: [37.7598, -122.4270], area: "58.000 m²", stairRisk: true }
+            pois: [
+                // Pharmacies
+                { name: "CVS Pharmacy (Hyde St)",       cat: "pharmacy", coords: [37.7903, -122.4164], detail: "24/7 Pharmacy" },
+                { name: "Walgreens (Polk St)",          cat: "pharmacy", coords: [37.7912, -122.4208], detail: "Polk Gulch" },
+                { name: "Walgreens (Stockton St)",      cat: "pharmacy", coords: [37.7939, -122.4078], detail: "Chinatown" },
+                { name: "Tin Wah Pharmacy",             cat: "pharmacy", coords: [37.7953, -122.4085], detail: "Local Pharmacy" },
+                { name: "Walgreens (Powell St)",        cat: "pharmacy", coords: [37.7866, -122.4082], detail: "Union Square" },
+                // Hospitals
+                { name: "Saint Francis Memorial Hosp.", cat: "hospital", coords: [37.7895, -122.4167], detail: "Emergency & Clinic" },
+                { name: "Chinese Hospital",             cat: "hospital", coords: [37.7955, -122.4084], detail: "Jackson St" },
+                { name: "North East Medical Services",  cat: "hospital", coords: [37.7950, -122.4076], detail: "Community Clinic" },
+                { name: "Sutter Health Van Ness",       cat: "hospital", coords: [37.7858, -122.4222], detail: "Medical Center" },
+                // Food
+                { name: "Nob Hill Cafe",                cat: "food", coords: [37.7932, -122.4126], detail: "Italian Restaurant" },
+                { name: "Swan Oyster Depot",            cat: "food", coords: [37.7908, -122.4206], detail: "Historic Seafood" },
+                { name: "House of Prime Rib",           cat: "food", coords: [37.7934, -122.4225], detail: "Van Ness Ave" },
+                { name: "Bob's Donuts & Pastry",        cat: "food", coords: [37.7918, -122.4211], detail: "24/7 Bakery & Cafe" },
+                { name: "Z & Y Restaurant",             cat: "food", coords: [37.7959, -122.4061], detail: "Sichuan Cuisine" },
+                { name: "Blue Bottle Coffee",           cat: "food", coords: [37.7872, -122.4055], detail: "Specialty Coffee" },
+                // Markets
+                { name: "Trader Joe's (Nob Hill)",      cat: "market", coords: [37.7905, -122.4168], detail: "Hyde & California" },
+                { name: "Le Beau Market",               cat: "market", coords: [37.7935, -122.4148], detail: "Neighborhood Grocery" },
+                { name: "Whole Foods Market",           cat: "market", coords: [37.7901, -122.4235], detail: "Franklin & California" },
+                { name: "Stockton St Produce Market",   cat: "market", coords: [37.7945, -122.4079], detail: "Fresh Market" },
+                // Transit
+                { name: "California & Mason Cable Car", cat: "transit", coords: [37.7915, -122.4109], detail: "Cable Car Line" },
+                { name: "Chinatown - Rose Pak Station", cat: "transit", coords: [37.7948, -122.4076], detail: "T-Third Metro" },
+                { name: "Van Ness BRT Station",         cat: "transit", coords: [37.7906, -122.4224], detail: "Rapid Bus Corridor" },
+                { name: "Powell St BART / Muni",        cat: "transit", coords: [37.7844, -122.4079], detail: "Regional Rail" },
+                // Parks
+                { name: "Huntington Park",              cat: "park", coords: [37.7922, -122.4121], detail: "9.200 m² Hilltop Park" },
+                { name: "Ina Coolbrith Park",           cat: "park", coords: [37.7981, -122.4132], detail: "Steep Stair Park" },
+                { name: "Helen Wills Park",             cat: "park", coords: [37.7957, -122.4206], detail: "Community Park" },
+                { name: "Willie Woo Woo Wong Park",     cat: "park", coords: [37.7935, -122.4071], detail: "Chinatown Park" },
+                { name: "Saint Mary's Square",          cat: "park", coords: [37.7920, -122.4050], detail: "Public Plaza" },
+                { name: "Washington Square Park",       cat: "park", coords: [37.8008, -122.4101], detail: "North Beach" },
+                { name: "Union Square",                 cat: "park", coords: [37.7878, -122.4075], detail: "Central Plaza" },
+                { name: "Lafayette Park",               cat: "park", coords: [37.7915, -122.4275], detail: "42.000 m² Park" }
             ]
         }
     };
 
     /* =====================================================================
-       2. SİSTEM DURUMU (STATE)
+       2. HIZLI BINARY MIN-HEAP (GERÇEK DİJKSTRA MOTORU İÇİN)
        ===================================================================== */
-    let currentCityKey = 'besiktas';
-    let currentCenter = cityDatabase.besiktas.center;
-    let targetMinutes = 15;
-    let mobilityCondition = 'standard';
-    
-    let baseSpeed = 4.8;
-    let effectiveSpeed = 3.4;
-    let effectiveRadius = 850;
+    class MinHeap {
+        constructor() { this.data = []; }
+        size() { return this.data.length; }
+        push(node, cost) {
+            const d = this.data;
+            d.push([cost, node]);
+            let i = d.length - 1;
+            while (i > 0) {
+                const p = (i - 1) >> 1;
+                if (d[p][0] <= d[i][0]) break;
+                const tmp = d[p]; d[p] = d[i]; d[i] = tmp;
+                i = p;
+            }
+        }
+        pop() {
+            const d = this.data;
+            const top = d[0];
+            const last = d.pop();
+            if (d.length > 0) {
+                d[0] = last;
+                let i = 0, n = d.length;
+                while (true) {
+                    let l = (i << 1) + 1, r = l + 1, s = i;
+                    if (l < n && d[l][0] < d[s][0]) s = l;
+                    if (r < n && d[r][0] < d[s][0]) s = r;
+                    if (s === i) break;
+                    const tmp = d[i]; d[i] = d[s]; d[s] = tmp;
+                    i = s;
+                }
+            }
+            return top;
+        }
+    }
 
-    // Harita Başlatma (Carto Voyager: Hatasız ve Modern)
+    /* =====================================================================
+       3. HARİTA VE KATMAN KURULUMU (CANVAS RENDERER İLE 60FPS)
+       ===================================================================== */
     const map = L.map('map', {
-        center: currentCenter,
+        center: cityConfig.besiktas.center,
         zoom: 15,
         zoomControl: false
     });
 
     L.control.zoom({ position: 'bottomleft' }).addTo(map);
+    const canvasRenderer = L.canvas({ padding: 0.5 });
 
     const esriTopo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
         attribution: 'Tiles © Esri', maxNativeZoom: 19, maxZoom: 20
     }).addTo(map);
+
     const esriDark = L.layerGroup([
         L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 16, maxZoom: 20 }),
         L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles © Esri', maxNativeZoom: 16, maxZoom: 20 })
     ]);
+
     const esriStreet = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
         attribution: 'Tiles © Esri', maxNativeZoom: 19, maxZoom: 20
     });
+
     const esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
         attribution: 'Tiles © Esri', maxNativeZoom: 19, maxZoom: 20
     });
+
     L.control.layers({
         "Topoğrafik (Eğim)": esriTopo,
         "Koyu Tema (Analiz)": esriDark,
@@ -626,19 +926,120 @@
         "Uydu Görüntüsü": esriSat
     }, null, { position: 'bottomleft' }).addTo(map);
 
-    const isochroneLayer = L.layerGroup().addTo(map);
-    const poiLayer = L.layerGroup().addTo(map);
+    const hullLayer = L.layerGroup().addTo(map);
+    const networkLayer = L.layerGroup().addTo(map);
+    const barrierLayer = L.layerGroup().addTo(map);
     const routeLayer = L.layerGroup().addTo(map);
+    const poiLayer = L.layerGroup().addTo(map);
     let homeMarker = null;
 
-    // Harita Tıklama Dinleyicisi
+    /* =====================================================================
+       4. UYGULAMA DURUMU (STATE) & GRAF ÖNBELLEĞİ
+       ===================================================================== */
+    const graphCache = {}; // { besiktas: { nodes, edges, adj, hasNonStep }, sf: ... }
+    let currentCityKey = 'besiktas';
+    let currentClickLatLng = cityConfig.besiktas.center;
+    let currentStartNode = 0;
+    let targetMinutes = 15;
+    let mobilityCondition = 'standard';
+    let baseSpeedMs = 1.35; // m/s
+    let userWeightKg = 69;
+    let lastDijkstra = null;
+    let selectedPoiName = null;
+
     map.on('click', function(e) {
-        currentCenter = [e.latlng.lat, e.latlng.lng];
-        updateModel();
+        currentClickLatLng = [e.latlng.lat, e.latlng.lng];
+        clearSelectedRoute();
+        runNetworkAnalysis();
     });
 
     /* =====================================================================
-       3. BİYOMEKANİK & FİZYOLOJİK HESAPLAMA MOTORU
+       5. GERÇEK GRAF YÜKLEME & KOMŞULUK LİSTESİ (ADJACENCY LIST)
+       ===================================================================== */
+    function setEngineStatus(state, text) {
+        const el = document.getElementById('engine-status');
+        el.className = `engine-pill ${state}`;
+        const icon = state === 'loading' ? 'fa-circle-notch fa-spin' : (state === 'error' ? 'fa-triangle-exclamation' : 'fa-network-wired');
+        el.innerHTML = `<i class="fa-solid ${icon}"></i><span>${text}</span>`;
+    }
+
+    async function loadCityGraph(cityKey) {
+        if (graphCache[cityKey]) return graphCache[cityKey];
+
+        const cfg = cityConfig[cityKey];
+        setEngineStatus('loading', `${cfg.name} Ağı Yükleniyor...`);
+
+        try {
+            const resp = await fetch(`./${cfg.graphFile}`);
+            if (!resp.ok) throw new Error(`HTTP ${resp.status} — ${cfg.graphFile} bulunamadı.`);
+            const raw = await resp.json();
+
+            const N = raw.nodes.length;
+            const adj = Array.from({ length: N }, () => []);
+            const hasNonStep = new Uint8Array(N);
+
+            for (let i = 0; i < raw.edges.length; i++) {
+                const e = raw.edges[i]; // [u, v, len, grade, steps, tactile]
+                adj[e[0]].push(e);
+                if (e[4] === 0) {
+                    hasNonStep[e[0]] = 1;
+                    hasNonStep[e[1]] = 1;
+                }
+            }
+
+            const graphObj = {
+                nodes: raw.nodes,
+                edges: raw.edges,
+                adj,
+                hasNonStep
+            };
+
+            // POI'leri gerçek sokak kavşaklarına oturt (snap-to-network)
+            cfg.pois.forEach(poi => {
+                poi.nodeIdx = findNearestNode(graphObj, poi.coords[0], poi.coords[1], false);
+                poi.accessibleNodeIdx = findNearestNode(graphObj, poi.coords[0], poi.coords[1], true);
+            });
+
+            graphCache[cityKey] = graphObj;
+            document.getElementById('cors-banner').style.display = 'none';
+            setEngineStatus('', `${N.toLocaleString('tr-TR')} Kavşak • ${raw.edges.length.toLocaleString('tr-TR')} Sokak`);
+            return graphObj;
+        } catch (err) {
+            setEngineStatus('error', 'Graf Dosyası Yüklenemedi');
+            const banner = document.getElementById('cors-banner');
+            banner.style.display = 'block';
+            banner.innerHTML = `
+                <strong><i class="fa-solid fa-circle-exclamation"></i> ${cfg.graphFile} okunamadı.</strong><br>
+                • Dosyayı doğrudan çift tıklayarak (<code>file://</code>) açtıysanız tarayıcı güvenliği JSON okumasını engeller.<br>
+                • <b>GitHub Pages</b> linkinizden açın veya klasörde <code>python3 -m http.server 8000</code> çalıştırıp <code>http://localhost:8000</code> adresine girin.<br>
+                • <code>besiktas_graph.json</code> ve <code>sf_graph.json</code> dosyalarının <code>index.html</code> ile aynı klasörde olduğundan emin olun.
+            `;
+            throw err;
+        }
+    }
+
+    function findNearestNode(graph, lat, lon, requireNonStep) {
+        let bestIdx = 0;
+        let bestDistSq = Infinity;
+        const cosLat = Math.cos(lat * Math.PI / 180);
+        const nodes = graph.nodes;
+        const nonStep = graph.hasNonStep;
+
+        for (let i = 0; i < nodes.length; i++) {
+            if (requireNonStep && !nonStep[i]) continue;
+            const dLat = nodes[i][0] - lat;
+            const dLon = (nodes[i][1] - lon) * cosLat;
+            const d2 = dLat * dLat + dLon * dLon;
+            if (d2 < bestDistSq) {
+                bestDistSq = d2;
+                bestIdx = i;
+            }
+        }
+        return bestIdx;
+    }
+
+    /* =====================================================================
+       6. BİYOMEKANİK HIZ + YÖNLÜ TOBLER EĞİM MALİYET MODELİ
        ===================================================================== */
     function calculatePhysiology() {
         const age = parseFloat(document.getElementById('inp-age').value) || 25;
@@ -646,248 +1047,515 @@
         const weight = parseFloat(document.getElementById('inp-weight').value) || 70;
         const gender = document.getElementById('inp-gender').value;
         const activity = document.getElementById('inp-activity').value;
+        userWeightKg = weight;
 
-        // BMI Hesabı
         const bmi = (weight / Math.pow(height / 100, 2)).toFixed(1);
         const bmiEl = document.getElementById('bmi-badge');
         bmiEl.innerText = `BMI: ${bmi}`;
-        if(bmi < 18.5) bmiEl.style.color = '#38bdf8';
-        else if(bmi <= 24.9) bmiEl.style.color = '#10b981';
-        else if(bmi <= 29.9) bmiEl.style.color = '#f59e0b';
+        if (bmi < 18.5) bmiEl.style.color = '#38bdf8';
+        else if (bmi <= 24.9) bmiEl.style.color = '#10b981';
+        else if (bmi <= 29.9) bmiEl.style.color = '#f59e0b';
         else bmiEl.style.color = '#f43f5e';
 
-        // Bohannon & Knoblauch Yaya Hız Modeli (m/s -> km/sa)
-        // Baz hız genç yetişkinde ~1.34 m/s (4.82 km/sa)
+        // Knoblauch & Bohannon Yaya Hız Modeli (m/s)
         let speedMs = 1.35;
-
-        // Yaş Etkisi: 35 yaş sonrası her dekat için yaklaşık -%4, 65 sonrası daha sert düşüş
-        if (age > 30) {
-            speedMs -= (age - 30) * 0.006;
-        }
-        if (age > 65) {
-            speedMs -= (age - 65) * 0.009;
-        }
-
-        // Boy (Adım uzunluğu) Faktörü: 175cm referans
+        if (age > 30) speedMs -= (age - 30) * 0.006;
+        if (age > 65) speedMs -= (age - 65) * 0.009;
         speedMs += (height - 175) * 0.0025;
+        if (bmi > 27) speedMs -= (bmi - 27) * 0.015;
 
-        // BMI Aşırı Yük Etkisi
-        if (bmi > 27) {
-            speedMs -= (bmi - 27) * 0.015;
-        }
-
-        // Aktivite Düzeyi
         if (activity === 'sedentary') speedMs *= 0.90;
         if (activity === 'active') speedMs *= 1.10;
-
-        // Cinsiyet fizyolojik kas kütlesi farkı (~%5)
         if (gender === 'female') speedMs *= 0.95;
 
-        // Hareket Kısıtı Çarpanı
-        let mobilityFactor = 1.0;
-        if (mobilityCondition === 'stroller') mobilityFactor = 0.68; // Bebek arabası manevra & kaldırım yavaşlaması
-        if (mobilityCondition === 'cane') mobilityFactor = 0.52;     // Baston / Yaşlı destek
-        if (mobilityCondition === 'blind') mobilityFactor = 0.58;    // Dokunsal yüzey tarama
+        let mobFactor = 1.0;
+        if (mobilityCondition === 'stroller') mobFactor = 0.72;
+        if (mobilityCondition === 'cane')     mobFactor = 0.56;
+        if (mobilityCondition === 'blind')    mobFactor = 0.65;
 
-        baseSpeed = Math.max(1.2, speedMs * 3.6 * mobilityFactor); // En düşük 1.2 km/sa
+        baseSpeedMs = Math.max(0.35, speedMs * mobFactor);
 
-        // Eğim Entegrasyonu (Tobler's Hiking Function)
-        // W = V0 * exp(-3.5 * abs(slope + 0.05))
-        const slopePercent = cityDatabase[currentCityKey].avgSlope;
-        const slopeDecimal = slopePercent / 100;
-        
-        // Eğim faktörü (0 eğim = 1.0 kabul edilecek normalize edilmiş Tobler)
-        const toblerFactor = Math.exp(-3.5 * Math.abs(slopeDecimal + 0.05)) / Math.exp(-3.5 * 0.05);
-
-        // Kısıtlı profiller yokuşta 2 kat daha fazla yavaşlar
-        let slopePenalty = 1.0;
+        document.getElementById('tele-base-speed').innerText = `${(baseSpeedMs * 3.6).toFixed(2)} km/sa`;
+        const stepsStatusEl = document.getElementById('tele-steps-status');
         if (mobilityCondition === 'stroller' || mobilityCondition === 'cane') {
-            slopePenalty = 0.78; 
+            stepsStatusEl.innerText = "Geçilemez (Bariyer)";
+            stepsStatusEl.style.color = "#f43f5e";
+        } else if (mobilityCondition === 'blind') {
+            stepsStatusEl.innerText = "Yüksek Dikkat (-%55)";
+            stepsStatusEl.style.color = "#f59e0b";
+        } else {
+            stepsStatusEl.innerText = "Açık (Erişilebilir)";
+            stepsStatusEl.style.color = "#10b981";
         }
 
-        effectiveSpeed = baseSpeed * toblerFactor * slopePenalty;
-
-        // Kalori Telemetrisi (MET Modeli)
-        const met = (effectiveSpeed * 0.9);
-        const hours = targetMinutes / 60;
-        const calories = Math.round(met * weight * hours);
-
-        // Paneli Güncelle
-        document.getElementById('tele-base-speed').innerText = `${baseSpeed.toFixed(2)} km/sa`;
-        document.getElementById('tele-slope').innerText = `%${slopePercent} (Arazi)`;
-        document.getElementById('tele-eff-speed').innerText = `${effectiveSpeed.toFixed(2)} km/sa`;
+        const calories = Math.round(((baseSpeedMs * 3.6) * 0.92) * weight * (targetMinutes / 60));
         document.getElementById('tele-calories').innerText = `${calories} kcal`;
 
-        updateModel();
+        runNetworkAnalysis();
+    }
+
+    // Her sokak segmenti [u, v, length_m, grade, is_steps, has_tactile] için geçiş süresi (saniye)
+    const TOBLER_FLAT = Math.exp(-3.5 * 0.05);
+
+    function computeEdgeTravelTime(edge) {
+        const length = edge[2];
+        const grade = edge[3];   // Yönlü eğim: + yokuş yukarı, - yokuş aşağı
+        const isSteps = edge[4];
+        const hasTactile = edge[5];
+
+        // 1. Merdiven Bariyeri
+        if ((mobilityCondition === 'stroller' || mobilityCondition === 'cane') && isSteps === 1) {
+            return Infinity;
+        }
+
+        // 2. Yönlü Tobler Eğim Fonksiyonu
+        // W(s) = V0 * exp(-k * |s + 0.05|) / exp(-3.5 * 0.05)
+        let k = 3.5;
+        if (mobilityCondition === 'stroller' || mobilityCondition === 'cane') {
+            // Yokuş yukarı ve dik inişlerde pusetli/yaşlı daha çok zorlanır
+            k = grade > 0 ? 5.8 : 4.6;
+        }
+        let speed = baseSpeedMs * (Math.exp(-k * Math.abs(grade + 0.05)) / TOBLER_FLAT);
+
+        // 3. Çok dik yokuşlarda ek yorgunluk katsayısı (pusetli / yaşlı)
+        if ((mobilityCondition === 'stroller' || mobilityCondition === 'cane') && grade > 0.12) {
+            speed *= 0.65;
+        }
+
+        // 4. Merdiven hızı (Engelsiz / Görme Engelli)
+        if (isSteps === 1) {
+            speed *= (mobilityCondition === 'blind') ? 0.45 : 0.58;
+        }
+
+        // 5. Görme Engelli Kılavuz İz (Tactile Paving) Önceliği
+        if (mobilityCondition === 'blind') {
+            speed *= (hasTactile === 1) ? 1.08 : 0.78;
+        }
+
+        speed = Math.max(0.15, speed);
+        return length / speed; // saniye
     }
 
     /* =====================================================================
-       4. CBS İZOKRON VE ERİŞİLEBİLİRLİK HESABI
+       7. GERÇEK DİJKSTRA AĞ ANALİZİ
        ===================================================================== */
-    function createOrganicIsochrone(center, radiusMeters) {
-        const points = [];
-        const numVertices = 48;
-        const slope = cityDatabase[currentCityKey].avgSlope;
+    function runDijkstra(graph, startIdx) {
+        const N = graph.nodes.length;
+        const distTime = new Float64Array(N);
+        const distMeters = new Float64Array(N);
+        const elevGain = new Float64Array(N);
+        const maxSlope = new Float32Array(N);
+        const usedSteps = new Uint8Array(N);
+        const parent = new Int32Array(N);
 
-        for (let i = 0; i < numVertices; i++) {
-            const angle = (i * 2 * Math.PI) / numVertices;
-            
-            // Gerçekçi sokak ağı ve vadi formu (Organik poligon simülasyonu)
-            let deformation = 0.85 + 0.18 * Math.cos(angle * 3) + 0.12 * Math.sin(angle * 2);
+        distTime.fill(Infinity);
+        distMeters.fill(Infinity);
+        parent.fill(-1);
 
-            // Eğimli yönde (Beşiktaş'ta kuzeye/yokuş yukarı, SF'de batıya doğru) poligon daralması
-            if (currentCityKey === 'besiktas') {
-                if (Math.sin(angle) > 0.1) deformation *= (1 - (slope * 0.035)); // Yokuş yukarı daralma
-            } else {
-                if (Math.cos(angle) < -0.1) deformation *= (1 - (slope * 0.032));
+        distTime[startIdx] = 0;
+        distMeters[startIdx] = 0;
+
+        const heap = new MinHeap();
+        heap.push(startIdx, 0);
+
+        const adj = graph.adj;
+        const nodes = graph.nodes;
+
+        while (heap.size() > 0) {
+            const [currTime, u] = heap.pop();
+            if (currTime > distTime[u]) continue;
+
+            const neighbors = adj[u];
+            for (let i = 0; i < neighbors.length; i++) {
+                const edge = neighbors[i];
+                const v = edge[1];
+                const segTime = computeEdgeTravelTime(edge);
+                if (segTime === Infinity) continue;
+
+                const nextTime = currTime + segTime;
+                if (nextTime < distTime[v]) {
+                    distTime[v] = nextTime;
+                    distMeters[v] = distMeters[u] + edge[2];
+                    const dz = nodes[v][2] - nodes[u][2];
+                    elevGain[v] = elevGain[u] + (dz > 0 ? dz : 0);
+                    maxSlope[v] = Math.max(maxSlope[u], Math.abs(edge[3]));
+                    usedSteps[v] = usedSteps[u] || edge[4];
+                    parent[v] = u;
+                    heap.push(v, nextTime);
+                }
             }
-
-            // Merdiven/Puset engeli varsa daralmayı derinleştir
-            if (mobilityCondition === 'stroller' || mobilityCondition === 'cane') {
-                deformation *= 0.85;
-            }
-
-            const r = radiusMeters * deformation;
-            const dLat = (r / 111320) * Math.cos(angle);
-            const dLng = (r / (111320 * Math.cos(center[0] * Math.PI / 180))) * Math.sin(angle);
-            points.push([center[0] + dLat, center[1] + dLng]);
         }
-        return points;
+
+        return { distTime, distMeters, elevGain, maxSlope, usedSteps, parent };
     }
 
-    function updateModel() {
-        isochroneLayer.clearLayers();
-        poiLayer.clearLayers();
-        routeLayer.clearLayers();
+    async function runNetworkAnalysis() {
+        const graph = await loadCityGraph(currentCityKey);
+        if (!graph) return;
 
-        // Başlangıç İkonu (Ev)
+        const requireNonStep = (mobilityCondition === 'stroller' || mobilityCondition === 'cane');
+        currentStartNode = findNearestNode(graph, currentClickLatLng[0], currentClickLatLng[1], requireNonStep);
+
+        const t0 = performance.now();
+        lastDijkstra = runDijkstra(graph, currentStartNode);
+        const elapsedMs = Math.round(performance.now() - t0);
+
+        const startElev = graph.nodes[currentStartNode][2];
+        document.getElementById('tele-elev').innerText = `${startElev.toFixed(1)} m`;
+        setEngineStatus('', `Dijkstra: ${elapsedMs} ms • ${graph.nodes.length.toLocaleString('tr-TR')} Kavşak`);
+
+        renderCurrentAnalysis();
+    }
+
+    /* =====================================================================
+       8. GERÇEK SOKAK İZOKRONU, BARİYERLER VE DONATI DEĞERLENDİRMESİ
+       ===================================================================== */
+    function renderCurrentAnalysis() {
+        const graph = graphCache[currentCityKey];
+        if (!graph || !lastDijkstra) return;
+
+        hullLayer.clearLayers();
+        networkLayer.clearLayers();
+        barrierLayer.clearLayers();
+        poiLayer.clearLayers();
+
+        const nodes = graph.nodes;
+        const edges = graph.edges;
+        const { distTime, distMeters, elevGain, maxSlope, usedSteps } = lastDijkstra;
+        const limitSec = targetMinutes * 60;
+
+        // Başlangıç Noktası (Ağa oturtulmuş gerçek kavşak)
+        const startCoord = [nodes[currentStartNode][0], nodes[currentStartNode][1]];
         if (homeMarker) map.removeLayer(homeMarker);
-        homeMarker = L.circleMarker(currentCenter, {
-            radius: 7,
+        homeMarker = L.circleMarker(startCoord, {
+            radius: 7.5,
             fillColor: '#ef4444',
             color: '#ffffff',
-            weight: 2,
+            weight: 2.5,
             fillOpacity: 1
-        }).addTo(map).bindPopup("<b>Analiz Başlangıç Noktası (Ev)</b><br>Konumu değiştirmek için haritada herhangi bir yere tıklayın.");
+        }).addTo(map).bindPopup(`
+            <div style="font-family:var(--font-sans);">
+                <strong>Analiz Başlangıç Kavşağı</strong><br>
+                <span style="font-size:11px; color:#475569;">Rakım: ${nodes[currentStartNode][2].toFixed(1)} m</span><br>
+                <span style="font-size:11px; color:#0284c7;">Değiştirmek için haritada başka yere tıklayın.</span>
+            </div>
+        `);
 
-        // Menzil Hesabı (Mesafe = Hız * Zaman)
-        effectiveRadius = Math.round((effectiveSpeed * 1000 / 60) * targetMinutes);
-        const polyCoords = createOrganicIsochrone(currentCenter, effectiveRadius);
+        // Ulaşılabilen sokak segmentlerini süre bantlarına ayır (MultiPolyline + Canvas)
+        const band1 = [], band2 = [], band3 = [];
+        const blockedStepsSegs = [];
+        const seenUndirected = new Set();
+        let totalReachableMeters = 0;
+        let gradeWeightedSum = 0;
+        const stepBarrierMode = (mobilityCondition === 'stroller' || mobilityCondition === 'cane');
 
-        // İzokron Poligonu
-        const isochrone = L.polygon(polyCoords, {
-            color: '#38bdf8',
-            weight: 2,
-            fillColor: '#38bdf8',
-            fillOpacity: 0.18,
-            dashArray: '4, 4'
-        }).addTo(isochroneLayer);
+        for (let i = 0; i < edges.length; i++) {
+            const e = edges[i];
+            const u = e[0], v = e[1];
+            const tu = distTime[u], tv = distTime[v];
 
-        // İstatistikleri Güncelle
-        const areaKm2 = ((Math.PI * Math.pow(effectiveRadius * 0.82, 2)) / 1000000).toFixed(2);
-        document.getElementById('stat-area').innerText = `${areaKm2} km²`;
-        document.getElementById('stat-radius').innerText = `${effectiveRadius} m`;
+            const key = u < v ? `${u}_${v}` : `${v}_${u}`;
+            if (seenUndirected.has(key)) continue;
 
-        // Donatıları Kontrol Et & Listele
-        checkPOIAccessibility(polyCoords);
+            // Merdiven bariyeri kontrolü (erişilebilen sınıra komşu engellenmiş merdivenler)
+            if (stepBarrierMode && e[4] === 1 && (tu <= limitSec || tv <= limitSec)) {
+                seenUndirected.add(key);
+                blockedStepsSegs.push([[nodes[u][0], nodes[u][1]], [nodes[v][0], nodes[v][1]]]);
+                continue;
+            }
+
+            if (tu <= limitSec && tv <= limitSec) {
+                seenUndirected.add(key);
+                const seg = [[nodes[u][0], nodes[u][1]], [nodes[v][0], nodes[v][1]]];
+                const tMax = Math.max(tu, tv);
+                if (tMax <= 300) band1.push(seg);
+                else if (tMax <= 600) band2.push(seg);
+                else band3.push(seg);
+
+                totalReachableMeters += e[2];
+                gradeWeightedSum += Math.abs(e[3]) * e[2];
+            }
+        }
+
+        if (band3.length) L.polyline(band3, { renderer: canvasRenderer, color: '#2563eb', weight: 2.6, opacity: 0.72 }).addTo(networkLayer);
+        if (band2.length) L.polyline(band2, { renderer: canvasRenderer, color: '#38bdf8', weight: 2.8, opacity: 0.85 }).addTo(networkLayer);
+        if (band1.length) L.polyline(band1, { renderer: canvasRenderer, color: '#22d3ee', weight: 3.1, opacity: 0.95 }).addTo(networkLayer);
+
+        if (blockedStepsSegs.length) {
+            L.polyline(blockedStepsSegs, {
+                renderer: canvasRenderer,
+                color: '#f43f5e',
+                weight: 3.5,
+                dashArray: '4, 5',
+                opacity: 0.95
+            }).addTo(barrierLayer);
+        }
+
+        // Ortalama eğim ve erişilen sokak uzunluğu
+        const avgGradePct = totalReachableMeters > 0 ? ((gradeWeightedSum / totalReachableMeters) * 100).toFixed(1) : '0.0';
+        document.getElementById('tele-avg-grade').innerText = `%${avgGradePct}`;
+        document.getElementById('stat-street-km').innerText = `${(totalReachableMeters / 1000).toFixed(1)} km`;
+
+        // Gerçek İzokron Poligonu (Turf.js Concave Hull, hızlı grid-sadeleştirme ile)
+        const gridMap = new Map();
+        for (let i = 0; i < nodes.length; i++) {
+            if (distTime[i] <= limitSec) {
+                const gk = `${Math.round(nodes[i][0] * 3500)}_${Math.round(nodes[i][1] * 3500)}`;
+                if (!gridMap.has(gk)) gridMap.set(gk, turf.point([nodes[i][1], nodes[i][0]]));
+            }
+        }
+        const hullPts = Array.from(gridMap.values());
+        let areaKm2 = 0;
+
+        if (hullPts.length >= 4) {
+            const fc = turf.featureCollection(hullPts);
+            let hull = null;
+            try { hull = turf.concave(fc, { maxEdge: 0.25, units: 'kilometers' }); } catch (_) {}
+            if (!hull) {
+                try { hull = turf.concave(fc, { maxEdge: 0.55, units: 'kilometers' }); } catch (_) {}
+            }
+            if (!hull) {
+                try { hull = turf.convex(fc); } catch (_) {}
+            }
+            if (hull) {
+                areaKm2 = turf.area(hull) / 1e6;
+                L.geoJSON(hull, {
+                    style: {
+                        color: '#0284c7',
+                        weight: 2,
+                        dashArray: '5, 5',
+                        fillColor: '#38bdf8',
+                        fillOpacity: 0.14
+                    }
+                }).addTo(hullLayer);
+            }
+        }
+        document.getElementById('stat-area').innerText = `${areaKm2.toFixed(2)} km²`;
+
+        // Donatıları Gerçek Dijkstra Sonuçlarına Göre Değerlendir
+        renderPOIs(graph, limitSec);
     }
 
-    /* =====================================================================
-       5. DONATI (POI) ANALİZİ VE ENTEGRE LİSTELEME
-       ===================================================================== */
-    function checkPOIAccessibility(polygonCoords) {
+    function renderPOIs(graph, limitSec) {
+        const cfg = cityConfig[currentCityKey];
+        const { distTime, distMeters, elevGain, maxSlope, usedSteps } = lastDijkstra;
         const poiContainer = document.getElementById('poi-container');
+        const onlyReachable = document.getElementById('chk-only-reachable').checked;
         poiContainer.innerHTML = '';
-        const currentData = cityDatabase[currentCityKey];
-        let accessibleParksCount = 0;
 
-        currentData.features.forEach(park => {
-            // Kuş uçuşu mesafe
-            const dist = map.distance(currentCenter, park.coords);
-            const isAccessible = dist <= (effectiveRadius * 0.95);
+        const reachableCountsByCat = {};
+        Object.keys(categories).forEach(k => reachableCountsByCat[k] = 0);
 
-            // Eğer pusetli/bastonlu ise ve merdivenli sokak riski varsa erişim kısıtlanır
-            const isBlockedBySteps = (mobilityCondition === 'stroller' || mobilityCondition === 'cane') && park.stairRisk;
-            const statusOk = isAccessible && !isBlockedBySteps;
+        let selectedTotal = 0;
+        let selectedAccessible = 0;
+        const enriched = [];
 
-            if (statusOk) accessibleParksCount++;
+        const stepBarrierMode = (mobilityCondition === 'stroller' || mobilityCondition === 'cane');
 
-            // Harita Markerı
-            const markerColor = statusOk ? '#10b981' : (isAccessible ? '#f59e0b' : '#64748b');
-            const marker = L.circleMarker(park.coords, {
-                radius: statusOk ? 7 : 5,
-                fillColor: markerColor,
-                color: '#fff',
-                weight: 1.5,
-                fillOpacity: 0.9
-            }).addTo(poiLayer);
+        cfg.pois.forEach(poi => {
+            const targetNode = stepBarrierMode ? poi.accessibleNodeIdx : poi.nodeIdx;
+            const timeSec = distTime[targetNode];
+            const meters = distMeters[targetNode];
+            const climb = elevGain[targetNode];
+            const slopeMax = maxSlope[targetNode];
+            const hasRoute = Number.isFinite(timeSec);
+            const isReachable = hasRoute && timeSec <= limitSec;
 
-            marker.bindPopup(`
-                <div style="font-family:var(--font-sans); padding:4px;">
-                    <strong style="font-size:13px; color:#0f172a;">${park.name}</strong><br>
-                    <span style="font-size:11px; color:#475569;">Alan: ${park.area}</span><br>
-                    <span style="font-size:11px; font-weight:600; color:${statusOk ? '#059669' : '#dc2626'};">
-                        ${statusOk ? '✅ 15 Dk İçinde Erişilebilir' : (isBlockedBySteps ? '⚠️ Merdiven / Dik Eğim Bariyeri' : '❌ Süre Sınırı Dışında')}
-                    </span>
-                </div>
-            `);
+            if (isReachable) reachableCountsByCat[poi.cat]++;
+            if (!activeCategories.has(poi.cat)) return;
 
-            // Sağ Panel Kartı (Sadece menzildekiler ve sınırda olanlar)
-            if (dist < effectiveRadius * 1.5) {
-                const card = document.createElement('div');
-                card.className = 'poi-card';
-                card.innerHTML = `
-                    <div>
-                        <div class="poi-name">${park.name}</div>
-                        <small style="color:${statusOk ? '#10b981' : '#f59e0b'}; font-size:10px;">
-                            ${statusOk ? 'Erişilebilir' : (isBlockedBySteps ? 'Merdiven Engeli' : 'Menzil Dışı')}
-                        </small>
-                    </div>
-                    <div class="poi-dist">${Math.round(dist)} m</div>
-                `;
-                card.onclick = () => {
-                    map.flyTo(park.coords, 16);
-                    marker.openPopup();
-                    drawRouteTo(park.coords, isBlockedBySteps);
-                };
-                poiContainer.appendChild(card);
-            }
+            selectedTotal++;
+            if (isReachable) selectedAccessible++;
+
+            enriched.push({
+                poi,
+                targetNode,
+                timeSec,
+                meters,
+                climb,
+                slopeMax,
+                hasRoute,
+                isReachable,
+                stepsUsed: usedSteps[targetNode] === 1
+            });
         });
 
-        // Skorlar
-        document.getElementById('stat-parks-count').innerText = `${accessibleParksCount} Adet`;
-        const equity = Math.min(96, Math.round((accessibleParksCount / currentData.features.length) * 100) + 15);
-        document.getElementById('stat-equity-score').innerText = `%${equity}`;
-    }
+        renderCategoryChips(reachableCountsByCat);
 
-    // Basit Dijkstra Rotası Çizimi (Merdivenden kaçınma simülasyonu)
-    function drawRouteTo(destCoords, detourNeeded) {
-        routeLayer.clearLayers();
-        const midLat = (currentCenter[0] + destCoords[0]) / 2;
-        const midLng = (currentCenter[1] + destCoords[1]) / 2;
+        // Gerçek yürüme süresine göre sırala
+        enriched.sort((a, b) => a.timeSec - b.timeSec);
 
-        let path = [currentCenter];
-        if (detourNeeded) {
-            // Merdivensiz alternatif sokaktan dolaşma
-            path.push([midLat + 0.0015, midLng - 0.0018]);
+        enriched.forEach(item => {
+            const { poi, targetNode, timeSec, meters, climb, slopeMax, hasRoute, isReachable, stepsUsed } = item;
+            const catCfg = categories[poi.cat];
+
+            if (onlyReachable && !isReachable) return;
+
+            const minsText = hasRoute ? `${Math.max(1, Math.round(timeSec / 60))} dk` : 'Yok';
+            const distText = hasRoute ? `${Math.round(meters)} m` : 'Bariyer';
+
+            // Harita İkonu
+            const iconClass = isReachable ? '' : (hasRoute ? 'outside' : 'blocked');
+            const divIcon = L.divIcon({
+                className: '',
+                html: `<div class="custom-poi-icon ${iconClass}" style="width:26px;height:26px;background:${catCfg.color};">
+                           <i class="fa-solid ${catCfg.icon}"></i>
+                       </div>`,
+                iconSize: [26, 26],
+                iconAnchor: [13, 13]
+            });
+
+            const statusLine = isReachable
+                ? `<span style="color:#059669; font-weight:700;">✅ ${targetMinutes} Dk İçinde Erişilebilir</span>`
+                : (!hasRoute
+                    ? `<span style="color:#dc2626; font-weight:700;">⛔ Merdiven Bariyeri (Ulaşım Kesik)</span>`
+                    : `<span style="color:#d97706; font-weight:700;">❌ Süre Dışı (${minsText} • ${distText})</span>`);
+
+            const marker = L.marker(poi.coords, { icon: divIcon }).addTo(poiLayer);
+            marker.bindPopup(`
+                <div style="font-family:var(--font-sans); min-width:190px;">
+                    <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:${catCfg.color};">${catCfg.label}</div>
+                    <strong style="font-size:13px; color:#0f172a;">${poi.name}</strong>
+                    <div style="font-size:11px; color:#475569; margin:3px 0 6px;">
+                        ${poi.detail}<br>
+                        ${hasRoute ? `Gerçek Yol: <b>${distText}</b> • Tırmanış: <b>+${Math.round(climb)} m</b>` : 'Bu profil için merdivensiz rota yok'}
+                    </div>
+                    <div style="font-size:11px;">${statusLine}</div>
+                </div>
+            `);
+            marker.on('click', () => {
+                if (hasRoute) drawRealDijkstraRoute(item);
+            });
+
+            // Sağ Panel Kartı
+            const card = document.createElement('div');
+            card.className = `poi-card ${selectedPoiName === poi.name ? 'selected' : ''}`;
+            const shortStatus = isReachable ? 'Erişilebilir' : (!hasRoute ? 'Merdiven Engeli' : 'Menzil Dışı');
+            const shortColor = isReachable ? '#10b981' : (!hasRoute ? '#f43f5e' : '#64748b');
+
+            card.innerHTML = `
+                <div class="poi-left">
+                    <div class="poi-badge-icon" style="background:${catCfg.color}; opacity:${isReachable ? 1 : 0.42};">
+                        <i class="fa-solid ${catCfg.icon}"></i>
+                    </div>
+                    <div>
+                        <div class="poi-name" title="${poi.name}">${poi.name}</div>
+                        <div class="poi-meta">
+                            <span style="color:${shortColor}; font-weight:600;">${shortStatus}</span>
+                            <span style="color:#475569;">•</span>
+                            <span style="color:#94a3b8;">${hasRoute ? `+${Math.round(climb)}m ↑` : 'Rota Yok'}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="poi-right">
+                    <div class="poi-time" style="color:${isReachable ? '#38bdf8' : '#94a3b8'}">${minsText}</div>
+                    <div class="poi-dist">${distText}</div>
+                </div>
+            `;
+            card.onclick = () => {
+                selectedPoiName = poi.name;
+                document.querySelectorAll('.poi-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                map.flyTo(poi.coords, 16);
+                marker.openPopup();
+                if (hasRoute) drawRealDijkstraRoute(item);
+                else clearSelectedRoute();
+            };
+            poiContainer.appendChild(card);
+        });
+
+        if (poiContainer.children.length === 0) {
+            poiContainer.innerHTML = `<div style="font-size:12px; color:#64748b; text-align:center; padding:18px 8px;">Seçili filtrelere uygun donatı yok. Sol panelden kategori seçin.</div>`;
         }
-        path.push(destCoords);
 
-        L.polyline(path, {
-            color: '#38bdf8',
-            weight: 4,
-            dashArray: '6, 8',
-            opacity: 0.9
-        }).addTo(routeLayer);
+        document.getElementById('stat-poi-count').innerText = `${selectedAccessible} / ${selectedTotal}`;
+        const equity = selectedTotal > 0 ? Math.round((selectedAccessible / selectedTotal) * 100) : 0;
+        const scoreEl = document.getElementById('stat-equity-score');
+        scoreEl.innerText = `%${equity}`;
+        scoreEl.style.color = equity >= 65 ? '#10b981' : (equity >= 35 ? '#f59e0b' : '#f43f5e');
     }
 
     /* =====================================================================
-       6. ETKİLEŞİM VE KONTROL FONKSİYONLARI
+       9. GERÇEK SOKAK ROTASI ÇİZİMİ (DİJKSTRA PARENT BACKTRACKING)
        ===================================================================== */
+    function drawRealDijkstraRoute(item) {
+        routeLayer.clearLayers();
+        const graph = graphCache[currentCityKey];
+        const nodes = graph.nodes;
+        const parent = lastDijkstra.parent;
+
+        const pathCoords = [];
+        let curr = item.targetNode;
+        let safety = 0;
+        while (curr !== -1 && safety < 5000) {
+            pathCoords.push([nodes[curr][0], nodes[curr][1]]);
+            curr = parent[curr];
+            safety++;
+        }
+        pathCoords.reverse();
+
+        if (pathCoords.length < 2) return;
+
+        // Alt gölge çizgisi + üst parlak rota çizgisi
+        L.polyline(pathCoords, { color: '#0f172a', weight: 7, opacity: 0.75 }).addTo(routeLayer);
+        L.polyline(pathCoords, { color: '#fbbf24', weight: 4, opacity: 0.98 }).addTo(routeLayer);
+
+        // Rota detay kartını doldur
+        const catCfg = categories[item.poi.cat];
+        document.getElementById('rc-cat').innerText = `${catCfg.label} • ${item.stepsUsed ? 'Merdiven İçeriyor' : 'Merdivensiz Gerçek Rota'}`;
+        document.getElementById('rc-name').innerText = item.poi.name;
+        document.getElementById('rc-dist').innerText = `${Math.round(item.meters)} m`;
+        document.getElementById('rc-time').innerText = `${(item.timeSec / 60).toFixed(1)} dk`;
+        document.getElementById('rc-climb').innerText = `+${Math.round(item.climb)} m`;
+        document.getElementById('rc-slope').innerText = `%${(item.slopeMax * 100).toFixed(1)}`;
+        document.getElementById('route-card').style.display = 'block';
+    }
+
+    function clearSelectedRoute() {
+        routeLayer.clearLayers();
+        selectedPoiName = null;
+        document.getElementById('route-card').style.display = 'none';
+    }
+
+    /* =====================================================================
+       10. KATEGORİ FİLTRE VE KONTROL BUTONLARI
+       ===================================================================== */
+    function renderCategoryChips(countsByCat = {}) {
+        const container = document.getElementById('category-filters');
+        container.innerHTML = '';
+        Object.entries(categories).forEach(([key, cfg]) => {
+            const isActive = activeCategories.has(key);
+            const chip = document.createElement('div');
+            chip.className = `cat-chip ${isActive ? 'active' : ''}`;
+            chip.style.setProperty('--chip-color', cfg.color);
+            chip.onclick = () => {
+                if (activeCategories.has(key)) activeCategories.delete(key);
+                else activeCategories.add(key);
+                renderCurrentAnalysis();
+            };
+            const cnt = countsByCat[key] !== undefined ? countsByCat[key] : 0;
+            chip.innerHTML = `
+                <div class="cat-chip-left">
+                    <i class="fa-solid ${cfg.icon}" style="color:${cfg.color};"></i>
+                    <span>${cfg.label}</span>
+                </div>
+                <span class="cat-count">${cnt}</span>
+            `;
+            container.appendChild(chip);
+        });
+    }
+
+    function toggleAllCategories(selectAll) {
+        if (selectAll) activeCategories = new Set(Object.keys(categories));
+        else activeCategories.clear();
+        renderCurrentAnalysis();
+    }
+
     function setCondition(cond, btn) {
         mobilityCondition = cond;
         document.querySelectorAll('.mobility-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+        clearSelectedRoute();
         calculatePhysiology();
     }
 
@@ -903,13 +1571,14 @@
         currentCityKey = cityKey;
         document.querySelectorAll('.city-tab').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-
-        currentCenter = cityDatabase[cityKey].center;
-        map.flyTo(currentCenter, 15);
-        calculatePhysiology();
+        clearSelectedRoute();
+        currentClickLatLng = cityConfig[cityKey].center;
+        map.flyTo(currentClickLatLng, 15);
+        runNetworkAnalysis();
     }
 
-    // İlk Çalıştırma
+    // Başlat
+    renderCategoryChips();
     calculatePhysiology();
 </script>
 </body>
