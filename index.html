@@ -318,6 +318,23 @@
             box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.55);
         }
 
+        /* Yöne Göre Dönen Navigasyon İkonu */
+        .nav-puck-wrap {
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .nav-puck-rotator {
+            width: 56px;
+            height: 56px;
+            transform-origin: 50% 50%;
+            will-change: transform;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+        }
+
         /* Sağ Analiz Paneli */
         .panel-right {
             position: absolute;
@@ -428,50 +445,210 @@
         .poi-time { font-size: 11.5px; font-family: var(--font-mono); font-weight: 600; color: var(--primary); }
         .poi-dist { font-size: 10px; font-family: var(--font-mono); color: var(--text-muted); }
 
-        /* Alt Rota Kartı & Lejant */
+        /* Navigasyon & Adım Adım Yol Tarifi Paneli */
         .route-card {
             position: absolute;
             bottom: 20px;
             left: 445px;
-            background: rgba(17, 24, 39, 0.95);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            border-radius: 10px;
-            padding: 12px 15px;
+            background: rgba(17, 24, 39, 0.96);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.42);
+            border-radius: 12px;
+            padding: 13px 15px;
             z-index: 500;
-            min-width: 310px;
-            max-width: 440px;
-            box-shadow: 0 8px 28px rgba(0,0,0,0.55);
+            width: 390px;
+            max-height: 430px;
+            box-shadow: 0 12px 34px rgba(0,0,0,0.62);
             display: none;
+            flex-direction: column;
+            gap: 10px;
         }
+        .route-card.open { display: flex; }
+
         .route-card-top {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
+            align-items: flex-start;
+            gap: 8px;
         }
-        .route-card-title { font-size: 12.5px; font-weight: 700; color: #fff; }
+        .route-card-title { font-size: 13px; font-weight: 700; color: #fff; margin-top: 2px; }
         .route-close {
-            background: none;
+            background: rgba(255,255,255,0.06);
             border: none;
             color: var(--text-muted);
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
             cursor: pointer;
-            font-size: 13px;
+            font-size: 12px;
+            flex-shrink: 0;
         }
+        .route-close:hover { color: #fff; background: rgba(244, 63, 94, 0.25); }
+
         .route-metrics {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
+            gap: 7px;
         }
         .rm-item {
             background: #090d16;
-            padding: 6px 8px;
-            border-radius: 6px;
+            padding: 6px 6px;
+            border-radius: 7px;
             text-align: center;
+            border: 1px solid rgba(255,255,255,0.04);
         }
-        .rm-label { font-size: 9.5px; color: var(--text-muted); text-transform: uppercase; }
-        .rm-val { font-size: 12px; font-family: var(--font-mono); font-weight: 700; color: var(--primary); margin-top: 2px; }
+        .rm-label { font-size: 9px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+        .rm-val { font-size: 11.5px; font-family: var(--font-mono); font-weight: 700; color: var(--primary); margin-top: 2px; }
 
+        /* Navigasyon Kontrolleri */
+        .nav-controls {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .nav-btn {
+            flex: 1;
+            padding: 7px 10px;
+            border-radius: 7px;
+            border: 1px solid var(--border-subtle);
+            background: #090d16;
+            color: #e2e8f0;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: 0.15s;
+        }
+        .nav-btn.primary {
+            background: #0284c7;
+            border-color: #38bdf8;
+            color: #fff;
+        }
+        .nav-btn.primary:hover { background: #0369a1; }
+        .nav-btn.active-gps {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: #10b981;
+            color: #34d399;
+        }
+        .nav-speed-btn {
+            padding: 7px 9px;
+            border-radius: 7px;
+            border: 1px solid var(--border-subtle);
+            background: #090d16;
+            color: var(--primary);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* Canlı Manevra Şeridi (Active HUD) */
+        .live-hud {
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.22), rgba(15, 23, 42, 0.95));
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 8px;
+            padding: 9px 11px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+        .live-hud-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: #0284c7;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+        .live-hud-main { flex: 1; min-width: 0; }
+        .live-hud-text { font-size: 12px; font-weight: 700; color: #fff; }
+        .live-hud-sub {
+            font-size: 10.5px;
+            font-family: var(--font-mono);
+            color: #93c5fd;
+            margin-top: 2px;
+        }
+        .live-hud-bearing {
+            text-align: right;
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        /* Adım Adım Yol Tarifi Listesi */
+        .steps-list {
+            overflow-y: auto;
+            max-height: 155px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 3px;
+        }
+        .steps-list::-webkit-scrollbar { width: 4px; }
+        .steps-list::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+        .step-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 9px;
+            border-radius: 7px;
+            background: #090d16;
+            border: 1px solid rgba(255,255,255,0.04);
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .step-row:hover { border-color: rgba(56, 189, 248, 0.4); }
+        .step-row.active-step {
+            background: rgba(56, 189, 248, 0.14);
+            border-color: var(--primary);
+        }
+        .step-row.done-step { opacity: 0.45; }
+        .step-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+        .step-ico {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.06);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+        .step-row.active-step .step-ico { background: #0284c7; color: #fff; }
+        .step-desc { font-size: 11.5px; font-weight: 600; color: #e2e8f0; }
+        .step-sub { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+        .step-dist {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            color: #cbd5e1;
+            flex-shrink: 0;
+        }
+
+        .gps-note {
+            font-size: 10.5px;
+            color: #fbbf24;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            padding: 6px 9px;
+            border-radius: 6px;
+            display: none;
+        }
+
+        /* Lejant */
         .map-legend {
             position: absolute;
             bottom: 20px;
@@ -665,15 +842,16 @@
     <!-- Harita -->
     <main id="map"></main>
 
-    <!-- Seçili Rota Özet Kartı -->
+    <!-- Site İçi Navigasyon & Adım Adım Yol Tarifi Kartı -->
     <div class="route-card" id="route-card">
         <div class="route-card-top">
             <div>
                 <div style="font-size:10px; color:var(--primary); font-weight:700; text-transform:uppercase;" id="rc-cat">GERÇEK DİJKSTRA ROTASI</div>
                 <div class="route-card-title" id="rc-name">—</div>
             </div>
-            <button class="route-close" onclick="clearSelectedRoute()" title="Rotayı Kapat"><i class="fa-solid fa-xmark"></i></button>
+            <button class="route-close" onclick="clearSelectedRoute()" title="Navigasyonu Kapat"><i class="fa-solid fa-xmark"></i></button>
         </div>
+
         <div class="route-metrics">
             <div class="rm-item">
                 <div class="rm-label">Yol Mesafesi</div>
@@ -692,6 +870,35 @@
                 <div class="rm-val" id="rc-slope" style="color:#f43f5e;">—</div>
             </div>
         </div>
+
+        <!-- Canlı Manevra & Yön Göstergesi -->
+        <div class="live-hud" id="live-hud">
+            <div class="live-hud-icon" id="hud-icon"><i class="fa-solid fa-location-arrow"></i></div>
+            <div class="live-hud-main">
+                <div class="live-hud-text" id="hud-text">Rotaya hazır</div>
+                <div class="live-hud-sub" id="hud-sub">Kalan: — m • Eğim: %0.0</div>
+            </div>
+            <div class="live-hud-bearing">
+                <div id="hud-compass" style="color:#fff; font-weight:700;">K</div>
+                <div id="hud-deg">0°</div>
+            </div>
+        </div>
+
+        <!-- Kontrol Butonları -->
+        <div class="nav-controls">
+            <button class="nav-btn primary" id="btn-sim-play" onclick="toggleWalkSimulation()">
+                <i class="fa-solid fa-play"></i> <span>Yürüyüşü Başlat</span>
+            </button>
+            <button class="nav-speed-btn" id="btn-sim-speed" onclick="cycleSimSpeed()" title="Simülasyon Hızı">6x</button>
+            <button class="nav-btn" id="btn-live-gps" onclick="toggleLiveGPS()">
+                <i class="fa-solid fa-compass"></i> <span>Canlı Konum</span>
+            </button>
+        </div>
+
+        <div class="gps-note" id="gps-note"></div>
+
+        <!-- Adım Adım Yol Tarifi -->
+        <div class="steps-list" id="steps-list"></div>
     </div>
 
     <!-- Sağ Analiz Paneli -->
@@ -738,7 +945,7 @@
     </div>
 </div>
 
-<!-- Leaflet & Turf.js (Gerçek Concave Hull & Alan Hesabı) -->
+<!-- Leaflet & Turf.js -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
 
@@ -763,7 +970,6 @@
             graphFile: "besiktas_graph.json",
             center: [41.0442, 29.0038],
             pois: [
-                // Eczaneler
                 { name: "Beşiktaş Merkez Eczanesi",   cat: "pharmacy", coords: [41.0427, 29.0056], detail: "Köyiçi Çarşı" },
                 { name: "Çarşı Eczanesi",             cat: "pharmacy", coords: [41.0436, 29.0046], detail: "Sinanpaşa" },
                 { name: "Akaretler Eczanesi",         cat: "pharmacy", coords: [41.0412, 29.0018], detail: "Süleyman Seba Cd." },
@@ -771,31 +977,26 @@
                 { name: "Abbasağa Eczanesi",          cat: "pharmacy", coords: [41.0468, 29.0050], detail: "Abbasağa Mh." },
                 { name: "Maçka Eczanesi",             cat: "pharmacy", coords: [41.0462, 28.9958], detail: "Vişnezade / Maçka" },
                 { name: "Fulya Eczanesi",             cat: "pharmacy", coords: [41.0525, 29.0005], detail: "Hakkı Yeten Cd." },
-                // Hastane / ASM
                 { name: "Sait Çiftçi Devlet Hastanesi", cat: "hospital", coords: [41.0492, 29.0076], detail: "Barbaros Bulvarı" },
                 { name: "Acıbadem Fulya Hastanesi",     cat: "hospital", coords: [41.0536, 28.9995], detail: "Fulya / Dikilitaş" },
                 { name: "Amerikan Hastanesi",           cat: "hospital", coords: [41.0513, 28.9929], detail: "Nişantaşı" },
                 { name: "Vişnezade Aile Sağlığı Mrk.",  cat: "hospital", coords: [41.0428, 29.0016], detail: "Aile Hekimliği" },
                 { name: "Sinanpaşa Aile Sağlığı Mrk.",  cat: "hospital", coords: [41.0446, 29.0059], detail: "Aile Hekimliği" },
-                // Restoran & Kafe
                 { name: "Beşiktaş Kahvaltıcılar Sokağı", cat: "food", coords: [41.0439, 29.0049], detail: "Çelebioğlu Sk." },
                 { name: "Balkan Lokantası (Beşiktaş)",   cat: "food", coords: [41.0434, 29.0058], detail: "Ev Yemekleri" },
                 { name: "Karadeniz Döner (Asım Usta)",   cat: "food", coords: [41.0429, 29.0052], detail: "Mumcu Bakkal Sk." },
                 { name: "Akaretler Kafe & Bistro Hattı", cat: "food", coords: [41.0405, 29.0012], detail: "Restoran & Kafe" },
                 { name: "Ihlamurdere Esnaf Lokantası",   cat: "food", coords: [41.0482, 29.0028], detail: "Türk Mutfağı" },
                 { name: "Maçka Kafe & Fırın",            cat: "food", coords: [41.0475, 28.9948], detail: "Kafe & Pastane" },
-                // Market & Fırın
                 { name: "Beşiktaş Balık Pazarı & Manav", cat: "market", coords: [41.0431, 29.0054], detail: "Taze Gıda Pazarı" },
                 { name: "Migros Jet (Barbaros)",         cat: "market", coords: [41.0448, 29.0072], detail: "Süpermarket" },
                 { name: "CarrefourSA (Ihlamurdere)",     cat: "market", coords: [41.0462, 29.0035], detail: "Market" },
                 { name: "Tarihi Beşiktaş Fırını",        cat: "market", coords: [41.0435, 29.0041], detail: "Fırın & Unlu Mam." },
                 { name: "Macrocenter (Akaretler)",       cat: "market", coords: [41.0410, 29.0005], detail: "Süpermarket" },
-                // Ulaşım
                 { name: "Beşiktaş Vapur İskelesi",       cat: "transit", coords: [41.0408, 29.0069], detail: "Şehir Hatları" },
                 { name: "Beşiktaş Meydan İETT",          cat: "transit", coords: [41.0422, 29.0072], detail: "Ana Otobüs Durağı" },
                 { name: "Yıldız Metro İstasyonu (M7)",   cat: "transit", coords: [41.0518, 29.0082], detail: "Asansörlü Metro" },
                 { name: "Maçka Teleferik Durağı",        cat: "transit", coords: [41.0440, 28.9922], detail: "TF1 Hattı" },
-                // Parklar
                 { name: "Abbasağa Parkı",                cat: "park", coords: [41.0465, 29.0063], detail: "14.500 m² Park" },
                 { name: "Şairler Sofrası Parkı",         cat: "park", coords: [41.0418, 29.0008], detail: "Vişnezade" },
                 { name: "Maçka Demokrasi Parkı",         cat: "park", coords: [41.0445, 28.9935], detail: "156.000 m² Park" },
@@ -812,35 +1013,29 @@
             graphFile: "sf_graph.json",
             center: [37.7925, -122.4145],
             pois: [
-                // Pharmacies
                 { name: "CVS Pharmacy (Hyde St)",       cat: "pharmacy", coords: [37.7903, -122.4164], detail: "24/7 Pharmacy" },
                 { name: "Walgreens (Polk St)",          cat: "pharmacy", coords: [37.7912, -122.4208], detail: "Polk Gulch" },
                 { name: "Walgreens (Stockton St)",      cat: "pharmacy", coords: [37.7939, -122.4078], detail: "Chinatown" },
                 { name: "Tin Wah Pharmacy",             cat: "pharmacy", coords: [37.7953, -122.4085], detail: "Local Pharmacy" },
                 { name: "Walgreens (Powell St)",        cat: "pharmacy", coords: [37.7866, -122.4082], detail: "Union Square" },
-                // Hospitals
                 { name: "Saint Francis Memorial Hosp.", cat: "hospital", coords: [37.7895, -122.4167], detail: "Emergency & Clinic" },
                 { name: "Chinese Hospital",             cat: "hospital", coords: [37.7955, -122.4084], detail: "Jackson St" },
                 { name: "North East Medical Services",  cat: "hospital", coords: [37.7950, -122.4076], detail: "Community Clinic" },
                 { name: "Sutter Health Van Ness",       cat: "hospital", coords: [37.7858, -122.4222], detail: "Medical Center" },
-                // Food
                 { name: "Nob Hill Cafe",                cat: "food", coords: [37.7932, -122.4126], detail: "Italian Restaurant" },
                 { name: "Swan Oyster Depot",            cat: "food", coords: [37.7908, -122.4206], detail: "Historic Seafood" },
                 { name: "House of Prime Rib",           cat: "food", coords: [37.7934, -122.4225], detail: "Van Ness Ave" },
                 { name: "Bob's Donuts & Pastry",        cat: "food", coords: [37.7918, -122.4211], detail: "24/7 Bakery & Cafe" },
                 { name: "Z & Y Restaurant",             cat: "food", coords: [37.7959, -122.4061], detail: "Sichuan Cuisine" },
                 { name: "Blue Bottle Coffee",           cat: "food", coords: [37.7872, -122.4055], detail: "Specialty Coffee" },
-                // Markets
                 { name: "Trader Joe's (Nob Hill)",      cat: "market", coords: [37.7905, -122.4168], detail: "Hyde & California" },
                 { name: "Le Beau Market",               cat: "market", coords: [37.7935, -122.4148], detail: "Neighborhood Grocery" },
                 { name: "Whole Foods Market",           cat: "market", coords: [37.7901, -122.4235], detail: "Franklin & California" },
                 { name: "Stockton St Produce Market",   cat: "market", coords: [37.7945, -122.4079], detail: "Fresh Market" },
-                // Transit
                 { name: "California & Mason Cable Car", cat: "transit", coords: [37.7915, -122.4109], detail: "Cable Car Line" },
                 { name: "Chinatown - Rose Pak Station", cat: "transit", coords: [37.7948, -122.4076], detail: "T-Third Metro" },
                 { name: "Van Ness BRT Station",         cat: "transit", coords: [37.7906, -122.4224], detail: "Rapid Bus Corridor" },
                 { name: "Powell St BART / Muni",        cat: "transit", coords: [37.7844, -122.4079], detail: "Regional Rail" },
-                // Parks
                 { name: "Huntington Park",              cat: "park", coords: [37.7922, -122.4121], detail: "9.200 m² Hilltop Park" },
                 { name: "Ina Coolbrith Park",           cat: "park", coords: [37.7981, -122.4132], detail: "Steep Stair Park" },
                 { name: "Helen Wills Park",             cat: "park", coords: [37.7957, -122.4206], detail: "Community Park" },
@@ -854,7 +1049,7 @@
     };
 
     /* =====================================================================
-       2. HIZLI BINARY MIN-HEAP (GERÇEK DİJKSTRA MOTORU İÇİN)
+       2. BINARY MIN-HEAP (GERÇEK DİJKSTRA MOTORU)
        ===================================================================== */
     class MinHeap {
         constructor() { this.data = []; }
@@ -891,7 +1086,7 @@
     }
 
     /* =====================================================================
-       3. HARİTA VE KATMAN KURULUMU (CANVAS RENDERER İLE 60FPS)
+       3. HARİTA VE KATMAN KURULUMU
        ===================================================================== */
     const map = L.map('map', {
         center: cityConfig.besiktas.center,
@@ -930,22 +1125,44 @@
     const networkLayer = L.layerGroup().addTo(map);
     const barrierLayer = L.layerGroup().addTo(map);
     const routeLayer = L.layerGroup().addTo(map);
+    const progressLayer = L.layerGroup().addTo(map);
     const poiLayer = L.layerGroup().addTo(map);
+
     let homeMarker = null;
+    let navMarker = null;
+    let currentNavBearing = 0;
 
     /* =====================================================================
-       4. UYGULAMA DURUMU (STATE) & GRAF ÖNBELLEĞİ
+       4. UYGULAMA DURUMU (STATE) & NAVİGASYON MOTORU DEĞİŞKENLERİ
        ===================================================================== */
-    const graphCache = {}; // { besiktas: { nodes, edges, adj, hasNonStep }, sf: ... }
+    const graphCache = {};
     let currentCityKey = 'besiktas';
     let currentClickLatLng = cityConfig.besiktas.center;
     let currentStartNode = 0;
     let targetMinutes = 15;
     let mobilityCondition = 'standard';
-    let baseSpeedMs = 1.35; // m/s
-    let userWeightKg = 69;
+    let baseSpeedMs = 1.35;
     let lastDijkstra = null;
     let selectedPoiName = null;
+
+    // Aktif rota & simülasyon state'i
+    let activeRoute = null; // { segments: [...], steps: [...], totalMeters, totalTimeSec, item }
+    let simState = {
+        running: false,
+        rafId: null,
+        lastTs: 0,
+        elapsedSimSec: 0,
+        speedMult: 6,
+        speeds: [1, 3, 6, 12]
+    };
+
+    // Canlı GPS & Pusula state'i
+    let gpsState = {
+        active: false,
+        watchId: null,
+        lastCoords: null,
+        compassHandler: null
+    };
 
     map.on('click', function(e) {
         currentClickLatLng = [e.latlng.lat, e.latlng.lng];
@@ -954,7 +1171,94 @@
     });
 
     /* =====================================================================
-       5. GERÇEK GRAF YÜKLEME & KOMŞULUK LİSTESİ (ADJACENCY LIST)
+       5. YÖN / AÇI (BEARING) VE PUSULA YARDIMCI FONKSİYONLARI
+       ===================================================================== */
+    function getBearing(lat1, lon1, lat2, lon2) {
+        const toRad = Math.PI / 180;
+        const phi1 = lat1 * toRad, phi2 = lat2 * toRad;
+        const dLam = (lon2 - lon1) * toRad;
+        const y = Math.sin(dLam) * Math.cos(phi2);
+        const x = Math.cos(phi1) * Math.sin(phi2) - Math.sin(phi1) * Math.cos(phi2) * Math.cos(dLam);
+        return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+    }
+
+    function normalizeAngleDelta(delta) {
+        let d = ((delta + 180) % 360 + 360) % 360 - 180;
+        return d;
+    }
+
+    function lerpBearing(fromDeg, toDeg, t) {
+        const diff = normalizeAngleDelta(toDeg - fromDeg);
+        return (fromDeg + diff * t + 360) % 360;
+    }
+
+    function bearingToTurkishCompass(deg) {
+        const dirs = [
+            { short: "K",  full: "Kuzey" },
+            { short: "KD", full: "Kuzeydoğu" },
+            { short: "D",  full: "Doğu" },
+            { short: "GD", full: "Güneydoğu" },
+            { short: "G",  full: "Güney" },
+            { short: "GB", full: "Güneybatı" },
+            { short: "B",  full: "Batı" },
+            { short: "KB", full: "Kuzeybatı" }
+        ];
+        const idx = Math.round(((deg % 360) / 45)) % 8;
+        return dirs[idx];
+    }
+
+    // Yöne göre dönen SVG Navigasyon İkonu oluştur / güncelle
+    function createOrUpdateNavMarker(lat, lon, bearingDeg) {
+        currentNavBearing = bearingDeg;
+        const html = `
+            <div class="nav-puck-wrap">
+                <div class="nav-puck-rotator" id="nav-puck-rotator" style="transform: rotate(${bearingDeg.toFixed(1)}deg);">
+                    <svg viewBox="0 0 64 64" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="fovCone" x1="0" y1="1" x2="0" y2="0">
+                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.58"/>
+                                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Görüş / Yön Konisi -->
+                        <path d="M32 32 L14 6 A28 28 0 0 1 50 6 Z" fill="url(#fovCone)"/>
+                        <!-- Dış Halka -->
+                        <circle cx="32" cy="32" r="12" fill="#0f172a" stroke="#ffffff" stroke-width="2.5"/>
+                        <!-- Yön Oku -->
+                        <path d="M32 21 L38.5 36 L32 32.8 L25.5 36 Z" fill="#38bdf8"/>
+                    </svg>
+                </div>
+            </div>
+        `;
+
+        if (!navMarker) {
+            const icon = L.divIcon({
+                className: '',
+                html,
+                iconSize: [56, 56],
+                iconAnchor: [28, 28]
+            });
+            navMarker = L.marker([lat, lon], { icon, zIndexOffset: 1000 }).addTo(map);
+        } else {
+            navMarker.setLatLng([lat, lon]);
+            const rotEl = navMarker.getElement()?.querySelector('.nav-puck-rotator');
+            if (rotEl) rotEl.style.transform = `rotate(${bearingDeg.toFixed(1)}deg)`;
+        }
+
+        const c = bearingToTurkishCompass(bearingDeg);
+        document.getElementById('hud-compass').innerText = c.short;
+        document.getElementById('hud-deg').innerText = `${Math.round(bearingDeg)}°`;
+    }
+
+    function removeNavMarker() {
+        if (navMarker) {
+            map.removeLayer(navMarker);
+            navMarker = null;
+        }
+    }
+
+    /* =====================================================================
+       6. GERÇEK GRAF YÜKLEME
        ===================================================================== */
     function setEngineStatus(state, text) {
         const el = document.getElementById('engine-status');
@@ -979,7 +1283,7 @@
             const hasNonStep = new Uint8Array(N);
 
             for (let i = 0; i < raw.edges.length; i++) {
-                const e = raw.edges[i]; // [u, v, len, grade, steps, tactile]
+                const e = raw.edges[i];
                 adj[e[0]].push(e);
                 if (e[4] === 0) {
                     hasNonStep[e[0]] = 1;
@@ -987,14 +1291,8 @@
                 }
             }
 
-            const graphObj = {
-                nodes: raw.nodes,
-                edges: raw.edges,
-                adj,
-                hasNonStep
-            };
+            const graphObj = { nodes: raw.nodes, edges: raw.edges, adj, hasNonStep };
 
-            // POI'leri gerçek sokak kavşaklarına oturt (snap-to-network)
             cfg.pois.forEach(poi => {
                 poi.nodeIdx = findNearestNode(graphObj, poi.coords[0], poi.coords[1], false);
                 poi.accessibleNodeIdx = findNearestNode(graphObj, poi.coords[0], poi.coords[1], true);
@@ -1011,35 +1309,29 @@
             banner.innerHTML = `
                 <strong><i class="fa-solid fa-circle-exclamation"></i> ${cfg.graphFile} okunamadı.</strong><br>
                 • Dosyayı doğrudan çift tıklayarak (<code>file://</code>) açtıysanız tarayıcı güvenliği JSON okumasını engeller.<br>
-                • <b>GitHub Pages</b> linkinizden açın veya klasörde <code>python3 -m http.server 8000</code> çalıştırıp <code>http://localhost:8000</code> adresine girin.<br>
-                • <code>besiktas_graph.json</code> ve <code>sf_graph.json</code> dosyalarının <code>index.html</code> ile aynı klasörde olduğundan emin olun.
+                • <b>GitHub Pages</b> linkinizden açın veya klasörde <code>python3 -m http.server 8000</code> çalıştırın.
             `;
             throw err;
         }
     }
 
     function findNearestNode(graph, lat, lon, requireNonStep) {
-        let bestIdx = 0;
-        let bestDistSq = Infinity;
+        let bestIdx = 0, bestDistSq = Infinity;
         const cosLat = Math.cos(lat * Math.PI / 180);
-        const nodes = graph.nodes;
-        const nonStep = graph.hasNonStep;
+        const nodes = graph.nodes, nonStep = graph.hasNonStep;
 
         for (let i = 0; i < nodes.length; i++) {
             if (requireNonStep && !nonStep[i]) continue;
             const dLat = nodes[i][0] - lat;
             const dLon = (nodes[i][1] - lon) * cosLat;
             const d2 = dLat * dLat + dLon * dLon;
-            if (d2 < bestDistSq) {
-                bestDistSq = d2;
-                bestIdx = i;
-            }
+            if (d2 < bestDistSq) { bestDistSq = d2; bestIdx = i; }
         }
         return bestIdx;
     }
 
     /* =====================================================================
-       6. BİYOMEKANİK HIZ + YÖNLÜ TOBLER EĞİM MALİYET MODELİ
+       7. BİYOMEKANİK HIZ + YÖNLÜ TOBLER EĞİM MALİYET MODELİ
        ===================================================================== */
     function calculatePhysiology() {
         const age = parseFloat(document.getElementById('inp-age').value) || 25;
@@ -1047,7 +1339,6 @@
         const weight = parseFloat(document.getElementById('inp-weight').value) || 70;
         const gender = document.getElementById('inp-gender').value;
         const activity = document.getElementById('inp-activity').value;
-        userWeightKg = weight;
 
         const bmi = (weight / Math.pow(height / 100, 2)).toFixed(1);
         const bmiEl = document.getElementById('bmi-badge');
@@ -1057,7 +1348,6 @@
         else if (bmi <= 29.9) bmiEl.style.color = '#f59e0b';
         else bmiEl.style.color = '#f43f5e';
 
-        // Knoblauch & Bohannon Yaya Hız Modeli (m/s)
         let speedMs = 1.35;
         if (age > 30) speedMs -= (age - 30) * 0.006;
         if (age > 65) speedMs -= (age - 65) * 0.009;
@@ -1094,50 +1384,40 @@
         runNetworkAnalysis();
     }
 
-    // Her sokak segmenti [u, v, length_m, grade, is_steps, has_tactile] için geçiş süresi (saniye)
     const TOBLER_FLAT = Math.exp(-3.5 * 0.05);
 
     function computeEdgeTravelTime(edge) {
         const length = edge[2];
-        const grade = edge[3];   // Yönlü eğim: + yokuş yukarı, - yokuş aşağı
+        const grade = edge[3];
         const isSteps = edge[4];
         const hasTactile = edge[5];
 
-        // 1. Merdiven Bariyeri
         if ((mobilityCondition === 'stroller' || mobilityCondition === 'cane') && isSteps === 1) {
             return Infinity;
         }
 
-        // 2. Yönlü Tobler Eğim Fonksiyonu
-        // W(s) = V0 * exp(-k * |s + 0.05|) / exp(-3.5 * 0.05)
         let k = 3.5;
         if (mobilityCondition === 'stroller' || mobilityCondition === 'cane') {
-            // Yokuş yukarı ve dik inişlerde pusetli/yaşlı daha çok zorlanır
             k = grade > 0 ? 5.8 : 4.6;
         }
         let speed = baseSpeedMs * (Math.exp(-k * Math.abs(grade + 0.05)) / TOBLER_FLAT);
 
-        // 3. Çok dik yokuşlarda ek yorgunluk katsayısı (pusetli / yaşlı)
         if ((mobilityCondition === 'stroller' || mobilityCondition === 'cane') && grade > 0.12) {
             speed *= 0.65;
         }
-
-        // 4. Merdiven hızı (Engelsiz / Görme Engelli)
         if (isSteps === 1) {
             speed *= (mobilityCondition === 'blind') ? 0.45 : 0.58;
         }
-
-        // 5. Görme Engelli Kılavuz İz (Tactile Paving) Önceliği
         if (mobilityCondition === 'blind') {
             speed *= (hasTactile === 1) ? 1.08 : 0.78;
         }
 
         speed = Math.max(0.15, speed);
-        return length / speed; // saniye
+        return length / speed;
     }
 
     /* =====================================================================
-       7. GERÇEK DİJKSTRA AĞ ANALİZİ
+       8. GERÇEK DİJKSTRA (PARENT + EXACT EDGE KAYDI)
        ===================================================================== */
     function runDijkstra(graph, startIdx) {
         const N = graph.nodes.length;
@@ -1147,6 +1427,7 @@
         const maxSlope = new Float32Array(N);
         const usedSteps = new Uint8Array(N);
         const parent = new Int32Array(N);
+        const parentEdge = new Array(N).fill(null);
 
         distTime.fill(Infinity);
         distMeters.fill(Infinity);
@@ -1181,12 +1462,13 @@
                     maxSlope[v] = Math.max(maxSlope[u], Math.abs(edge[3]));
                     usedSteps[v] = usedSteps[u] || edge[4];
                     parent[v] = u;
+                    parentEdge[v] = edge;
                     heap.push(v, nextTime);
                 }
             }
         }
 
-        return { distTime, distMeters, elevGain, maxSlope, usedSteps, parent };
+        return { distTime, distMeters, elevGain, maxSlope, usedSteps, parent, parentEdge };
     }
 
     async function runNetworkAnalysis() {
@@ -1200,15 +1482,14 @@
         lastDijkstra = runDijkstra(graph, currentStartNode);
         const elapsedMs = Math.round(performance.now() - t0);
 
-        const startElev = graph.nodes[currentStartNode][2];
-        document.getElementById('tele-elev').innerText = `${startElev.toFixed(1)} m`;
+        document.getElementById('tele-elev').innerText = `${graph.nodes[currentStartNode][2].toFixed(1)} m`;
         setEngineStatus('', `Dijkstra: ${elapsedMs} ms • ${graph.nodes.length.toLocaleString('tr-TR')} Kavşak`);
 
         renderCurrentAnalysis();
     }
 
     /* =====================================================================
-       8. GERÇEK SOKAK İZOKRONU, BARİYERLER VE DONATI DEĞERLENDİRMESİ
+       9. SOKAK İZOKRONU VE DONATI LİSTESİ
        ===================================================================== */
     function renderCurrentAnalysis() {
         const graph = graphCache[currentCityKey];
@@ -1221,14 +1502,13 @@
 
         const nodes = graph.nodes;
         const edges = graph.edges;
-        const { distTime, distMeters, elevGain, maxSlope, usedSteps } = lastDijkstra;
+        const { distTime } = lastDijkstra;
         const limitSec = targetMinutes * 60;
 
-        // Başlangıç Noktası (Ağa oturtulmuş gerçek kavşak)
         const startCoord = [nodes[currentStartNode][0], nodes[currentStartNode][1]];
         if (homeMarker) map.removeLayer(homeMarker);
         homeMarker = L.circleMarker(startCoord, {
-            radius: 7.5,
+            radius: 7,
             fillColor: '#ef4444',
             color: '#ffffff',
             weight: 2.5,
@@ -1241,12 +1521,9 @@
             </div>
         `);
 
-        // Ulaşılabilen sokak segmentlerini süre bantlarına ayır (MultiPolyline + Canvas)
-        const band1 = [], band2 = [], band3 = [];
-        const blockedStepsSegs = [];
+        const band1 = [], band2 = [], band3 = [], blockedStepsSegs = [];
         const seenUndirected = new Set();
-        let totalReachableMeters = 0;
-        let gradeWeightedSum = 0;
+        let totalReachableMeters = 0, gradeWeightedSum = 0;
         const stepBarrierMode = (mobilityCondition === 'stroller' || mobilityCondition === 'cane');
 
         for (let i = 0; i < edges.length; i++) {
@@ -1257,7 +1534,6 @@
             const key = u < v ? `${u}_${v}` : `${v}_${u}`;
             if (seenUndirected.has(key)) continue;
 
-            // Merdiven bariyeri kontrolü (erişilebilen sınıra komşu engellenmiş merdivenler)
             if (stepBarrierMode && e[4] === 1 && (tu <= limitSec || tv <= limitSec)) {
                 seenUndirected.add(key);
                 blockedStepsSegs.push([[nodes[u][0], nodes[u][1]], [nodes[v][0], nodes[v][1]]]);
@@ -1291,12 +1567,10 @@
             }).addTo(barrierLayer);
         }
 
-        // Ortalama eğim ve erişilen sokak uzunluğu
         const avgGradePct = totalReachableMeters > 0 ? ((gradeWeightedSum / totalReachableMeters) * 100).toFixed(1) : '0.0';
         document.getElementById('tele-avg-grade').innerText = `%${avgGradePct}`;
         document.getElementById('stat-street-km').innerText = `${(totalReachableMeters / 1000).toFixed(1)} km`;
 
-        // Gerçek İzokron Poligonu (Turf.js Concave Hull, hızlı grid-sadeleştirme ile)
         const gridMap = new Map();
         for (let i = 0; i < nodes.length; i++) {
             if (distTime[i] <= limitSec) {
@@ -1311,28 +1585,17 @@
             const fc = turf.featureCollection(hullPts);
             let hull = null;
             try { hull = turf.concave(fc, { maxEdge: 0.25, units: 'kilometers' }); } catch (_) {}
-            if (!hull) {
-                try { hull = turf.concave(fc, { maxEdge: 0.55, units: 'kilometers' }); } catch (_) {}
-            }
-            if (!hull) {
-                try { hull = turf.convex(fc); } catch (_) {}
-            }
+            if (!hull) { try { hull = turf.concave(fc, { maxEdge: 0.55, units: 'kilometers' }); } catch (_) {} }
+            if (!hull) { try { hull = turf.convex(fc); } catch (_) {} }
             if (hull) {
                 areaKm2 = turf.area(hull) / 1e6;
                 L.geoJSON(hull, {
-                    style: {
-                        color: '#0284c7',
-                        weight: 2,
-                        dashArray: '5, 5',
-                        fillColor: '#38bdf8',
-                        fillOpacity: 0.14
-                    }
+                    style: { color: '#0284c7', weight: 2, dashArray: '5, 5', fillColor: '#38bdf8', fillOpacity: 0.14 }
                 }).addTo(hullLayer);
             }
         }
         document.getElementById('stat-area').innerText = `${areaKm2.toFixed(2)} km²`;
 
-        // Donatıları Gerçek Dijkstra Sonuçlarına Göre Değerlendir
         renderPOIs(graph, limitSec);
     }
 
@@ -1346,10 +1609,8 @@
         const reachableCountsByCat = {};
         Object.keys(categories).forEach(k => reachableCountsByCat[k] = 0);
 
-        let selectedTotal = 0;
-        let selectedAccessible = 0;
+        let selectedTotal = 0, selectedAccessible = 0;
         const enriched = [];
-
         const stepBarrierMode = (mobilityCondition === 'stroller' || mobilityCondition === 'cane');
 
         cfg.pois.forEach(poi => {
@@ -1368,33 +1629,22 @@
             if (isReachable) selectedAccessible++;
 
             enriched.push({
-                poi,
-                targetNode,
-                timeSec,
-                meters,
-                climb,
-                slopeMax,
-                hasRoute,
-                isReachable,
+                poi, targetNode, timeSec, meters, climb, slopeMax, hasRoute, isReachable,
                 stepsUsed: usedSteps[targetNode] === 1
             });
         });
 
         renderCategoryChips(reachableCountsByCat);
-
-        // Gerçek yürüme süresine göre sırala
         enriched.sort((a, b) => a.timeSec - b.timeSec);
 
         enriched.forEach(item => {
-            const { poi, targetNode, timeSec, meters, climb, slopeMax, hasRoute, isReachable, stepsUsed } = item;
+            const { poi, timeSec, meters, climb, hasRoute, isReachable } = item;
             const catCfg = categories[poi.cat];
-
             if (onlyReachable && !isReachable) return;
 
             const minsText = hasRoute ? `${Math.max(1, Math.round(timeSec / 60))} dk` : 'Yok';
             const distText = hasRoute ? `${Math.round(meters)} m` : 'Bariyer';
 
-            // Harita İkonu
             const iconClass = isReachable ? '' : (hasRoute ? 'outside' : 'blocked');
             const divIcon = L.divIcon({
                 className: '',
@@ -1424,10 +1674,10 @@
                 </div>
             `);
             marker.on('click', () => {
+                selectedPoiName = poi.name;
                 if (hasRoute) drawRealDijkstraRoute(item);
             });
 
-            // Sağ Panel Kartı
             const card = document.createElement('div');
             card.className = `poi-card ${selectedPoiName === poi.name ? 'selected' : ''}`;
             const shortStatus = isReachable ? 'Erişilebilir' : (!hasRoute ? 'Merdiven Engeli' : 'Menzil Dışı');
@@ -1456,7 +1706,6 @@
                 selectedPoiName = poi.name;
                 document.querySelectorAll('.poi-card').forEach(c => c.classList.remove('selected'));
                 card.classList.add('selected');
-                map.flyTo(poi.coords, 16);
                 marker.openPopup();
                 if (hasRoute) drawRealDijkstraRoute(item);
                 else clearSelectedRoute();
@@ -1476,49 +1725,500 @@
     }
 
     /* =====================================================================
-       9. GERÇEK SOKAK ROTASI ÇİZİMİ (DİJKSTRA PARENT BACKTRACKING)
+       10. ADIM ADIM YOL TARİFİ (TURN-BY-TURN) & YÖNLÜ NAVİGASYON MOTORU
        ===================================================================== */
+    function getManeuverInfo(deltaDeg, isStepsChanged, isNowSteps) {
+        if (isStepsChanged) {
+            if (isNowSteps) return { icon: "fa-stairs", text: "Merdivenlere gir" };
+            return { icon: "fa-arrow-up", text: "Merdivenden çık, düz devam et" };
+        }
+        if (deltaDeg >= 125)  return { icon: "fa-share",      text: "Keskin sağa dön" };
+        if (deltaDeg >= 52)   return { icon: "fa-turn-up",    text: "Sağa dön",           flip: false, rot: 90 };
+        if (deltaDeg >= 24)   return { icon: "fa-arrow-up",   text: "Hafif sağa sap",     rot: 45 };
+        if (deltaDeg <= -125) return { icon: "fa-reply",      text: "Keskin sola dön" };
+        if (deltaDeg <= -52)  return { icon: "fa-turn-up",    text: "Sola dön",           flip: true };
+        if (deltaDeg <= -24)  return { icon: "fa-arrow-up",   text: "Hafif sola sap",     rot: -45 };
+        return { icon: "fa-arrow-up", text: "Düz ilerle" };
+    }
+
+    function renderManeuverIconHtml(m) {
+        let style = "";
+        if (m.flip) style = "transform: scaleX(-1);";
+        else if (m.rot) style = `transform: rotate(${m.rot}deg);`;
+        return `<i class="fa-solid ${m.icon}" style="${style}"></i>`;
+    }
+
+    function buildTurnByTurnSteps(segments, poiName) {
+        if (segments.length === 0) return [];
+
+        const steps = [];
+        let firstComp = bearingToTurkishCompass(segments[0].bearing);
+        let curr = {
+            maneuver: { icon: "fa-location-arrow", text: `${firstComp.full} yönünde başla` },
+            coord: [segments[0].lat1, segments[0].lon1],
+            bearing: segments[0].bearing,
+            startDist: 0,
+            endDist: segments[0].length,
+            startTime: 0,
+            endTime: segments[0].timeSec,
+            length: segments[0].length,
+            weightedGrade: segments[0].grade * segments[0].length,
+            isSteps: segments[0].isSteps
+        };
+
+        for (let i = 1; i < segments.length; i++) {
+            const prev = segments[i - 1];
+            const seg = segments[i];
+            const delta = normalizeAngleDelta(seg.bearing - prev.bearing);
+            const stepsChanged = seg.isSteps !== prev.isSteps;
+
+            if (Math.abs(delta) < 24 && !stepsChanged) {
+                curr.length += seg.length;
+                curr.endDist += seg.length;
+                curr.endTime += seg.timeSec;
+                curr.weightedGrade += seg.grade * seg.length;
+            } else {
+                steps.push(curr);
+                curr = {
+                    maneuver: getManeuverInfo(delta, stepsChanged, seg.isSteps === 1),
+                    coord: [seg.lat1, seg.lon1],
+                    bearing: seg.bearing,
+                    startDist: seg.cumDistStart,
+                    endDist: seg.cumDistEnd,
+                    startTime: seg.cumTimeStart,
+                    endTime: seg.cumTimeEnd,
+                    length: seg.length,
+                    weightedGrade: seg.grade * seg.length,
+                    isSteps: seg.isSteps
+                };
+            }
+        }
+        steps.push(curr);
+
+        // Varış adımı
+        const lastSeg = segments[segments.length - 1];
+        steps.push({
+            maneuver: { icon: "fa-flag-checkered", text: `${poiName} hedefine ulaştınız` },
+            coord: [lastSeg.lat2, lastSeg.lon2],
+            bearing: lastSeg.bearing,
+            startDist: lastSeg.cumDistEnd,
+            endDist: lastSeg.cumDistEnd,
+            startTime: lastSeg.cumTimeEnd,
+            endTime: lastSeg.cumTimeEnd,
+            length: 0,
+            weightedGrade: 0,
+            isSteps: 0,
+            isArrive: true
+        });
+
+        return steps;
+    }
+
     function drawRealDijkstraRoute(item) {
+        stopWalkSimulation();
         routeLayer.clearLayers();
+        progressLayer.clearLayers();
+
         const graph = graphCache[currentCityKey];
         const nodes = graph.nodes;
-        const parent = lastDijkstra.parent;
+        const { parent, parentEdge } = lastDijkstra;
 
-        const pathCoords = [];
+        // Yol segmentlerini baştan sona topla
+        const edgeList = [];
         let curr = item.targetNode;
         let safety = 0;
-        while (curr !== -1 && safety < 5000) {
-            pathCoords.push([nodes[curr][0], nodes[curr][1]]);
+        while (curr !== -1 && parent[curr] !== -1 && safety < 5000) {
+            edgeList.push({ u: parent[curr], v: curr, edge: parentEdge[curr] });
             curr = parent[curr];
             safety++;
         }
-        pathCoords.reverse();
+        edgeList.reverse();
+        if (edgeList.length === 0) return;
 
-        if (pathCoords.length < 2) return;
+        const pathCoords = [[nodes[edgeList[0].u][0], nodes[edgeList[0].u][1]]];
+        const segments = [];
+        let cumDist = 0, cumTime = 0;
 
-        // Alt gölge çizgisi + üst parlak rota çizgisi
-        L.polyline(pathCoords, { color: '#0f172a', weight: 7, opacity: 0.75 }).addTo(routeLayer);
-        L.polyline(pathCoords, { color: '#fbbf24', weight: 4, opacity: 0.98 }).addTo(routeLayer);
+        for (let i = 0; i < edgeList.length; i++) {
+            const { u, v, edge } = edgeList[i];
+            const n1 = nodes[u], n2 = nodes[v];
+            const len = edge[2];
+            const grade = edge[3];
+            const isSteps = edge[4];
+            const segTime = computeEdgeTravelTime(edge);
+            const bearing = getBearing(n1[0], n1[1], n2[0], n2[1]);
 
-        // Rota detay kartını doldur
+            pathCoords.push([n2[0], n2[1]]);
+            segments.push({
+                lat1: n1[0], lon1: n1[1], elev1: n1[2],
+                lat2: n2[0], lon2: n2[1], elev2: n2[2],
+                length: len,
+                grade,
+                isSteps,
+                timeSec: segTime,
+                bearing,
+                cumDistStart: cumDist,
+                cumDistEnd: cumDist + len,
+                cumTimeStart: cumTime,
+                cumTimeEnd: cumTime + segTime
+            });
+
+            cumDist += len;
+            cumTime += segTime;
+        }
+
+        // Rota çizgisi (gölge + turuncu ana yol)
+        L.polyline(pathCoords, { color: '#0f172a', weight: 8, opacity: 0.78 }).addTo(routeLayer);
+        const mainRouteLine = L.polyline(pathCoords, { color: '#f59e0b', weight: 4.5, opacity: 0.98 }).addTo(routeLayer);
+
+        // Haritayı rotaya ortala
+        map.fitBounds(mainRouteLine.getBounds(), { paddingTopLeft: [40, 40], paddingBottomRight: [370, 220], maxZoom: 17 });
+
+        // Adım adım talimatları oluştur
+        const steps = buildTurnByTurnSteps(segments, item.poi.name);
+        activeRoute = {
+            segments,
+            steps,
+            totalMeters: cumDist,
+            totalTimeSec: cumTime,
+            item
+        };
+
+        // Başlangıç noktasında yönlü ikonu ilk sokağın açısına döndürerek yerleştir
+        createOrUpdateNavMarker(segments[0].lat1, segments[0].lon1, segments[0].bearing);
+
+        // Panel metriklerini güncelle
         const catCfg = categories[item.poi.cat];
         document.getElementById('rc-cat').innerText = `${catCfg.label} • ${item.stepsUsed ? 'Merdiven İçeriyor' : 'Merdivensiz Gerçek Rota'}`;
         document.getElementById('rc-name').innerText = item.poi.name;
-        document.getElementById('rc-dist').innerText = `${Math.round(item.meters)} m`;
-        document.getElementById('rc-time').innerText = `${(item.timeSec / 60).toFixed(1)} dk`;
+        document.getElementById('rc-dist').innerText = `${Math.round(cumDist)} m`;
+        document.getElementById('rc-time').innerText = `${(cumTime / 60).toFixed(1)} dk`;
         document.getElementById('rc-climb').innerText = `+${Math.round(item.climb)} m`;
         document.getElementById('rc-slope').innerText = `%${(item.slopeMax * 100).toFixed(1)}`;
-        document.getElementById('route-card').style.display = 'block';
+
+        renderStepsList(0);
+        updateLiveHUD(0, cumDist, segments[0].grade, segments[0].elev1, steps[0].length);
+
+        document.getElementById('route-card').classList.add('open');
     }
 
-    function clearSelectedRoute() {
-        routeLayer.clearLayers();
-        selectedPoiName = null;
-        document.getElementById('route-card').style.display = 'none';
+    function renderStepsList(activeStepIdx) {
+        const listEl = document.getElementById('steps-list');
+        listEl.innerHTML = '';
+        if (!activeRoute) return;
+
+        activeRoute.steps.forEach((st, idx) => {
+            const row = document.createElement('div');
+            const stateClass = idx === activeStepIdx ? 'active-step' : (idx < activeStepIdx ? 'done-step' : '');
+            row.className = `step-row ${stateClass}`;
+            row.id = `step-row-${idx}`;
+
+            let subText = '';
+            if (st.isArrive) {
+                subText = 'Varış noktası';
+            } else {
+                const avgG = st.length > 0 ? (st.weightedGrade / st.length) * 100 : 0;
+                const slopeStr = Math.abs(avgG) < 1.5
+                    ? 'Düz yol'
+                    : (avgG > 0 ? `Yokuş yukarı +%${avgG.toFixed(1)} ↑` : `Yokuş aşağı %${avgG.toFixed(1)} ↓`);
+                subText = st.isSteps ? `⚠️ Merdivenli geçiş • ${slopeStr}` : slopeStr;
+            }
+
+            row.innerHTML = `
+                <div class="step-left">
+                    <div class="step-ico">${renderManeuverIconHtml(st.maneuver)}</div>
+                    <div>
+                        <div class="step-desc">${st.maneuver.text}</div>
+                        <div class="step-sub">${subText}</div>
+                    </div>
+                </div>
+                <div class="step-dist">${st.isArrive ? 'Hedef' : `${Math.round(st.length)} m`}</div>
+            `;
+
+            row.onclick = () => {
+                map.flyTo(st.coord, 17, { duration: 0.45 });
+                if (!simState.running) {
+                    createOrUpdateNavMarker(st.coord[0], st.coord[1], st.bearing);
+                    highlightActiveStep(idx);
+                    const rem = Math.max(0, activeRoute.totalMeters - st.startDist);
+                    const avgG = st.length > 0 ? st.weightedGrade / st.length : 0;
+                    updateLiveHUD(idx, rem, avgG, null, st.length);
+                }
+            };
+            listEl.appendChild(row);
+        });
+    }
+
+    function highlightActiveStep(activeIdx) {
+        if (!activeRoute) return;
+        activeRoute.steps.forEach((_, idx) => {
+            const el = document.getElementById(`step-row-${idx}`);
+            if (!el) return;
+            el.classList.toggle('active-step', idx === activeIdx);
+            el.classList.toggle('done-step', idx < activeIdx);
+        });
+        const activeEl = document.getElementById(`step-row-${activeIdx}`);
+        if (activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
+    function updateLiveHUD(stepIdx, remMeters, segGrade, elevM, distToNextTurn) {
+        if (!activeRoute) return;
+        const st = activeRoute.steps[stepIdx];
+        const nextSt = activeRoute.steps[stepIdx + 1];
+
+        document.getElementById('hud-icon').innerHTML = renderManeuverIconHtml(st.maneuver);
+
+        if (st.isArrive) {
+            document.getElementById('hud-text').innerText = st.maneuver.text;
+            document.getElementById('hud-sub').innerText = `Rota tamamlandı • Toplam ${Math.round(activeRoute.totalMeters)} m`;
+        } else {
+            const nextHint = nextSt && !nextSt.isArrive
+                ? `${Math.max(1, Math.round(distToNextTurn))} m sonra: ${nextSt.maneuver.text}`
+                : `${Math.max(1, Math.round(distToNextTurn))} m sonra hedefe varış`;
+            document.getElementById('hud-text').innerText = st.maneuver.text;
+            const gPct = (segGrade * 100).toFixed(1);
+            const gSign = segGrade >= 0 ? '+' : '';
+            const elevPart = elevM !== null ? ` • ${elevM.toFixed(0)}m` : '';
+            document.getElementById('hud-sub').innerText = `${nextHint} | Eğim: ${gSign}%${gPct}${elevPart}`;
+        }
     }
 
     /* =====================================================================
-       10. KATEGORİ FİLTRE VE KONTROL BUTONLARI
+       11. CANLI YÜRÜYÜŞ SİMÜLASYONU (TOBLER HIZIYLA ANİMASYON)
+       ===================================================================== */
+    function toggleWalkSimulation() {
+        if (!activeRoute) return;
+        if (gpsState.active) stopLiveGPS();
+
+        if (simState.running) {
+            pauseWalkSimulation();
+        } else {
+            // Bitti ise baştan başlat
+            if (simState.elapsedSimSec >= activeRoute.totalTimeSec) {
+                simState.elapsedSimSec = 0;
+            }
+            simState.running = true;
+            simState.lastTs = performance.now();
+            updatePlayButtonUI();
+            simState.rafId = requestAnimationFrame(stepWalkSimulation);
+        }
+    }
+
+    function pauseWalkSimulation() {
+        simState.running = false;
+        if (simState.rafId) cancelAnimationFrame(simState.rafId);
+        simState.rafId = null;
+        updatePlayButtonUI();
+    }
+
+    function stopWalkSimulation() {
+        pauseWalkSimulation();
+        simState.elapsedSimSec = 0;
+    }
+
+    function cycleSimSpeed() {
+        const idx = simState.speeds.indexOf(simState.speedMult);
+        simState.speedMult = simState.speeds[(idx + 1) % simState.speeds.length];
+        document.getElementById('btn-sim-speed').innerText = `${simState.speedMult}x`;
+    }
+
+    function updatePlayButtonUI() {
+        const btn = document.getElementById('btn-sim-play');
+        if (simState.running) {
+            btn.innerHTML = `<i class="fa-solid fa-pause"></i> <span>Duraklat</span>`;
+        } else if (activeRoute && simState.elapsedSimSec > 0 && simState.elapsedSimSec < activeRoute.totalTimeSec) {
+            btn.innerHTML = `<i class="fa-solid fa-play"></i> <span>Devam Et</span>`;
+        } else {
+            btn.innerHTML = `<i class="fa-solid fa-play"></i> <span>Yürüyüşü Başlat</span>`;
+        }
+    }
+
+    function stepWalkSimulation(ts) {
+        if (!simState.running || !activeRoute) return;
+
+        const dtReal = Math.min(0.1, (ts - simState.lastTs) / 1000);
+        simState.lastTs = ts;
+        simState.elapsedSimSec += dtReal * simState.speedMult;
+
+        const { segments, steps, totalTimeSec, totalMeters } = activeRoute;
+
+        if (simState.elapsedSimSec >= totalTimeSec) {
+            simState.elapsedSimSec = totalTimeSec;
+            const last = segments[segments.length - 1];
+            createOrUpdateNavMarker(last.lat2, last.lon2, last.bearing);
+            drawCompletedTrail(segments.length - 1, last.lat2, last.lon2);
+            highlightActiveStep(steps.length - 1);
+            updateLiveHUD(steps.length - 1, 0, 0, last.elev2, 0);
+            pauseWalkSimulation();
+            return;
+        }
+
+        // Mevcut zamanın düştüğü segmenti bul
+        let segIdx = 0;
+        for (let i = 0; i < segments.length; i++) {
+            if (simState.elapsedSimSec <= segments[i].cumTimeEnd) {
+                segIdx = i;
+                break;
+            }
+        }
+
+        const seg = segments[segIdx];
+        const frac = seg.timeSec > 0 ? Math.max(0, Math.min(1, (simState.elapsedSimSec - seg.cumTimeStart) / seg.timeSec)) : 1;
+
+        const curLat = seg.lat1 + (seg.lat2 - seg.lat1) * frac;
+        const curLon = seg.lon1 + (seg.lon2 - seg.lon1) * frac;
+        const curElev = seg.elev1 + (seg.elev2 - seg.elev1) * frac;
+        const curDist = seg.cumDistStart + seg.length * frac;
+
+        // Yumuşak dönüş açısı
+        const smoothBearing = lerpBearing(currentNavBearing, seg.bearing, Math.min(1, dtReal * 10));
+        createOrUpdateNavMarker(curLat, curLon, smoothBearing);
+        drawCompletedTrail(segIdx, curLat, curLon);
+
+        // Aktif adımı bul
+        let activeStepIdx = 0;
+        for (let i = 0; i < steps.length - 1; i++) {
+            if (curDist >= steps[i].startDist && curDist <= steps[i].endDist + 0.5) {
+                activeStepIdx = i;
+                break;
+            }
+        }
+        const activeStep = steps[activeStepIdx];
+        const distToNextTurn = Math.max(0, activeStep.endDist - curDist);
+
+        highlightActiveStep(activeStepIdx);
+        updateLiveHUD(activeStepIdx, Math.max(0, totalMeters - curDist), seg.grade, curElev, distToNextTurn);
+
+        simState.rafId = requestAnimationFrame(stepWalkSimulation);
+    }
+
+    function drawCompletedTrail(segIdx, curLat, curLon) {
+        progressLayer.clearLayers();
+        if (!activeRoute) return;
+        const segs = activeRoute.segments;
+        const doneCoords = [[segs[0].lat1, segs[0].lon1]];
+        for (let i = 0; i < segIdx; i++) {
+            doneCoords.push([segs[i].lat2, segs[i].lon2]);
+        }
+        doneCoords.push([curLat, curLon]);
+        L.polyline(doneCoords, { color: '#10b981', weight: 5, opacity: 0.95 }).addTo(progressLayer);
+    }
+
+    /* =====================================================================
+       12. CANLI GPS VE CİHAZ PUSULASI (MOBİL / GERÇEK KONUM)
+       ===================================================================== */
+    function showGpsNote(msg) {
+        const el = document.getElementById('gps-note');
+        if (!msg) { el.style.display = 'none'; return; }
+        el.innerText = msg;
+        el.style.display = 'block';
+    }
+
+    async function toggleLiveGPS() {
+        if (gpsState.active) {
+            stopLiveGPS();
+            return;
+        }
+        if (!navigator.geolocation) {
+            showGpsNote("Tarayıcınız konum servisini (GPS) desteklemiyor.");
+            return;
+        }
+
+        stopWalkSimulation();
+        gpsState.active = true;
+        const btn = document.getElementById('btn-live-gps');
+        btn.classList.add('active-gps');
+        btn.innerHTML = `<i class="fa-solid fa-compass fa-spin"></i> <span>GPS Aktif</span>`;
+        showGpsNote("Konum ve pusula dinleniyor...");
+
+        // iOS 13+ pusula izni
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+            try { await DeviceOrientationEvent.requestPermission(); } catch (_) {}
+        }
+
+        gpsState.compassHandler = (ev) => {
+            if (!gpsState.active) return;
+            let heading = null;
+            if (typeof ev.webkitCompassHeading === 'number') {
+                heading = ev.webkitCompassHeading; // iOS gerçek kuzey
+            } else if (ev.alpha !== null) {
+                heading = (360 - ev.alpha) % 360;
+            }
+            if (heading !== null && navMarker) {
+                const pos = navMarker.getLatLng();
+                createOrUpdateNavMarker(pos.lat, pos.lng, heading);
+            }
+        };
+        window.addEventListener('deviceorientation', gpsState.compassHandler, true);
+
+        gpsState.watchId = navigator.geolocation.watchPosition(
+            (pos) => {
+                const lat = pos.coords.latitude;
+                const lon = pos.coords.longitude;
+                const cityCenter = cityConfig[currentCityKey].center;
+                const distFromPilot = map.distance([lat, lon], cityCenter);
+
+                let heading = pos.coords.heading;
+                if ((heading === null || isNaN(heading)) && gpsState.lastCoords) {
+                    const moved = map.distance(gpsState.lastCoords, [lat, lon]);
+                    if (moved > 2) {
+                        heading = getBearing(gpsState.lastCoords[0], gpsState.lastCoords[1], lat, lon);
+                    }
+                }
+                gpsState.lastCoords = [lat, lon];
+
+                if (distFromPilot > 2500) {
+                    showGpsNote(`Şu an ${cityConfig[currentCityKey].name} pilot bölgesi dışındasınız (${(distFromPilot/1000).toFixed(1)} km). Pusula yönü aktif; demo için "Yürüyüşü Başlat"ı kullanabilirsiniz.`);
+                    if (heading !== null && !isNaN(heading) && navMarker) {
+                        const p = navMarker.getLatLng();
+                        createOrUpdateNavMarker(p.lat, p.lng, heading);
+                    }
+                    return;
+                }
+
+                showGpsNote(null);
+                const useHeading = (heading !== null && !isNaN(heading)) ? heading : currentNavBearing;
+                createOrUpdateNavMarker(lat, lon, useHeading);
+                map.panTo([lat, lon], { animate: true });
+            },
+            (err) => {
+                showGpsNote(`GPS alınamadı (${err.message}). Masaüstündeyseniz "Yürüyüşü Başlat" ile canlı yön simülasyonunu kullanabilirsiniz.`);
+                stopLiveGPS(true);
+            },
+            { enableHighAccuracy: true, maximumAge: 2000, timeout: 10000 }
+        );
+    }
+
+    function stopLiveGPS(keepMessage = false) {
+        gpsState.active = false;
+        if (gpsState.watchId !== null) {
+            navigator.geolocation.clearWatch(gpsState.watchId);
+            gpsState.watchId = null;
+        }
+        if (gpsState.compassHandler) {
+            window.removeEventListener('deviceorientation', gpsState.compassHandler, true);
+            gpsState.compassHandler = null;
+        }
+        const btn = document.getElementById('btn-live-gps');
+        btn.classList.remove('active-gps');
+        btn.innerHTML = `<i class="fa-solid fa-compass"></i> <span>Canlı Konum</span>`;
+        if (!keepMessage) showGpsNote(null);
+    }
+
+    function clearSelectedRoute() {
+        stopWalkSimulation();
+        stopLiveGPS();
+        routeLayer.clearLayers();
+        progressLayer.clearLayers();
+        removeNavMarker();
+        activeRoute = null;
+        selectedPoiName = null;
+        document.getElementById('route-card').classList.remove('open');
+        document.querySelectorAll('.poi-card').forEach(c => c.classList.remove('selected'));
+    }
+
+    /* =====================================================================
+       13. KATEGORİ FİLTRE VE KONTROL BUTONLARI
        ===================================================================== */
     function renderCategoryChips(countsByCat = {}) {
         const container = document.getElementById('category-filters');
