@@ -474,6 +474,42 @@
         }
         .leaflet-popup-close-button { color: var(--text-muted) !important; }
 
+        /* Profile Göre Değişen Başlangıç Konum İkonu */
+        .profile-pin-wrap {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .profile-pin-pulse {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            opacity: 0.28;
+            animation: profilePulse 2.2s ease-out infinite;
+        }
+        .profile-pin-badge {
+            position: relative;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2.5px solid #ffffff;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+            z-index: 2;
+        }
+        @keyframes profilePulse {
+            0%   { transform: scale(0.85); opacity: 0.42; }
+            70%  { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+
         /* Özel Harita İkonları */
         .custom-poi-icon {
             display: flex;
@@ -502,21 +538,38 @@
             box-shadow: 0 0 0 2.5px rgba(225, 29, 72, 0.5);
         }
 
-        /* Yöne Göre Dönen Navigasyon İkonu */
+        /* Yöne Göre Dönen Navigasyon İkonu + Merkezde Sabit Profil İkonu */
         .nav-puck-wrap {
-            width: 56px;
-            height: 56px;
+            position: relative;
+            width: 62px;
+            height: 62px;
             display: flex;
             align-items: center;
             justify-content: center;
             pointer-events: none;
         }
         .nav-puck-rotator {
-            width: 56px;
-            height: 56px;
+            position: absolute;
+            inset: 0;
+            width: 62px;
+            height: 62px;
             transform-origin: 50% 50%;
             will-change: transform;
-            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.3));
+        }
+        .nav-puck-center {
+            position: relative;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2.5px solid #ffffff;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            z-index: 2;
         }
 
         /* Sağ Analiz Paneli */
@@ -850,6 +903,7 @@
             box-shadow: var(--shadow-md);
         }
         .legend-item { display: flex; align-items: center; gap: 5px; font-weight: 500; }
+        .legend-swatch { width: 12px; height: 10px; border-radius: 3px; border: 1.5px solid; }
         .legend-line { width: 14px; height: 3px; border-radius: 2px; }
 
         /* Hata Uyarısı */
@@ -1128,9 +1182,9 @@
 
     <!-- Harita Lejantı -->
     <div class="map-legend">
-        <div class="legend-item"><div class="legend-line" style="background:#0d9488;"></div><span>0–5 dk</span></div>
-        <div class="legend-item"><div class="legend-line" style="background:#0284c7;"></div><span>5–10 dk</span></div>
-        <div class="legend-item"><div class="legend-line" style="background:#4f46e5;"></div><span>10–15+ dk</span></div>
+        <div class="legend-item"><div class="legend-swatch" style="background:rgba(13,148,136,0.28); border-color:#0d9488;"></div><span>0–5 dk</span></div>
+        <div class="legend-item"><div class="legend-swatch" style="background:rgba(2,132,199,0.24); border-color:#0284c7;"></div><span>5–10 dk</span></div>
+        <div class="legend-item"><div class="legend-swatch" style="background:rgba(79,70,229,0.22); border-color:#4f46e5;"></div><span>10–15+ dk</span></div>
         <div class="legend-item"><div class="legend-line" style="background:#9333ea;"></div><span>Kılavuz İz</span></div>
         <div class="legend-item"><div class="legend-line" style="background:#e11d48;"></div><span>Bariyer</span></div>
     </div>
@@ -1166,7 +1220,6 @@
         try { localStorage.setItem('urban15-theme', next); } catch (_) {}
     }
 
-    // Sayfa açılışında kayıtlı temayı uygula (varsayılan: açık / beyaz & kirli beyaz)
     (function initTheme() {
         let saved = 'light';
         try { saved = localStorage.getItem('urban15-theme') || 'light'; } catch (_) {}
@@ -1174,8 +1227,15 @@
     })();
 
     /* =====================================================================
-       1. KATEGORİLER VE GERÇEK DONATI (POI) VERİ TABANI (tactileOk DAHİL)
+       1. PROFİL İKONLARI, KATEGORİLER VE GERÇEK DONATI (POI) VERİ TABANI
        ===================================================================== */
+    const profileMeta = {
+        standard: { label: "Engelsiz / Serbest", icon: "fa-person-walking",           color: "#18181b" },
+        stroller: { label: "Pusetli / Hamile",   icon: "fa-baby-carriage",            color: "#0f766e" },
+        cane:     { label: "Baston / Yaşlı",     icon: "fa-person-cane",              color: "#d97706" },
+        blind:    { label: "Görme Engelli",      icon: "fa-person-walking-with-cane", color: "#7e22ce" }
+    };
+
     const categories = {
         pharmacy: { label: "Eczane",          icon: "fa-pills",           color: "#e11d48" },
         hospital: { label: "Hastane / ASM",   icon: "fa-hospital",        color: "#2563eb" },
@@ -1354,7 +1414,9 @@
         "Uydu Görüntüsü": esriSat
     }, null, { position: 'bottomleft' }).addTo(map);
 
+    // Katman sırası: İzokron Alanı -> Sokak Buffer Koridoru -> Sokak Çizgileri -> Kılavuz İz -> Bariyer -> Rota -> POI
     const hullLayer = L.layerGroup().addTo(map);
+    const bufferLayer = L.layerGroup().addTo(map);
     const networkLayer = L.layerGroup().addTo(map);
     const tactileLayer = L.layerGroup().addTo(map);
     const barrierLayer = L.layerGroup().addTo(map);
@@ -1403,7 +1465,7 @@
     });
 
     /* =====================================================================
-       5. YÖN / AÇI (BEARING) VE PUSULA YARDIMCI FONKSİYONLARI
+       5. YÖN / AÇI (BEARING) VE PROFİLE DUYARLI KONUM İKONLARI
        ===================================================================== */
     function getBearing(lat1, lon1, lat2, lon2) {
         const toRad = Math.PI / 180;
@@ -1437,28 +1499,51 @@
         return dirs[Math.round(((deg % 360) / 45)) % 8];
     }
 
+    // Seçili profile göre başlangıç konumu ikonu
+    function buildProfileHomeIcon() {
+        const meta = profileMeta[mobilityCondition] || profileMeta.standard;
+        return L.divIcon({
+            className: '',
+            html: `
+                <div class="profile-pin-wrap">
+                    <div class="profile-pin-pulse" style="background:${meta.color};"></div>
+                    <div class="profile-pin-badge" style="background:${meta.color};">
+                        <i class="fa-solid ${meta.icon}"></i>
+                    </div>
+                </div>
+            `,
+            iconSize: [38, 38],
+            iconAnchor: [19, 19]
+        });
+    }
+
+    // Dönen yön konisi + merkezde sabit dik duran aktif profil ikonu
     function createOrUpdateNavMarker(lat, lon, bearingDeg) {
         currentNavBearing = bearingDeg;
+        const meta = profileMeta[mobilityCondition] || profileMeta.standard;
+
         const html = `
             <div class="nav-puck-wrap">
                 <div class="nav-puck-rotator" style="transform: rotate(${bearingDeg.toFixed(1)}deg);">
-                    <svg viewBox="0 0 64 64" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 64 64" width="62" height="62" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <linearGradient id="fovCone" x1="0" y1="1" x2="0" y2="0">
-                                <stop offset="0%" stop-color="#0f766e" stop-opacity="0.52"/>
-                                <stop offset="100%" stop-color="#0f766e" stop-opacity="0"/>
+                                <stop offset="0%" stop-color="${meta.color}" stop-opacity="0.58"/>
+                                <stop offset="100%" stop-color="${meta.color}" stop-opacity="0"/>
                             </linearGradient>
                         </defs>
-                        <path d="M32 32 L14 6 A28 28 0 0 1 50 6 Z" fill="url(#fovCone)"/>
-                        <circle cx="32" cy="32" r="12" fill="#18181b" stroke="#ffffff" stroke-width="2.5"/>
-                        <path d="M32 21 L38.5 36 L32 32.8 L25.5 36 Z" fill="#2dd4bf"/>
+                        <path d="M32 32 L13 4 A30 30 0 0 1 51 4 Z" fill="url(#fovCone)"/>
+                        <path d="M32 10 L37 19 L27 19 Z" fill="${meta.color}" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
                     </svg>
+                </div>
+                <div class="nav-puck-center" style="background:${meta.color};">
+                    <i class="fa-solid ${meta.icon}"></i>
                 </div>
             </div>
         `;
 
         if (!navMarker) {
-            const icon = L.divIcon({ className: '', html, iconSize: [56, 56], iconAnchor: [28, 28] });
+            const icon = L.divIcon({ className: '', html, iconSize: [62, 62], iconAnchor: [31, 31] });
             navMarker = L.marker([lat, lon], { icon, zIndexOffset: 1000 }).addTo(map);
         } else {
             navMarker.setLatLng([lat, lon]);
@@ -1708,13 +1793,33 @@
     }
 
     /* =====================================================================
-       9. SOKAK İZOKRONU, KILAVUZ İZLER, BARİYERLER VE DONATI ANALİZİ
+       9. KATMANLI BUFFER ALANLARI, SOKAK İZOKRONU VE DONATI ANALİZİ
        ===================================================================== */
+    function buildConcaveBandHull(nodes, distTime, maxSec) {
+        const gridMap = new Map();
+        for (let i = 0; i < nodes.length; i++) {
+            if (distTime[i] <= maxSec) {
+                const gk = `${Math.round(nodes[i][0] * 3500)}_${Math.round(nodes[i][1] * 3500)}`;
+                if (!gridMap.has(gk)) gridMap.set(gk, turf.point([nodes[i][1], nodes[i][0]]));
+            }
+        }
+        const pts = Array.from(gridMap.values());
+        if (pts.length < 4) return null;
+
+        const fc = turf.featureCollection(pts);
+        let hull = null;
+        try { hull = turf.concave(fc, { maxEdge: 0.24, units: 'kilometers' }); } catch (_) {}
+        if (!hull) { try { hull = turf.concave(fc, { maxEdge: 0.50, units: 'kilometers' }); } catch (_) {} }
+        if (!hull) { try { hull = turf.convex(fc); } catch (_) {} }
+        return hull;
+    }
+
     function renderCurrentAnalysis() {
         const graph = graphCache[currentCityKey];
         if (!graph || !lastDijkstra) return;
 
         hullLayer.clearLayers();
+        bufferLayer.clearLayers();
         networkLayer.clearLayers();
         tactileLayer.clearLayers();
         barrierLayer.clearLayers();
@@ -1724,18 +1829,18 @@
         const edges = graph.edges;
         const { distTime } = lastDijkstra;
         const limitSec = targetMinutes * 60;
+        const meta = profileMeta[mobilityCondition] || profileMeta.standard;
 
+        // Profile göre değişen başlangıç konum ikonu
         const startCoord = [nodes[currentStartNode][0], nodes[currentStartNode][1]];
         if (homeMarker) map.removeLayer(homeMarker);
-        homeMarker = L.circleMarker(startCoord, {
-            radius: 7,
-            fillColor: '#18181b',
-            color: '#ffffff',
-            weight: 2.5,
-            fillOpacity: 1
+        homeMarker = L.marker(startCoord, {
+            icon: buildProfileHomeIcon(),
+            zIndexOffset: 600
         }).addTo(map).bindPopup(`
             <div style="font-family:var(--font-sans);">
-                <strong style="color:var(--text-main);">Analiz Başlangıç Kavşağı</strong><br>
+                <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:${meta.color};">${meta.label}</div>
+                <strong style="color:var(--text-main);">Analiz Başlangıç Konumu</strong><br>
                 <span style="font-size:11px; color:var(--text-muted);">Rakım: ${nodes[currentStartNode][2].toFixed(1)} m</span><br>
                 <span style="font-size:11px; color:var(--primary);">Değiştirmek için haritada başka yere tıklayın.</span>
             </div>
@@ -1779,11 +1884,49 @@
             }
         }
 
-        const baseOpacity = mobilityCondition === 'blind' ? 0.36 : 0.85;
+        // 1. Katmanlı İzokron Buffer Bölgeleri (Dıştan İçe: 10-15+ dk -> 5-10 dk -> 0-5 dk)
+        const hullOpacityScale = mobilityCondition === 'blind' ? 0.65 : 1.0;
+        const bandConfigs = [];
+        if (targetMinutes > 10) {
+            bandConfigs.push({ sec: limitSec, color: '#4f46e5', fillOpacity: 0.11 * hullOpacityScale, dash: '5, 5', weight: 1.8 });
+        }
+        if (targetMinutes > 5) {
+            bandConfigs.push({ sec: Math.min(600, limitSec), color: '#0284c7', fillOpacity: 0.13 * hullOpacityScale, dash: '4, 4', weight: 1.6 });
+        }
+        bandConfigs.push({ sec: Math.min(300, limitSec), color: '#0d9488', fillOpacity: 0.16 * hullOpacityScale, dash: null, weight: 1.6 });
+
+        let areaKm2 = 0;
+        bandConfigs.forEach((bc, idx) => {
+            const hull = buildConcaveBandHull(nodes, distTime, bc.sec);
+            if (!hull) return;
+            if (idx === 0) areaKm2 = turf.area(hull) / 1e6;
+            L.geoJSON(hull, {
+                style: {
+                    color: bc.color,
+                    weight: bc.weight,
+                    dashArray: bc.dash,
+                    opacity: 0.72,
+                    fillColor: bc.color,
+                    fillOpacity: bc.fillOpacity
+                },
+                interactive: false
+            }).addTo(hullLayer);
+        });
+        document.getElementById('stat-area').innerText = `${areaKm2.toFixed(2)} km²`;
+
+        // 2. Sokakları Takip Eden Yumuşak Buffer Koridoru (Canvas Halo)
+        const haloOpacity = mobilityCondition === 'blind' ? 0.10 : 0.19;
+        if (band3.length) L.polyline(band3, { renderer: canvasRenderer, color: '#4f46e5', weight: 16, lineCap: 'round', lineJoin: 'round', opacity: haloOpacity * 0.85, interactive: false }).addTo(bufferLayer);
+        if (band2.length) L.polyline(band2, { renderer: canvasRenderer, color: '#0284c7', weight: 16, lineCap: 'round', lineJoin: 'round', opacity: haloOpacity, interactive: false }).addTo(bufferLayer);
+        if (band1.length) L.polyline(band1, { renderer: canvasRenderer, color: '#0d9488', weight: 16, lineCap: 'round', lineJoin: 'round', opacity: haloOpacity * 1.15, interactive: false }).addTo(bufferLayer);
+
+        // 3. Net Sokak Ağı Çizgileri
+        const baseOpacity = mobilityCondition === 'blind' ? 0.36 : 0.88;
         if (band3.length) L.polyline(band3, { renderer: canvasRenderer, color: '#4f46e5', weight: 2.4, opacity: baseOpacity * 0.82 }).addTo(networkLayer);
         if (band2.length) L.polyline(band2, { renderer: canvasRenderer, color: '#0284c7', weight: 2.6, opacity: baseOpacity }).addTo(networkLayer);
-        if (band1.length) L.polyline(band1, { renderer: canvasRenderer, color: '#0d9488', weight: 2.9, opacity: Math.min(0.95, baseOpacity + 0.1) }).addTo(networkLayer);
+        if (band1.length) L.polyline(band1, { renderer: canvasRenderer, color: '#0d9488', weight: 2.9, opacity: Math.min(0.95, baseOpacity + 0.08) }).addTo(networkLayer);
 
+        // 4. Kılavuz İzli Yollar & Bariyerler
         if (tactileSegs.length) {
             L.polyline(tactileSegs, {
                 renderer: canvasRenderer,
@@ -1803,6 +1946,7 @@
             }).addTo(barrierLayer);
         }
 
+        // Telemetri Güncelleme
         const avgGradePct = totalReachableMeters > 0 ? ((gradeWeightedSum / totalReachableMeters) * 100).toFixed(1) : '0.0';
         document.getElementById('tele-avg-grade').innerText = `%${avgGradePct}`;
         document.getElementById('stat-street-km').innerText = `${(totalReachableMeters / 1000).toFixed(1)} km`;
@@ -1827,37 +1971,6 @@
             stepsStatusEl.innerText = "Tüm Yollar Açık";
             stepsStatusEl.style.color = "var(--accent)";
         }
-
-        const gridMap = new Map();
-        for (let i = 0; i < nodes.length; i++) {
-            if (distTime[i] <= limitSec) {
-                const gk = `${Math.round(nodes[i][0] * 3500)}_${Math.round(nodes[i][1] * 3500)}`;
-                if (!gridMap.has(gk)) gridMap.set(gk, turf.point([nodes[i][1], nodes[i][0]]));
-            }
-        }
-        const hullPts = Array.from(gridMap.values());
-        let areaKm2 = 0;
-
-        if (hullPts.length >= 4) {
-            const fc = turf.featureCollection(hullPts);
-            let hull = null;
-            try { hull = turf.concave(fc, { maxEdge: 0.25, units: 'kilometers' }); } catch (_) {}
-            if (!hull) { try { hull = turf.concave(fc, { maxEdge: 0.55, units: 'kilometers' }); } catch (_) {} }
-            if (!hull) { try { hull = turf.convex(fc); } catch (_) {} }
-            if (hull) {
-                areaKm2 = turf.area(hull) / 1e6;
-                L.geoJSON(hull, {
-                    style: {
-                        color: mobilityCondition === 'blind' ? '#9333ea' : '#0f766e',
-                        weight: 2,
-                        dashArray: '5, 5',
-                        fillColor: mobilityCondition === 'blind' ? '#a855f7' : '#0d9488',
-                        fillOpacity: 0.10
-                    }
-                }).addTo(hullLayer);
-            }
-        }
-        document.getElementById('stat-area').innerText = `${areaKm2.toFixed(2)} km²`;
 
         renderPOIs(graph, limitSec);
     }
@@ -2171,6 +2284,7 @@
         const steps = buildTurnByTurnSteps(segments, item.poi.name);
         activeRoute = { segments, steps, totalMeters: cumDist, totalTimeSec: cumTime, item };
 
+        removeNavMarker();
         createOrUpdateNavMarker(segments[0].lat1, segments[0].lon1, segments[0].bearing);
 
         const catCfg = categories[item.poi.cat];
