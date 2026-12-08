@@ -13,20 +13,138 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
     <style>
+        /* =========================================================
+           AÇIK TEMA (VARSAYILAN — BEYAZ & KİRLİ BEYAZ)
+           ========================================================= */
         :root {
-            --bg-base: #090d16;
-            --bg-surface: #111827;
-            --bg-card: rgba(17, 24, 39, 0.90);
-            --border-subtle: rgba(255, 255, 255, 0.08);
-            --primary: #38bdf8;
-            --primary-glow: rgba(56, 189, 248, 0.14);
-            --accent: #10b981;
-            --warning: #f59e0b;
-            --danger: #f43f5e;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+            --bg-base: #f4f3ef;
+            --bg-surface: #fafaf8;
+            --bg-card: #ffffff;
+            --bg-input: #f5f4f0;
+            --bg-hover: #efeee9;
+            --bg-header: rgba(255, 255, 255, 0.94);
+            --bg-overlay: rgba(255, 255, 255, 0.95);
+            --bg-pill: #ecebe6;
+
+            --border-subtle: #e6e4de;
+            --border-strong: #d4d1c9;
+            --divider: rgba(24, 24, 27, 0.06);
+
+            --ink-bg: #18181b;
+            --ink-text: #ffffff;
+
+            --primary: #0f766e;
+            --primary-hover: #115e59;
+            --primary-soft: rgba(15, 118, 110, 0.08);
+            --primary-border: rgba(15, 118, 110, 0.35);
+
+            --accent: #059669;
+            --warning: #d97706;
+            --danger: #e11d48;
+            --tactile: #7e22ce;
+
+            --text-main: #18181b;
+            --text-secondary: #3f3f46;
+            --text-muted: #71717a;
+
+            --shadow-sm: 0 1px 3px rgba(24, 24, 27, 0.06);
+            --shadow-md: 0 8px 24px rgba(24, 24, 27, 0.08);
+            --shadow-lg: 0 14px 36px rgba(24, 24, 27, 0.12);
+
+            --pill-ok-bg: rgba(5, 150, 105, 0.10);
+            --pill-ok-border: rgba(5, 150, 105, 0.28);
+            --pill-ok-text: #047857;
+
+            --pill-load-bg: rgba(217, 119, 6, 0.10);
+            --pill-load-border: rgba(217, 119, 6, 0.30);
+            --pill-load-text: #b45309;
+
+            --pill-err-bg: rgba(225, 29, 72, 0.10);
+            --pill-err-border: rgba(225, 29, 72, 0.30);
+            --pill-err-text: #be123c;
+
+            --hud-bg: #f5f4f0;
+            --hud-border: #dfddd6;
+            --hud-icon-bg: #18181b;
+            --hud-sub: #52525b;
+
+            --warn-bg: rgba(126, 34, 206, 0.08);
+            --warn-border: rgba(126, 34, 206, 0.28);
+            --warn-text: #6b21a8;
+
+            --gps-bg: rgba(217, 119, 6, 0.10);
+            --gps-border: rgba(217, 119, 6, 0.30);
+            --gps-text: #92400e;
+
+            --scroll-thumb: #d4d1c9;
             --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        /* =========================================================
+           KARANLIK TEMA (NÖTR ANTRASİT)
+           ========================================================= */
+        [data-theme="dark"] {
+            --bg-base: #111113;
+            --bg-surface: #161619;
+            --bg-card: #1d1d21;
+            --bg-input: #131316;
+            --bg-hover: #242429;
+            --bg-header: rgba(22, 22, 25, 0.95);
+            --bg-overlay: rgba(24, 24, 28, 0.94);
+            --bg-pill: rgba(255, 255, 255, 0.08);
+
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
+            --divider: rgba(255, 255, 255, 0.06);
+
+            --ink-bg: #f4f4f5;
+            --ink-text: #18181b;
+
+            --primary: #2dd4bf;
+            --primary-hover: #14b8a6;
+            --primary-soft: rgba(45, 212, 191, 0.12);
+            --primary-border: rgba(45, 212, 191, 0.40);
+
+            --accent: #34d399;
+            --warning: #fbbf24;
+            --danger: #fb7185;
+            --tactile: #c084fc;
+
+            --text-main: #f4f4f5;
+            --text-secondary: #d4d4d8;
+            --text-muted: #a1a1aa;
+
+            --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+            --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.58);
+
+            --pill-ok-bg: rgba(52, 211, 153, 0.12);
+            --pill-ok-border: rgba(52, 211, 153, 0.30);
+            --pill-ok-text: #34d399;
+
+            --pill-load-bg: rgba(251, 191, 36, 0.12);
+            --pill-load-border: rgba(251, 191, 36, 0.32);
+            --pill-load-text: #fbbf24;
+
+            --pill-err-bg: rgba(251, 113, 133, 0.14);
+            --pill-err-border: rgba(251, 113, 133, 0.35);
+            --pill-err-text: #fb7185;
+
+            --hud-bg: #141417;
+            --hud-border: rgba(255, 255, 255, 0.10);
+            --hud-icon-bg: #2dd4bf;
+            --hud-sub: #a1a1aa;
+
+            --warn-bg: rgba(192, 132, 252, 0.14);
+            --warn-border: rgba(192, 132, 252, 0.38);
+            --warn-text: #e9d5ff;
+
+            --gps-bg: rgba(251, 191, 36, 0.12);
+            --gps-border: rgba(251, 191, 36, 0.32);
+            --gps-text: #fde68a;
+
+            --scroll-thumb: #3f3f46;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,12 +157,13 @@
             flex-direction: column;
             overflow: hidden;
             letter-spacing: -0.01em;
+            transition: background 0.2s ease, color 0.2s ease;
         }
 
         /* Üst Menü */
         header {
             height: 58px;
-            background: rgba(17, 24, 39, 0.96);
+            background: var(--bg-header);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-subtle);
             padding: 0 22px;
@@ -55,51 +174,51 @@
         }
         .brand { display: flex; align-items: center; gap: 10px; }
         .brand-badge {
-            background: linear-gradient(135deg, #0284c7, #0369a1);
-            color: #fff;
+            background: var(--ink-bg);
+            color: var(--ink-text);
             font-size: 11px;
             font-weight: 700;
             padding: 4px 8px;
             border-radius: 6px;
             letter-spacing: 0.05em;
         }
-        .brand-title { font-size: 15px; font-weight: 700; color: #fff; }
+        .brand-title { font-size: 15px; font-weight: 700; color: var(--text-main); }
         .brand-sub { font-size: 12px; color: var(--text-muted); margin-left: 4px; }
 
-        .header-right { display: flex; align-items: center; gap: 12px; }
+        .header-right { display: flex; align-items: center; gap: 10px; }
         .engine-pill {
             font-family: var(--font-mono);
             font-size: 11px;
-            padding: 4px 9px;
+            padding: 4px 10px;
             border-radius: 99px;
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            color: #34d399;
+            background: var(--pill-ok-bg);
+            border: 1px solid var(--pill-ok-border);
+            color: var(--pill-ok-text);
             display: flex;
             align-items: center;
             gap: 6px;
         }
         .engine-pill.loading {
-            background: rgba(245, 158, 11, 0.14);
-            border-color: rgba(245, 158, 11, 0.4);
-            color: #fbbf24;
+            background: var(--pill-load-bg);
+            border-color: var(--pill-load-border);
+            color: var(--pill-load-text);
         }
         .engine-pill.error {
-            background: rgba(244, 63, 94, 0.14);
-            border-color: rgba(244, 63, 94, 0.4);
-            color: #fb7185;
+            background: var(--pill-err-bg);
+            border-color: var(--pill-err-border);
+            color: var(--pill-err-text);
         }
 
         .city-selector {
             display: flex;
-            background: rgba(0, 0, 0, 0.35);
-            padding: 4px;
+            background: var(--bg-input);
+            padding: 3px;
             border-radius: 8px;
             border: 1px solid var(--border-subtle);
-            gap: 4px;
+            gap: 3px;
         }
         .city-tab {
-            padding: 6px 14px;
+            padding: 6px 13px;
             border-radius: 6px;
             border: 1px solid transparent;
             background: transparent;
@@ -107,17 +226,43 @@
             font-size: 12px;
             font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.18s;
             display: flex;
             align-items: center;
             gap: 6px;
         }
+        .city-tab:hover { color: var(--text-main); }
         .city-tab.active {
-            background: #1e293b;
-            color: #fff;
-            border-color: rgba(255,255,255,0.1);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            background: var(--bg-card);
+            color: var(--text-main);
+            border-color: var(--border-subtle);
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
         }
+
+        /* Karanlık / Aydınlık Mod Anahtarı */
+        .theme-toggle {
+            height: 34px;
+            padding: 0 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.18s;
+            box-shadow: var(--shadow-sm);
+        }
+        .theme-toggle:hover {
+            background: var(--bg-hover);
+            border-color: var(--border-strong);
+        }
+        .theme-toggle i { font-size: 12px; color: var(--text-secondary); }
 
         /* Ana Alan */
         .workspace {
@@ -136,17 +281,18 @@
             padding: 16px;
             display: flex;
             flex-direction: column;
-            gap: 13px;
+            gap: 12px;
             z-index: 10;
         }
         .panel-left::-webkit-scrollbar { width: 5px; }
-        .panel-left::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        .panel-left::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 10px; }
 
         .card {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: 12px;
             padding: 14px;
+            box-shadow: var(--shadow-sm);
         }
         .card-header {
             display: flex;
@@ -156,9 +302,9 @@
         }
         .card-title {
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             color: var(--text-muted);
             display: flex;
             align-items: center;
@@ -170,41 +316,50 @@
         .form-group { display: flex; flex-direction: column; gap: 5px; }
         .form-group label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
         .form-control {
-            background: #090d16;
+            background: var(--bg-input);
             border: 1px solid var(--border-subtle);
-            color: #fff;
+            color: var(--text-main);
             padding: 7px 10px;
-            border-radius: 6px;
+            border-radius: 7px;
             font-size: 12.5px;
             font-family: var(--font-mono);
             outline: none;
-            transition: 0.2s;
+            transition: 0.18s;
         }
-        .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-glow); }
+        .form-control:focus {
+            background: var(--bg-card);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
         select.form-control { cursor: pointer; font-family: var(--font-sans); }
 
         /* Hareket Durumu */
         .mobility-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .mobility-btn {
-            background: #090d16;
+            background: var(--bg-input);
             border: 1px solid var(--border-subtle);
-            border-radius: 8px;
-            padding: 9px 8px;
+            border-radius: 9px;
+            padding: 9px 9px;
             color: var(--text-muted);
             cursor: pointer;
             text-align: left;
-            transition: 0.2s;
+            transition: 0.18s;
             display: flex;
             flex-direction: column;
             gap: 3px;
         }
-        .mobility-btn i { font-size: 13px; color: var(--primary); }
-        .mobility-btn span { font-size: 12px; font-weight: 600; color: #fff; }
-        .mobility-btn small { font-size: 10px; color: var(--text-muted); line-height: 1.2; }
-        .mobility-btn.active { background: var(--primary-glow); border-color: var(--primary); }
+        .mobility-btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+        .mobility-btn i { font-size: 13px; color: var(--text-secondary); }
+        .mobility-btn span { font-size: 12px; font-weight: 600; color: var(--text-main); }
+        .mobility-btn small { font-size: 10px; color: var(--text-muted); line-height: 1.25; }
+        .mobility-btn.active {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+        }
+        .mobility-btn.active i { color: var(--primary); }
 
         /* Kategori Filtreleri */
-        .filter-actions { display: flex; gap: 8px; }
+        .filter-actions { display: flex; gap: 8px; align-items: center; }
         .link-btn {
             background: none;
             border: none;
@@ -217,7 +372,7 @@
 
         .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
         .cat-chip {
-            background: #090d16;
+            background: var(--bg-input);
             border: 1px solid var(--border-subtle);
             border-radius: 8px;
             padding: 8px 10px;
@@ -225,14 +380,16 @@
             align-items: center;
             justify-content: space-between;
             cursor: pointer;
-            transition: 0.18s;
-            opacity: 0.45;
+            transition: 0.16s;
+            opacity: 0.48;
             user-select: none;
         }
+        .cat-chip:hover { opacity: 0.85; }
         .cat-chip.active {
             opacity: 1;
             border-color: var(--chip-color, var(--primary));
-            background: rgba(255, 255, 255, 0.04);
+            background: var(--bg-card);
+            box-shadow: var(--shadow-sm);
         }
         .cat-chip-left {
             display: flex;
@@ -240,7 +397,7 @@
             gap: 7px;
             font-size: 11.5px;
             font-weight: 500;
-            color: #e2e8f0;
+            color: var(--text-main);
         }
         .cat-chip-left i { font-size: 12px; width: 15px; text-align: center; }
         .cat-count {
@@ -249,36 +406,38 @@
             font-weight: 600;
             padding: 1px 6px;
             border-radius: 10px;
-            background: rgba(255,255,255,0.08);
-            color: #cbd5e1;
+            background: var(--bg-pill);
+            color: var(--text-secondary);
         }
 
         /* Süre Butonları */
         .time-pill-group {
             display: flex;
-            background: #090d16;
+            background: var(--bg-input);
             padding: 3px;
             border-radius: 8px;
             border: 1px solid var(--border-subtle);
-            gap: 4px;
+            gap: 3px;
         }
         .time-pill {
             flex: 1;
             padding: 6px 0;
             text-align: center;
             background: transparent;
-            border: none;
+            border: 1px solid transparent;
             color: var(--text-muted);
             font-size: 12px;
             font-weight: 600;
             border-radius: 6px;
             cursor: pointer;
-            transition: 0.2s;
+            transition: 0.18s;
         }
+        .time-pill:hover { color: var(--text-main); }
         .time-pill.active {
-            background: #1e293b;
+            background: var(--bg-card);
             color: var(--primary);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+            border-color: var(--border-subtle);
+            box-shadow: var(--shadow-sm);
         }
 
         /* Telemetri */
@@ -287,14 +446,33 @@
             justify-content: space-between;
             align-items: center;
             padding: 6px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.04);
+            border-bottom: 1px solid var(--divider);
             font-size: 12px;
         }
         .telemetry-row:last-child { border-bottom: none; }
-        .telemetry-val { font-family: var(--font-mono); font-weight: 600; color: #fff; }
+        .telemetry-val { font-family: var(--font-mono); font-weight: 600; color: var(--text-main); }
 
         /* Harita */
-        #map { flex: 1; height: 100%; background: #0b1120; }
+        #map { flex: 1; height: 100%; background: var(--bg-base); }
+
+        /* Leaflet Kontrolleri & Popup Tema Uyumu */
+        .leaflet-control-zoom a,
+        .leaflet-control-layers {
+            background: var(--bg-card) !important;
+            color: var(--text-main) !important;
+            border-color: var(--border-subtle) !important;
+            box-shadow: var(--shadow-md) !important;
+        }
+        .leaflet-control-zoom a:hover { background: var(--bg-hover) !important; }
+        .leaflet-control-layers-separator { border-top-color: var(--border-subtle) !important; }
+        .leaflet-popup-content-wrapper,
+        .leaflet-popup-tip {
+            background: var(--bg-card) !important;
+            color: var(--text-main) !important;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-md) !important;
+        }
+        .leaflet-popup-close-button { color: var(--text-muted) !important; }
 
         /* Özel Harita İkonları */
         .custom-poi-icon {
@@ -304,18 +482,24 @@
             border-radius: 50%;
             color: #fff;
             font-size: 11px;
-            box-shadow: 0 2px 7px rgba(0,0,0,0.5);
+            box-shadow: 0 2px 7px rgba(0,0,0,0.32);
             border: 2px solid #fff;
         }
         .custom-poi-icon.outside {
-            opacity: 0.42;
-            filter: grayscale(70%);
-            border-color: rgba(255,255,255,0.6);
+            opacity: 0.38;
+            filter: grayscale(80%);
+            border-color: rgba(255,255,255,0.7);
+        }
+        .custom-poi-icon.limited {
+            opacity: 0.90;
+            border-color: #9333ea;
+            box-shadow: 0 0 0 2.5px rgba(147, 51, 234, 0.45);
         }
         .custom-poi-icon.blocked {
-            opacity: 0.78;
-            border-color: #f43f5e;
-            box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.55);
+            opacity: 0.74;
+            filter: grayscale(40%);
+            border-color: #e11d48;
+            box-shadow: 0 0 0 2.5px rgba(225, 29, 72, 0.5);
         }
 
         /* Yöne Göre Dönen Navigasyon İkonu */
@@ -332,7 +516,7 @@
             height: 56px;
             transform-origin: 50% 50%;
             will-change: transform;
-            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
         }
 
         /* Sağ Analiz Paneli */
@@ -351,12 +535,12 @@
         .panel-right > * { pointer-events: auto; }
 
         .stat-banner {
-            background: rgba(17, 24, 39, 0.93);
+            background: var(--bg-overlay);
             backdrop-filter: blur(14px);
             border: 1px solid var(--border-subtle);
-            border-radius: 12px;
+            border-radius: 14px;
             padding: 15px;
-            box-shadow: 0 10px 32px rgba(0,0,0,0.55);
+            box-shadow: var(--shadow-lg);
             display: flex;
             flex-direction: column;
             max-height: calc(100vh - 104px);
@@ -368,10 +552,10 @@
             margin-top: 9px;
         }
         .stat-box {
-            background: #090d16;
+            background: var(--bg-input);
             padding: 9px 10px;
-            border-radius: 8px;
-            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 9px;
+            border: 1px solid var(--border-subtle);
         }
         .stat-box-title { font-size: 10px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
         .stat-box-val { font-size: 15px; font-weight: 700; color: var(--primary); font-family: var(--font-mono); margin-top: 3px; }
@@ -403,13 +587,13 @@
             padding-right: 3px;
         }
         .poi-scroll::-webkit-scrollbar { width: 4px; }
-        .poi-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        .poi-scroll::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 4px; }
 
         .poi-card {
-            background: #090d16;
-            border: 1px solid rgba(255,255,255,0.05);
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
             padding: 9px 11px;
-            border-radius: 8px;
+            border-radius: 9px;
             cursor: pointer;
             transition: 0.15s;
             display: flex;
@@ -417,8 +601,8 @@
             align-items: center;
             gap: 8px;
         }
-        .poi-card:hover { border-color: var(--primary); background: rgba(56, 189, 248, 0.06); }
-        .poi-card.selected { border-color: var(--primary); background: rgba(56, 189, 248, 0.12); }
+        .poi-card:hover { border-color: var(--primary); background: var(--bg-card); }
+        .poi-card.selected { border-color: var(--primary); background: var(--primary-soft); }
         .poi-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
         .poi-badge-icon {
             width: 26px;
@@ -434,7 +618,7 @@
         .poi-name {
             font-size: 12px;
             font-weight: 600;
-            color: #fff;
+            color: var(--text-main);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -450,15 +634,15 @@
             position: absolute;
             bottom: 20px;
             left: 445px;
-            background: rgba(17, 24, 39, 0.96);
+            background: var(--bg-overlay);
             backdrop-filter: blur(14px);
-            border: 1px solid rgba(56, 189, 248, 0.42);
-            border-radius: 12px;
+            border: 1px solid var(--border-strong);
+            border-radius: 14px;
             padding: 13px 15px;
             z-index: 500;
-            width: 390px;
-            max-height: 430px;
-            box-shadow: 0 12px 34px rgba(0,0,0,0.62);
+            width: 395px;
+            max-height: 450px;
+            box-shadow: var(--shadow-lg);
             display: none;
             flex-direction: column;
             gap: 10px;
@@ -471,10 +655,10 @@
             align-items: flex-start;
             gap: 8px;
         }
-        .route-card-title { font-size: 13px; font-weight: 700; color: #fff; margin-top: 2px; }
+        .route-card-title { font-size: 13px; font-weight: 700; color: var(--text-main); margin-top: 2px; }
         .route-close {
-            background: rgba(255,255,255,0.06);
-            border: none;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
             color: var(--text-muted);
             width: 24px;
             height: 24px;
@@ -483,7 +667,17 @@
             font-size: 12px;
             flex-shrink: 0;
         }
-        .route-close:hover { color: #fff; background: rgba(244, 63, 94, 0.25); }
+        .route-close:hover { color: #fff; background: var(--danger); border-color: var(--danger); }
+
+        .route-warn-banner {
+            display: none;
+            font-size: 10.5px;
+            padding: 6px 9px;
+            border-radius: 7px;
+            background: var(--warn-bg);
+            border: 1px solid var(--warn-border);
+            color: var(--warn-text);
+        }
 
         .route-metrics {
             display: grid;
@@ -491,28 +685,24 @@
             gap: 7px;
         }
         .rm-item {
-            background: #090d16;
+            background: var(--bg-input);
             padding: 6px 6px;
-            border-radius: 7px;
+            border-radius: 8px;
             text-align: center;
-            border: 1px solid rgba(255,255,255,0.04);
+            border: 1px solid var(--border-subtle);
         }
         .rm-label { font-size: 9px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
         .rm-val { font-size: 11.5px; font-family: var(--font-mono); font-weight: 700; color: var(--primary); margin-top: 2px; }
 
         /* Navigasyon Kontrolleri */
-        .nav-controls {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-        }
+        .nav-controls { display: flex; gap: 6px; align-items: center; }
         .nav-btn {
             flex: 1;
             padding: 7px 10px;
-            border-radius: 7px;
+            border-radius: 8px;
             border: 1px solid var(--border-subtle);
-            background: #090d16;
-            color: #e2e8f0;
+            background: var(--bg-input);
+            color: var(--text-main);
             font-size: 11.5px;
             font-weight: 600;
             cursor: pointer;
@@ -522,22 +712,23 @@
             gap: 6px;
             transition: 0.15s;
         }
+        .nav-btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
         .nav-btn.primary {
-            background: #0284c7;
-            border-color: #38bdf8;
-            color: #fff;
+            background: var(--ink-bg);
+            border-color: var(--ink-bg);
+            color: var(--ink-text);
         }
-        .nav-btn.primary:hover { background: #0369a1; }
+        .nav-btn.primary:hover { opacity: 0.9; }
         .nav-btn.active-gps {
-            background: rgba(16, 185, 129, 0.18);
-            border-color: #10b981;
-            color: #34d399;
+            background: var(--pill-ok-bg);
+            border-color: var(--pill-ok-border);
+            color: var(--pill-ok-text);
         }
         .nav-speed-btn {
             padding: 7px 9px;
-            border-radius: 7px;
+            border-radius: 8px;
             border: 1px solid var(--border-subtle);
-            background: #090d16;
+            background: var(--bg-input);
             color: var(--primary);
             font-family: var(--font-mono);
             font-size: 11px;
@@ -546,11 +737,11 @@
             flex-shrink: 0;
         }
 
-        /* Canlı Manevra Şeridi (Active HUD) */
+        /* Canlı Manevra Şeridi */
         .live-hud {
-            background: linear-gradient(135deg, rgba(2, 132, 199, 0.22), rgba(15, 23, 42, 0.95));
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            border-radius: 8px;
+            background: var(--hud-bg);
+            border: 1px solid var(--hud-border);
+            border-radius: 9px;
             padding: 9px 11px;
             display: flex;
             align-items: center;
@@ -560,8 +751,8 @@
             width: 34px;
             height: 34px;
             border-radius: 8px;
-            background: #0284c7;
-            color: #fff;
+            background: var(--hud-icon-bg);
+            color: var(--ink-text);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -569,11 +760,11 @@
             flex-shrink: 0;
         }
         .live-hud-main { flex: 1; min-width: 0; }
-        .live-hud-text { font-size: 12px; font-weight: 700; color: #fff; }
+        .live-hud-text { font-size: 12px; font-weight: 700; color: var(--text-main); }
         .live-hud-sub {
             font-size: 10.5px;
             font-family: var(--font-mono);
-            color: #93c5fd;
+            color: var(--hud-sub);
             margin-top: 2px;
         }
         .live-hud-bearing {
@@ -587,14 +778,14 @@
         /* Adım Adım Yol Tarifi Listesi */
         .steps-list {
             overflow-y: auto;
-            max-height: 155px;
+            max-height: 150px;
             display: flex;
             flex-direction: column;
             gap: 5px;
             padding-right: 3px;
         }
         .steps-list::-webkit-scrollbar { width: 4px; }
-        .steps-list::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        .steps-list::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 4px; }
 
         .step-row {
             display: flex;
@@ -602,24 +793,21 @@
             justify-content: space-between;
             gap: 8px;
             padding: 7px 9px;
-            border-radius: 7px;
-            background: #090d16;
-            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 8px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
             cursor: pointer;
             transition: 0.15s;
         }
-        .step-row:hover { border-color: rgba(56, 189, 248, 0.4); }
-        .step-row.active-step {
-            background: rgba(56, 189, 248, 0.14);
-            border-color: var(--primary);
-        }
+        .step-row:hover { border-color: var(--primary-border); background: var(--bg-card); }
+        .step-row.active-step { background: var(--primary-soft); border-color: var(--primary); }
         .step-row.done-step { opacity: 0.45; }
         .step-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
         .step-ico {
             width: 22px;
             height: 22px;
             border-radius: 6px;
-            background: rgba(255,255,255,0.06);
+            background: var(--bg-pill);
             color: var(--primary);
             display: flex;
             align-items: center;
@@ -627,24 +815,19 @@
             font-size: 11px;
             flex-shrink: 0;
         }
-        .step-row.active-step .step-ico { background: #0284c7; color: #fff; }
-        .step-desc { font-size: 11.5px; font-weight: 600; color: #e2e8f0; }
+        .step-row.active-step .step-ico { background: var(--primary); color: #fff; }
+        [data-theme="dark"] .step-row.active-step .step-ico { color: #111113; }
+        .step-desc { font-size: 11.5px; font-weight: 600; color: var(--text-main); }
         .step-sub { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
-        .step-dist {
-            font-family: var(--font-mono);
-            font-size: 11px;
-            font-weight: 600;
-            color: #cbd5e1;
-            flex-shrink: 0;
-        }
+        .step-dist { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--text-secondary); flex-shrink: 0; }
 
         .gps-note {
             font-size: 10.5px;
-            color: #fbbf24;
-            background: rgba(245, 158, 11, 0.12);
-            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: var(--gps-text);
+            background: var(--gps-bg);
+            border: 1px solid var(--gps-border);
             padding: 6px 9px;
-            border-radius: 6px;
+            border-radius: 7px;
             display: none;
         }
 
@@ -653,37 +836,38 @@
             position: absolute;
             bottom: 20px;
             right: 16px;
-            background: rgba(17, 24, 39, 0.92);
+            background: var(--bg-overlay);
             backdrop-filter: blur(8px);
             border: 1px solid var(--border-subtle);
-            padding: 8px 12px;
-            border-radius: 8px;
+            padding: 8px 13px;
+            border-radius: 9px;
             font-size: 10.5px;
-            color: var(--text-muted);
+            color: var(--text-secondary);
             z-index: 450;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 11px;
+            box-shadow: var(--shadow-md);
         }
-        .legend-item { display: flex; align-items: center; gap: 5px; }
+        .legend-item { display: flex; align-items: center; gap: 5px; font-weight: 500; }
         .legend-line { width: 14px; height: 3px; border-radius: 2px; }
 
-        /* Hata / Yükleme Uyarısı */
+        /* Hata Uyarısı */
         #cors-banner {
             display: none;
             position: fixed;
             top: 70px;
             left: 50%;
             transform: translateX(-50%);
-            background: #7f1d1d;
+            background: #9f1239;
             border: 1px solid #f43f5e;
-            color: #ffe4e6;
+            color: #fff1f2;
             padding: 12px 18px;
             border-radius: 10px;
             z-index: 2000;
             font-size: 12.5px;
             max-width: 540px;
-            box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.35);
         }
     </style>
 </head>
@@ -711,6 +895,10 @@
                 <i class="fa-solid fa-mountain-city"></i> San Francisco (Nob Hill)
             </button>
         </div>
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Aydınlık / Karanlık Mod">
+            <i class="fa-solid fa-moon" id="theme-icon"></i>
+            <span id="theme-label">Koyu</span>
+        </button>
     </div>
 </header>
 
@@ -721,7 +909,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="card-title"><i class="fa-solid fa-user"></i> 1. Bireysel Fizyoloji</span>
-                <span id="bmi-badge" style="font-size:11px; font-family:var(--font-mono); color:var(--accent);">BMI: 22.5</span>
+                <span id="bmi-badge" style="font-size:11px; font-family:var(--font-mono); font-weight:600; color:var(--accent);">BMI: 22.5</span>
             </div>
             <div class="input-grid">
                 <div class="form-group">
@@ -768,17 +956,17 @@
                 <button class="mobility-btn" onclick="setCondition('stroller', this)">
                     <i class="fa-solid fa-baby-carriage"></i>
                     <span>Pusetli / Hamile</span>
-                    <small>Merdivenler kapalı, yokuş cezalı</small>
+                    <small>Merdiven ve >%13 eğim bariyeri</small>
                 </button>
                 <button class="mobility-btn" onclick="setCondition('cane', this)">
                     <i class="fa-solid fa-person-cane"></i>
                     <span>Baston / Yaşlı</span>
-                    <small>Merdivensiz, yüksek eğim hassasiyeti</small>
+                    <small>Merdiven ve >%10 eğim bariyeri</small>
                 </button>
                 <button class="mobility-btn" onclick="setCondition('blind', this)">
                     <i class="fa-solid fa-person-walking-with-cane"></i>
                     <span>Görme Engelli</span>
-                    <small>Kılavuz izli (tactile) yol önceliği</small>
+                    <small>Kılavuz iz & sesli erişim şartı</small>
                 </button>
             </div>
         </div>
@@ -789,7 +977,7 @@
                 <span class="card-title"><i class="fa-solid fa-sliders"></i> 3. Hedef Donatı Seçimi</span>
                 <div class="filter-actions">
                     <button class="link-btn" onclick="toggleAllCategories(true)">Tümü</button>
-                    <span style="color:#475569;">|</span>
+                    <span style="color:var(--border-strong);">|</span>
                     <button class="link-btn" onclick="toggleAllCategories(false)">Temizle</button>
                 </div>
             </div>
@@ -813,8 +1001,8 @@
         <!-- Biyomekanik & Topoğrafik Telemetri -->
         <div class="card">
             <div class="card-header">
-                <span class="card-title"><i class="fa-solid fa-microchip"></i> Ağ & Biyomekanik Telemetri</span>
-                <span style="font-size:10px; color:var(--text-muted);">Dijkstra + Tobler</span>
+                <span class="card-title"><i class="fa-solid fa-microchip"></i> Ağ & Erişim Kriteri Telemetrisi</span>
+                <span style="font-size:10px; color:var(--text-muted);">TSE 9111 / ADA</span>
             </div>
             <div class="telemetry-row">
                 <span style="color:var(--text-muted);">Baz Düz Yol Hızı</span>
@@ -829,8 +1017,8 @@
                 <span class="telemetry-val" id="tele-avg-grade" style="color:var(--primary);">—</span>
             </div>
             <div class="telemetry-row">
-                <span style="color:var(--text-muted);">Merdiven Engeli Durumu</span>
-                <span class="telemetry-val" id="tele-steps-status" style="color:var(--accent);">Açık</span>
+                <span style="color:var(--text-muted);" id="tele-barrier-label">Aktif Kriter / Bariyer</span>
+                <span class="telemetry-val" id="tele-steps-status" style="color:var(--accent);">Engelsiz</span>
             </div>
             <div class="telemetry-row">
                 <span style="color:var(--text-muted);">Tahmini Enerji (15 dk)</span>
@@ -852,6 +1040,8 @@
             <button class="route-close" onclick="clearSelectedRoute()" title="Navigasyonu Kapat"><i class="fa-solid fa-xmark"></i></button>
         </div>
 
+        <div class="route-warn-banner" id="route-warn-banner"></div>
+
         <div class="route-metrics">
             <div class="rm-item">
                 <div class="rm-label">Yol Mesafesi</div>
@@ -863,11 +1053,11 @@
             </div>
             <div class="rm-item">
                 <div class="rm-label">Tırmanış</div>
-                <div class="rm-val" id="rc-climb" style="color:#f59e0b;">—</div>
+                <div class="rm-val" id="rc-climb" style="color:var(--warning);">—</div>
             </div>
             <div class="rm-item">
                 <div class="rm-label">Maks. Eğim</div>
-                <div class="rm-val" id="rc-slope" style="color:#f43f5e;">—</div>
+                <div class="rm-val" id="rc-slope" style="color:var(--danger);">—</div>
             </div>
         </div>
 
@@ -879,7 +1069,7 @@
                 <div class="live-hud-sub" id="hud-sub">Kalan: — m • Eğim: %0.0</div>
             </div>
             <div class="live-hud-bearing">
-                <div id="hud-compass" style="color:#fff; font-weight:700;">K</div>
+                <div id="hud-compass" style="color:var(--text-main); font-weight:700;">K</div>
                 <div id="hud-deg">0°</div>
             </div>
         </div>
@@ -917,7 +1107,7 @@
             </div>
             <div class="stat-grid">
                 <div class="stat-box">
-                    <div class="stat-box-title">Erişilen Donatı</div>
+                    <div class="stat-box-title">Tam Erişilebilir</div>
                     <div class="stat-box-val" id="stat-poi-count" style="color:var(--accent);">0 / 0</div>
                 </div>
                 <div class="stat-box">
@@ -929,7 +1119,7 @@
             <div class="list-header-row">
                 <span class="card-title" style="font-size:10.5px;"><i class="fa-solid fa-route"></i> Donatılar (Rota İçin Tıkla)</span>
                 <label class="only-reachable-toggle">
-                    <input type="checkbox" id="chk-only-reachable" onchange="renderCurrentAnalysis()"> Sadece Erişilebilir
+                    <input type="checkbox" id="chk-only-reachable" onchange="renderCurrentAnalysis()"> Sadece Tam Erişim
                 </label>
             </div>
             <div class="poi-scroll" id="poi-container"></div>
@@ -938,10 +1128,11 @@
 
     <!-- Harita Lejantı -->
     <div class="map-legend">
-        <div class="legend-item"><div class="legend-line" style="background:#22d3ee;"></div><span>0–5 dk</span></div>
-        <div class="legend-item"><div class="legend-line" style="background:#38bdf8;"></div><span>5–10 dk</span></div>
-        <div class="legend-item"><div class="legend-line" style="background:#3b82f6;"></div><span>10–15+ dk</span></div>
-        <div class="legend-item"><div class="legend-line" style="background:#f43f5e;"></div><span>Merdiven Bariyeri</span></div>
+        <div class="legend-item"><div class="legend-line" style="background:#0d9488;"></div><span>0–5 dk</span></div>
+        <div class="legend-item"><div class="legend-line" style="background:#0284c7;"></div><span>5–10 dk</span></div>
+        <div class="legend-item"><div class="legend-line" style="background:#4f46e5;"></div><span>10–15+ dk</span></div>
+        <div class="legend-item"><div class="legend-line" style="background:#9333ea;"></div><span>Kılavuz İz</span></div>
+        <div class="legend-item"><div class="legend-line" style="background:#e11d48;"></div><span>Bariyer</span></div>
     </div>
 </div>
 
@@ -951,15 +1142,47 @@
 
 <script>
     /* =====================================================================
-       1. KATEGORİLER VE GERÇEK DONATI (POI) VERİ TABANI
+       0. AÇIK / KARANLIK TEMA YÖNETİMİ
+       ===================================================================== */
+    function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        if (isDark) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+        const icon = document.getElementById('theme-icon');
+        const label = document.getElementById('theme-label');
+        if (icon && label) {
+            icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+            label.innerText = isDark ? 'Açık' : 'Koyu';
+        }
+    }
+
+    function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('urban15-theme', next); } catch (_) {}
+    }
+
+    // Sayfa açılışında kayıtlı temayı uygula (varsayılan: açık / beyaz & kirli beyaz)
+    (function initTheme() {
+        let saved = 'light';
+        try { saved = localStorage.getItem('urban15-theme') || 'light'; } catch (_) {}
+        applyTheme(saved);
+    })();
+
+    /* =====================================================================
+       1. KATEGORİLER VE GERÇEK DONATI (POI) VERİ TABANI (tactileOk DAHİL)
        ===================================================================== */
     const categories = {
-        pharmacy: { label: "Eczane",          icon: "fa-pills",           color: "#f43f5e" },
-        hospital: { label: "Hastane / ASM",   icon: "fa-hospital",        color: "#3b82f6" },
-        food:     { label: "Restoran & Kafe", icon: "fa-utensils",        color: "#f59e0b" },
-        park:     { label: "Park / Alan",     icon: "fa-tree",            color: "#10b981" },
-        market:   { label: "Market & Fırın",  icon: "fa-basket-shopping", color: "#a855f7" },
-        transit:  { label: "Ulaşım / Durak",  icon: "fa-train-subway",    color: "#06b6d4" }
+        pharmacy: { label: "Eczane",          icon: "fa-pills",           color: "#e11d48" },
+        hospital: { label: "Hastane / ASM",   icon: "fa-hospital",        color: "#2563eb" },
+        food:     { label: "Restoran & Kafe", icon: "fa-utensils",        color: "#d97706" },
+        park:     { label: "Park / Alan",     icon: "fa-tree",            color: "#059669" },
+        market:   { label: "Market & Fırın",  icon: "fa-basket-shopping", color: "#9333ea" },
+        transit:  { label: "Ulaşım / Durak",  icon: "fa-train-subway",    color: "#0f766e" }
     };
 
     let activeCategories = new Set(Object.keys(categories));
@@ -970,42 +1193,47 @@
             graphFile: "besiktas_graph.json",
             center: [41.0442, 29.0038],
             pois: [
-                { name: "Beşiktaş Merkez Eczanesi",   cat: "pharmacy", coords: [41.0427, 29.0056], detail: "Köyiçi Çarşı" },
-                { name: "Çarşı Eczanesi",             cat: "pharmacy", coords: [41.0436, 29.0046], detail: "Sinanpaşa" },
-                { name: "Akaretler Eczanesi",         cat: "pharmacy", coords: [41.0412, 29.0018], detail: "Süleyman Seba Cd." },
-                { name: "Ihlamur Eczanesi",           cat: "pharmacy", coords: [41.0472, 29.0032], detail: "Ihlamurdere Cd." },
-                { name: "Abbasağa Eczanesi",          cat: "pharmacy", coords: [41.0468, 29.0050], detail: "Abbasağa Mh." },
-                { name: "Maçka Eczanesi",             cat: "pharmacy", coords: [41.0462, 28.9958], detail: "Vişnezade / Maçka" },
-                { name: "Fulya Eczanesi",             cat: "pharmacy", coords: [41.0525, 29.0005], detail: "Hakkı Yeten Cd." },
-                { name: "Sait Çiftçi Devlet Hastanesi", cat: "hospital", coords: [41.0492, 29.0076], detail: "Barbaros Bulvarı" },
-                { name: "Acıbadem Fulya Hastanesi",     cat: "hospital", coords: [41.0536, 28.9995], detail: "Fulya / Dikilitaş" },
-                { name: "Amerikan Hastanesi",           cat: "hospital", coords: [41.0513, 28.9929], detail: "Nişantaşı" },
-                { name: "Vişnezade Aile Sağlığı Mrk.",  cat: "hospital", coords: [41.0428, 29.0016], detail: "Aile Hekimliği" },
-                { name: "Sinanpaşa Aile Sağlığı Mrk.",  cat: "hospital", coords: [41.0446, 29.0059], detail: "Aile Hekimliği" },
-                { name: "Beşiktaş Kahvaltıcılar Sokağı", cat: "food", coords: [41.0439, 29.0049], detail: "Çelebioğlu Sk." },
-                { name: "Balkan Lokantası (Beşiktaş)",   cat: "food", coords: [41.0434, 29.0058], detail: "Ev Yemekleri" },
-                { name: "Karadeniz Döner (Asım Usta)",   cat: "food", coords: [41.0429, 29.0052], detail: "Mumcu Bakkal Sk." },
-                { name: "Akaretler Kafe & Bistro Hattı", cat: "food", coords: [41.0405, 29.0012], detail: "Restoran & Kafe" },
-                { name: "Ihlamurdere Esnaf Lokantası",   cat: "food", coords: [41.0482, 29.0028], detail: "Türk Mutfağı" },
-                { name: "Maçka Kafe & Fırın",            cat: "food", coords: [41.0475, 28.9948], detail: "Kafe & Pastane" },
-                { name: "Beşiktaş Balık Pazarı & Manav", cat: "market", coords: [41.0431, 29.0054], detail: "Taze Gıda Pazarı" },
-                { name: "Migros Jet (Barbaros)",         cat: "market", coords: [41.0448, 29.0072], detail: "Süpermarket" },
-                { name: "CarrefourSA (Ihlamurdere)",     cat: "market", coords: [41.0462, 29.0035], detail: "Market" },
-                { name: "Tarihi Beşiktaş Fırını",        cat: "market", coords: [41.0435, 29.0041], detail: "Fırın & Unlu Mam." },
-                { name: "Macrocenter (Akaretler)",       cat: "market", coords: [41.0410, 29.0005], detail: "Süpermarket" },
-                { name: "Beşiktaş Vapur İskelesi",       cat: "transit", coords: [41.0408, 29.0069], detail: "Şehir Hatları" },
-                { name: "Beşiktaş Meydan İETT",          cat: "transit", coords: [41.0422, 29.0072], detail: "Ana Otobüs Durağı" },
-                { name: "Yıldız Metro İstasyonu (M7)",   cat: "transit", coords: [41.0518, 29.0082], detail: "Asansörlü Metro" },
-                { name: "Maçka Teleferik Durağı",        cat: "transit", coords: [41.0440, 28.9922], detail: "TF1 Hattı" },
-                { name: "Abbasağa Parkı",                cat: "park", coords: [41.0465, 29.0063], detail: "14.500 m² Park" },
-                { name: "Şairler Sofrası Parkı",         cat: "park", coords: [41.0418, 29.0008], detail: "Vişnezade" },
-                { name: "Maçka Demokrasi Parkı",         cat: "park", coords: [41.0445, 28.9935], detail: "156.000 m² Park" },
-                { name: "Ihlamur Kasırları Parkı",       cat: "park", coords: [41.0510, 29.0015], detail: "24.000 m² Bahçe" },
-                { name: "Dünya Barış Parkı",             cat: "park", coords: [41.0502, 29.0030], detail: "Mahalle Parkı" },
-                { name: "İnönü Parkı",                   cat: "park", coords: [41.0418, 28.9968], detail: "Vişnezade" },
-                { name: "Dolmabahçe Sarayı Bahçesi",     cat: "park", coords: [41.0390, 28.9995], detail: "Sahil Parkı" },
-                { name: "Çetin Emeç Parkı",              cat: "park", coords: [41.0528, 29.0042], detail: "Dikilitaş" },
-                { name: "Taksim Gezi Parkı",             cat: "park", coords: [41.0385, 28.9868], detail: "38.000 m² Park" }
+                { name: "Beşiktaş Merkez Eczanesi",   cat: "pharmacy", coords: [41.0427, 29.0056], detail: "Köyiçi Çarşı",      tactileOk: false },
+                { name: "Çarşı Eczanesi",             cat: "pharmacy", coords: [41.0436, 29.0046], detail: "Sinanpaşa",         tactileOk: false },
+                { name: "Akaretler Eczanesi",         cat: "pharmacy", coords: [41.0412, 29.0018], detail: "Süleyman Seba Cd.", tactileOk: true  },
+                { name: "Ihlamur Eczanesi",           cat: "pharmacy", coords: [41.0472, 29.0032], detail: "Ihlamurdere Cd.",   tactileOk: false },
+                { name: "Abbasağa Eczanesi",          cat: "pharmacy", coords: [41.0468, 29.0050], detail: "Abbasağa Mh.",      tactileOk: false },
+                { name: "Maçka Eczanesi",             cat: "pharmacy", coords: [41.0462, 28.9958], detail: "Vişnezade / Maçka", tactileOk: false },
+                { name: "Fulya Eczanesi",             cat: "pharmacy", coords: [41.0525, 29.0005], detail: "Hakkı Yeten Cd.",   tactileOk: true  },
+
+                { name: "Sait Çiftçi Devlet Hastanesi", cat: "hospital", coords: [41.0492, 29.0076], detail: "Barbaros Bulvarı",  tactileOk: true  },
+                { name: "Acıbadem Fulya Hastanesi",     cat: "hospital", coords: [41.0536, 28.9995], detail: "Fulya / Dikilitaş", tactileOk: true  },
+                { name: "Amerikan Hastanesi",           cat: "hospital", coords: [41.0513, 28.9929], detail: "Nişantaşı",         tactileOk: true  },
+                { name: "Vişnezade Aile Sağlığı Mrk.",  cat: "hospital", coords: [41.0428, 29.0016], detail: "Aile Hekimliği",    tactileOk: false },
+                { name: "Sinanpaşa Aile Sağlığı Mrk.",  cat: "hospital", coords: [41.0446, 29.0059], detail: "Aile Hekimliği",    tactileOk: false },
+
+                { name: "Beşiktaş Kahvaltıcılar Sokağı", cat: "food", coords: [41.0439, 29.0049], detail: "Çelebioğlu Sk.",    tactileOk: false },
+                { name: "Balkan Lokantası (Beşiktaş)",   cat: "food", coords: [41.0434, 29.0058], detail: "Ev Yemekleri",      tactileOk: false },
+                { name: "Karadeniz Döner (Asım Usta)",   cat: "food", coords: [41.0429, 29.0052], detail: "Mumcu Bakkal Sk.",  tactileOk: false },
+                { name: "Akaretler Kafe & Bistro Hattı", cat: "food", coords: [41.0405, 29.0012], detail: "Restoran & Kafe",   tactileOk: true  },
+                { name: "Ihlamurdere Esnaf Lokantası",   cat: "food", coords: [41.0482, 29.0028], detail: "Türk Mutfağı",      tactileOk: false },
+                { name: "Maçka Kafe & Fırın",            cat: "food", coords: [41.0475, 28.9948], detail: "Kafe & Pastane",    tactileOk: false },
+
+                { name: "Beşiktaş Balık Pazarı & Manav", cat: "market", coords: [41.0431, 29.0054], detail: "Taze Gıda Pazarı",  tactileOk: false },
+                { name: "Migros Jet (Barbaros)",         cat: "market", coords: [41.0448, 29.0072], detail: "Süpermarket",       tactileOk: true  },
+                { name: "CarrefourSA (Ihlamurdere)",     cat: "market", coords: [41.0462, 29.0035], detail: "Market",            tactileOk: false },
+                { name: "Tarihi Beşiktaş Fırını",        cat: "market", coords: [41.0435, 29.0041], detail: "Fırın & Unlu Mam.", tactileOk: false },
+                { name: "Macrocenter (Akaretler)",       cat: "market", coords: [41.0410, 29.0005], detail: "Süpermarket",       tactileOk: true  },
+
+                { name: "Beşiktaş Vapur İskelesi",       cat: "transit", coords: [41.0408, 29.0069], detail: "Şehir Hatları",    tactileOk: true  },
+                { name: "Beşiktaş Meydan İETT",          cat: "transit", coords: [41.0422, 29.0072], detail: "Ana Otobüs Durağı",tactileOk: true  },
+                { name: "Yıldız Metro İstasyonu (M7)",   cat: "transit", coords: [41.0518, 29.0082], detail: "Asansörlü Metro",  tactileOk: true  },
+                { name: "Maçka Teleferik Durağı",        cat: "transit", coords: [41.0440, 28.9922], detail: "TF1 Hattı",        tactileOk: false },
+
+                { name: "Abbasağa Parkı",                cat: "park", coords: [41.0465, 29.0063], detail: "14.500 m² Park",   tactileOk: false },
+                { name: "Şairler Sofrası Parkı",         cat: "park", coords: [41.0418, 29.0008], detail: "Vişnezade",        tactileOk: false },
+                { name: "Maçka Demokrasi Parkı",         cat: "park", coords: [41.0445, 28.9935], detail: "156.000 m² Park",  tactileOk: false },
+                { name: "Ihlamur Kasırları Parkı",       cat: "park", coords: [41.0510, 29.0015], detail: "24.000 m² Bahçe",  tactileOk: false },
+                { name: "Dünya Barış Parkı",             cat: "park", coords: [41.0502, 29.0030], detail: "Mahalle Parkı",    tactileOk: false },
+                { name: "İnönü Parkı",                   cat: "park", coords: [41.0418, 28.9968], detail: "Vişnezade",        tactileOk: false },
+                { name: "Dolmabahçe Sarayı Bahçesi",     cat: "park", coords: [41.0390, 28.9995], detail: "Sahil Parkı",      tactileOk: true  },
+                { name: "Çetin Emeç Parkı",              cat: "park", coords: [41.0528, 29.0042], detail: "Dikilitaş",        tactileOk: false },
+                { name: "Taksim Gezi Parkı",             cat: "park", coords: [41.0385, 28.9868], detail: "38.000 m² Park",   tactileOk: true  }
             ]
         },
         sf: {
@@ -1013,37 +1241,42 @@
             graphFile: "sf_graph.json",
             center: [37.7925, -122.4145],
             pois: [
-                { name: "CVS Pharmacy (Hyde St)",       cat: "pharmacy", coords: [37.7903, -122.4164], detail: "24/7 Pharmacy" },
-                { name: "Walgreens (Polk St)",          cat: "pharmacy", coords: [37.7912, -122.4208], detail: "Polk Gulch" },
-                { name: "Walgreens (Stockton St)",      cat: "pharmacy", coords: [37.7939, -122.4078], detail: "Chinatown" },
-                { name: "Tin Wah Pharmacy",             cat: "pharmacy", coords: [37.7953, -122.4085], detail: "Local Pharmacy" },
-                { name: "Walgreens (Powell St)",        cat: "pharmacy", coords: [37.7866, -122.4082], detail: "Union Square" },
-                { name: "Saint Francis Memorial Hosp.", cat: "hospital", coords: [37.7895, -122.4167], detail: "Emergency & Clinic" },
-                { name: "Chinese Hospital",             cat: "hospital", coords: [37.7955, -122.4084], detail: "Jackson St" },
-                { name: "North East Medical Services",  cat: "hospital", coords: [37.7950, -122.4076], detail: "Community Clinic" },
-                { name: "Sutter Health Van Ness",       cat: "hospital", coords: [37.7858, -122.4222], detail: "Medical Center" },
-                { name: "Nob Hill Cafe",                cat: "food", coords: [37.7932, -122.4126], detail: "Italian Restaurant" },
-                { name: "Swan Oyster Depot",            cat: "food", coords: [37.7908, -122.4206], detail: "Historic Seafood" },
-                { name: "House of Prime Rib",           cat: "food", coords: [37.7934, -122.4225], detail: "Van Ness Ave" },
-                { name: "Bob's Donuts & Pastry",        cat: "food", coords: [37.7918, -122.4211], detail: "24/7 Bakery & Cafe" },
-                { name: "Z & Y Restaurant",             cat: "food", coords: [37.7959, -122.4061], detail: "Sichuan Cuisine" },
-                { name: "Blue Bottle Coffee",           cat: "food", coords: [37.7872, -122.4055], detail: "Specialty Coffee" },
-                { name: "Trader Joe's (Nob Hill)",      cat: "market", coords: [37.7905, -122.4168], detail: "Hyde & California" },
-                { name: "Le Beau Market",               cat: "market", coords: [37.7935, -122.4148], detail: "Neighborhood Grocery" },
-                { name: "Whole Foods Market",           cat: "market", coords: [37.7901, -122.4235], detail: "Franklin & California" },
-                { name: "Stockton St Produce Market",   cat: "market", coords: [37.7945, -122.4079], detail: "Fresh Market" },
-                { name: "California & Mason Cable Car", cat: "transit", coords: [37.7915, -122.4109], detail: "Cable Car Line" },
-                { name: "Chinatown - Rose Pak Station", cat: "transit", coords: [37.7948, -122.4076], detail: "T-Third Metro" },
-                { name: "Van Ness BRT Station",         cat: "transit", coords: [37.7906, -122.4224], detail: "Rapid Bus Corridor" },
-                { name: "Powell St BART / Muni",        cat: "transit", coords: [37.7844, -122.4079], detail: "Regional Rail" },
-                { name: "Huntington Park",              cat: "park", coords: [37.7922, -122.4121], detail: "9.200 m² Hilltop Park" },
-                { name: "Ina Coolbrith Park",           cat: "park", coords: [37.7981, -122.4132], detail: "Steep Stair Park" },
-                { name: "Helen Wills Park",             cat: "park", coords: [37.7957, -122.4206], detail: "Community Park" },
-                { name: "Willie Woo Woo Wong Park",     cat: "park", coords: [37.7935, -122.4071], detail: "Chinatown Park" },
-                { name: "Saint Mary's Square",          cat: "park", coords: [37.7920, -122.4050], detail: "Public Plaza" },
-                { name: "Washington Square Park",       cat: "park", coords: [37.8008, -122.4101], detail: "North Beach" },
-                { name: "Union Square",                 cat: "park", coords: [37.7878, -122.4075], detail: "Central Plaza" },
-                { name: "Lafayette Park",               cat: "park", coords: [37.7915, -122.4275], detail: "42.000 m² Park" }
+                { name: "CVS Pharmacy (Hyde St)",       cat: "pharmacy", coords: [37.7903, -122.4164], detail: "24/7 Pharmacy",      tactileOk: true  },
+                { name: "Walgreens (Polk St)",          cat: "pharmacy", coords: [37.7912, -122.4208], detail: "Polk Gulch",         tactileOk: true  },
+                { name: "Walgreens (Stockton St)",      cat: "pharmacy", coords: [37.7939, -122.4078], detail: "Chinatown",          tactileOk: true  },
+                { name: "Tin Wah Pharmacy",             cat: "pharmacy", coords: [37.7953, -122.4085], detail: "Local Pharmacy",     tactileOk: false },
+                { name: "Walgreens (Powell St)",        cat: "pharmacy", coords: [37.7866, -122.4082], detail: "Union Square",       tactileOk: true  },
+
+                { name: "Saint Francis Memorial Hosp.", cat: "hospital", coords: [37.7895, -122.4167], detail: "Emergency & Clinic", tactileOk: true  },
+                { name: "Chinese Hospital",             cat: "hospital", coords: [37.7955, -122.4084], detail: "Jackson St",         tactileOk: true  },
+                { name: "North East Medical Services",  cat: "hospital", coords: [37.7950, -122.4076], detail: "Community Clinic",   tactileOk: true  },
+                { name: "Sutter Health Van Ness",       cat: "hospital", coords: [37.7858, -122.4222], detail: "Medical Center",     tactileOk: true  },
+
+                { name: "Nob Hill Cafe",                cat: "food", coords: [37.7932, -122.4126], detail: "Italian Restaurant",     tactileOk: false },
+                { name: "Swan Oyster Depot",            cat: "food", coords: [37.7908, -122.4206], detail: "Historic Seafood",       tactileOk: true  },
+                { name: "House of Prime Rib",           cat: "food", coords: [37.7934, -122.4225], detail: "Van Ness Ave",           tactileOk: true  },
+                { name: "Bob's Donuts & Pastry",        cat: "food", coords: [37.7918, -122.4211], detail: "24/7 Bakery & Cafe",     tactileOk: false },
+                { name: "Z & Y Restaurant",             cat: "food", coords: [37.7959, -122.4061], detail: "Sichuan Cuisine",        tactileOk: false },
+                { name: "Blue Bottle Coffee",           cat: "food", coords: [37.7872, -122.4055], detail: "Specialty Coffee",       tactileOk: true  },
+
+                { name: "Trader Joe's (Nob Hill)",      cat: "market", coords: [37.7905, -122.4168], detail: "Hyde & California",    tactileOk: true  },
+                { name: "Le Beau Market",               cat: "market", coords: [37.7935, -122.4148], detail: "Neighborhood Grocery", tactileOk: false },
+                { name: "Whole Foods Market",           cat: "market", coords: [37.7901, -122.4235], detail: "Franklin & California",tactileOk: true  },
+                { name: "Stockton St Produce Market",   cat: "market", coords: [37.7945, -122.4079], detail: "Fresh Market",         tactileOk: false },
+
+                { name: "California & Mason Cable Car", cat: "transit", coords: [37.7915, -122.4109], detail: "Cable Car Line",      tactileOk: true  },
+                { name: "Chinatown - Rose Pak Station", cat: "transit", coords: [37.7948, -122.4076], detail: "T-Third Metro",       tactileOk: true  },
+                { name: "Van Ness BRT Station",         cat: "transit", coords: [37.7906, -122.4224], detail: "Rapid Bus Corridor",  tactileOk: true  },
+                { name: "Powell St BART / Muni",        cat: "transit", coords: [37.7844, -122.4079], detail: "Regional Rail",       tactileOk: true  },
+
+                { name: "Huntington Park",              cat: "park", coords: [37.7922, -122.4121], detail: "9.200 m² Hilltop Park",  tactileOk: true  },
+                { name: "Ina Coolbrith Park",           cat: "park", coords: [37.7981, -122.4132], detail: "Steep Stair Park",       tactileOk: false },
+                { name: "Helen Wills Park",             cat: "park", coords: [37.7957, -122.4206], detail: "Community Park",         tactileOk: true  },
+                { name: "Willie Woo Woo Wong Park",     cat: "park", coords: [37.7935, -122.4071], detail: "Chinatown Park",         tactileOk: false },
+                { name: "Saint Mary's Square",          cat: "park", coords: [37.7920, -122.4050], detail: "Public Plaza",           tactileOk: true  },
+                { name: "Washington Square Park",       cat: "park", coords: [37.8008, -122.4101], detail: "North Beach",            tactileOk: true  },
+                { name: "Union Square",                 cat: "park", coords: [37.7878, -122.4075], detail: "Central Plaza",          tactileOk: true  },
+                { name: "Lafayette Park",               cat: "park", coords: [37.7915, -122.4275], detail: "42.000 m² Park",         tactileOk: false }
             ]
         }
     };
@@ -1123,6 +1356,7 @@
 
     const hullLayer = L.layerGroup().addTo(map);
     const networkLayer = L.layerGroup().addTo(map);
+    const tactileLayer = L.layerGroup().addTo(map);
     const barrierLayer = L.layerGroup().addTo(map);
     const routeLayer = L.layerGroup().addTo(map);
     const progressLayer = L.layerGroup().addTo(map);
@@ -1133,7 +1367,7 @@
     let currentNavBearing = 0;
 
     /* =====================================================================
-       4. UYGULAMA DURUMU (STATE) & NAVİGASYON MOTORU DEĞİŞKENLERİ
+       4. UYGULAMA DURUMU (STATE)
        ===================================================================== */
     const graphCache = {};
     let currentCityKey = 'besiktas';
@@ -1145,8 +1379,7 @@
     let lastDijkstra = null;
     let selectedPoiName = null;
 
-    // Aktif rota & simülasyon state'i
-    let activeRoute = null; // { segments: [...], steps: [...], totalMeters, totalTimeSec, item }
+    let activeRoute = null;
     let simState = {
         running: false,
         rafId: null,
@@ -1156,7 +1389,6 @@
         speeds: [1, 3, 6, 12]
     };
 
-    // Canlı GPS & Pusula state'i
     let gpsState = {
         active: false,
         watchId: null,
@@ -1183,8 +1415,7 @@
     }
 
     function normalizeAngleDelta(delta) {
-        let d = ((delta + 180) % 360 + 360) % 360 - 180;
-        return d;
+        return ((delta + 180) % 360 + 360) % 360 - 180;
     }
 
     function lerpBearing(fromDeg, toDeg, t) {
@@ -1203,41 +1434,31 @@
             { short: "B",  full: "Batı" },
             { short: "KB", full: "Kuzeybatı" }
         ];
-        const idx = Math.round(((deg % 360) / 45)) % 8;
-        return dirs[idx];
+        return dirs[Math.round(((deg % 360) / 45)) % 8];
     }
 
-    // Yöne göre dönen SVG Navigasyon İkonu oluştur / güncelle
     function createOrUpdateNavMarker(lat, lon, bearingDeg) {
         currentNavBearing = bearingDeg;
         const html = `
             <div class="nav-puck-wrap">
-                <div class="nav-puck-rotator" id="nav-puck-rotator" style="transform: rotate(${bearingDeg.toFixed(1)}deg);">
+                <div class="nav-puck-rotator" style="transform: rotate(${bearingDeg.toFixed(1)}deg);">
                     <svg viewBox="0 0 64 64" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <linearGradient id="fovCone" x1="0" y1="1" x2="0" y2="0">
-                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.58"/>
-                                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                                <stop offset="0%" stop-color="#0f766e" stop-opacity="0.52"/>
+                                <stop offset="100%" stop-color="#0f766e" stop-opacity="0"/>
                             </linearGradient>
                         </defs>
-                        <!-- Görüş / Yön Konisi -->
                         <path d="M32 32 L14 6 A28 28 0 0 1 50 6 Z" fill="url(#fovCone)"/>
-                        <!-- Dış Halka -->
-                        <circle cx="32" cy="32" r="12" fill="#0f172a" stroke="#ffffff" stroke-width="2.5"/>
-                        <!-- Yön Oku -->
-                        <path d="M32 21 L38.5 36 L32 32.8 L25.5 36 Z" fill="#38bdf8"/>
+                        <circle cx="32" cy="32" r="12" fill="#18181b" stroke="#ffffff" stroke-width="2.5"/>
+                        <path d="M32 21 L38.5 36 L32 32.8 L25.5 36 Z" fill="#2dd4bf"/>
                     </svg>
                 </div>
             </div>
         `;
 
         if (!navMarker) {
-            const icon = L.divIcon({
-                className: '',
-                html,
-                iconSize: [56, 56],
-                iconAnchor: [28, 28]
-            });
+            const icon = L.divIcon({ className: '', html, iconSize: [56, 56], iconAnchor: [28, 28] });
             navMarker = L.marker([lat, lon], { icon, zIndexOffset: 1000 }).addTo(map);
         } else {
             navMarker.setLatLng([lat, lon]);
@@ -1251,14 +1472,11 @@
     }
 
     function removeNavMarker() {
-        if (navMarker) {
-            map.removeLayer(navMarker);
-            navMarker = null;
-        }
+        if (navMarker) { map.removeLayer(navMarker); navMarker = null; }
     }
 
     /* =====================================================================
-       6. GERÇEK GRAF YÜKLEME
+       6. GERÇEK GRAF YÜKLEME & BARİYER UYUMLU SNAP-TO-NETWORK
        ===================================================================== */
     function setEngineStatus(state, text) {
         const el = document.getElementById('engine-status');
@@ -1275,29 +1493,16 @@
 
         try {
             const resp = await fetch(`./${cfg.graphFile}`);
-            if (!resp.ok) throw new Error(`HTTP ${resp.status} — ${cfg.graphFile} bulunamadı.`);
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
             const raw = await resp.json();
 
             const N = raw.nodes.length;
             const adj = Array.from({ length: N }, () => []);
-            const hasNonStep = new Uint8Array(N);
-
             for (let i = 0; i < raw.edges.length; i++) {
-                const e = raw.edges[i];
-                adj[e[0]].push(e);
-                if (e[4] === 0) {
-                    hasNonStep[e[0]] = 1;
-                    hasNonStep[e[1]] = 1;
-                }
+                adj[raw.edges[i][0]].push(raw.edges[i]);
             }
 
-            const graphObj = { nodes: raw.nodes, edges: raw.edges, adj, hasNonStep };
-
-            cfg.pois.forEach(poi => {
-                poi.nodeIdx = findNearestNode(graphObj, poi.coords[0], poi.coords[1], false);
-                poi.accessibleNodeIdx = findNearestNode(graphObj, poi.coords[0], poi.coords[1], true);
-            });
-
+            const graphObj = { nodes: raw.nodes, edges: raw.edges, adj };
             graphCache[cityKey] = graphObj;
             document.getElementById('cors-banner').style.display = 'none';
             setEngineStatus('', `${N.toLocaleString('tr-TR')} Kavşak • ${raw.edges.length.toLocaleString('tr-TR')} Sokak`);
@@ -1308,31 +1513,60 @@
             banner.style.display = 'block';
             banner.innerHTML = `
                 <strong><i class="fa-solid fa-circle-exclamation"></i> ${cfg.graphFile} okunamadı.</strong><br>
-                • Dosyayı doğrudan çift tıklayarak (<code>file://</code>) açtıysanız tarayıcı güvenliği JSON okumasını engeller.<br>
-                • <b>GitHub Pages</b> linkinizden açın veya klasörde <code>python3 -m http.server 8000</code> çalıştırın.
+                • Dosyayı <b>GitHub Pages</b> linkinden açın veya klasörde <code>python3 -m http.server 8000</code> çalıştırın.
             `;
             throw err;
         }
     }
 
-    function findNearestNode(graph, lat, lon, requireNonStep) {
-        let bestIdx = 0, bestDistSq = Infinity;
+    function findNearestPassableNode(graph, lat, lon) {
+        const nodes = graph.nodes;
+        const adj = graph.adj;
         const cosLat = Math.cos(lat * Math.PI / 180);
-        const nodes = graph.nodes, nonStep = graph.hasNonStep;
+
+        let bestPassable = -1, bestPassableD2 = Infinity;
+        let bestAny = 0, bestAnyD2 = Infinity;
 
         for (let i = 0; i < nodes.length; i++) {
-            if (requireNonStep && !nonStep[i]) continue;
             const dLat = nodes[i][0] - lat;
             const dLon = (nodes[i][1] - lon) * cosLat;
             const d2 = dLat * dLat + dLon * dLon;
-            if (d2 < bestDistSq) { bestDistSq = d2; bestIdx = i; }
+
+            if (d2 < bestAnyD2) { bestAnyD2 = d2; bestAny = i; }
+
+            if (d2 < bestPassableD2) {
+                const edges = adj[i];
+                let ok = false;
+                for (let k = 0; k < edges.length; k++) {
+                    if (isEdgePassable(edges[k])) { ok = true; break; }
+                }
+                if (ok) { bestPassableD2 = d2; bestPassable = i; }
+            }
         }
-        return bestIdx;
+        return bestPassable !== -1 ? bestPassable : bestAny;
     }
 
     /* =====================================================================
-       7. BİYOMEKANİK HIZ + YÖNLÜ TOBLER EĞİM MALİYET MODELİ
+       7. PROFİL BAZLI GEÇİŞ KRİTERLERİ (TSE 9111 / ADA) & TOBLER MOTORU
        ===================================================================== */
+    function isEdgePassable(edge) {
+        const grade = edge[3];
+        const absGrade = Math.abs(grade);
+        const isSteps = edge[4];
+        const hasTactile = edge[5];
+
+        if (mobilityCondition === 'stroller') {
+            if (isSteps === 1) return false;
+            if (absGrade > 0.13) return false;
+        } else if (mobilityCondition === 'cane') {
+            if (isSteps === 1) return false;
+            if (absGrade > 0.10) return false;
+        } else if (mobilityCondition === 'blind') {
+            if (isSteps === 1 && hasTactile === 0) return false;
+        }
+        return true;
+    }
+
     function calculatePhysiology() {
         const age = parseFloat(document.getElementById('inp-age').value) || 25;
         const height = parseFloat(document.getElementById('inp-height').value) || 175;
@@ -1343,10 +1577,10 @@
         const bmi = (weight / Math.pow(height / 100, 2)).toFixed(1);
         const bmiEl = document.getElementById('bmi-badge');
         bmiEl.innerText = `BMI: ${bmi}`;
-        if (bmi < 18.5) bmiEl.style.color = '#38bdf8';
-        else if (bmi <= 24.9) bmiEl.style.color = '#10b981';
-        else if (bmi <= 29.9) bmiEl.style.color = '#f59e0b';
-        else bmiEl.style.color = '#f43f5e';
+        if (bmi < 18.5) bmiEl.style.color = 'var(--primary)';
+        else if (bmi <= 24.9) bmiEl.style.color = 'var(--accent)';
+        else if (bmi <= 29.9) bmiEl.style.color = 'var(--warning)';
+        else bmiEl.style.color = 'var(--danger)';
 
         let speedMs = 1.35;
         if (age > 30) speedMs -= (age - 30) * 0.006;
@@ -1359,25 +1593,13 @@
         if (gender === 'female') speedMs *= 0.95;
 
         let mobFactor = 1.0;
-        if (mobilityCondition === 'stroller') mobFactor = 0.72;
-        if (mobilityCondition === 'cane')     mobFactor = 0.56;
-        if (mobilityCondition === 'blind')    mobFactor = 0.65;
+        if (mobilityCondition === 'stroller') mobFactor = 0.70;
+        if (mobilityCondition === 'cane')     mobFactor = 0.54;
+        if (mobilityCondition === 'blind')    mobFactor = 0.60;
 
         baseSpeedMs = Math.max(0.35, speedMs * mobFactor);
 
         document.getElementById('tele-base-speed').innerText = `${(baseSpeedMs * 3.6).toFixed(2)} km/sa`;
-        const stepsStatusEl = document.getElementById('tele-steps-status');
-        if (mobilityCondition === 'stroller' || mobilityCondition === 'cane') {
-            stepsStatusEl.innerText = "Geçilemez (Bariyer)";
-            stepsStatusEl.style.color = "#f43f5e";
-        } else if (mobilityCondition === 'blind') {
-            stepsStatusEl.innerText = "Yüksek Dikkat (-%55)";
-            stepsStatusEl.style.color = "#f59e0b";
-        } else {
-            stepsStatusEl.innerText = "Açık (Erişilebilir)";
-            stepsStatusEl.style.color = "#10b981";
-        }
-
         const calories = Math.round(((baseSpeedMs * 3.6) * 0.92) * weight * (targetMinutes / 60));
         document.getElementById('tele-calories').innerText = `${calories} kcal`;
 
@@ -1387,42 +1609,39 @@
     const TOBLER_FLAT = Math.exp(-3.5 * 0.05);
 
     function computeEdgeTravelTime(edge) {
+        if (!isEdgePassable(edge)) return Infinity;
+
         const length = edge[2];
         const grade = edge[3];
         const isSteps = edge[4];
         const hasTactile = edge[5];
 
-        if ((mobilityCondition === 'stroller' || mobilityCondition === 'cane') && isSteps === 1) {
-            return Infinity;
-        }
-
         let k = 3.5;
-        if (mobilityCondition === 'stroller' || mobilityCondition === 'cane') {
-            k = grade > 0 ? 5.8 : 4.6;
-        }
+        if (mobilityCondition === 'stroller') k = grade > 0 ? 6.2 : 4.8;
+        if (mobilityCondition === 'cane')     k = grade > 0 ? 7.0 : 5.4;
+        if (mobilityCondition === 'blind')    k = 4.5;
+
         let speed = baseSpeedMs * (Math.exp(-k * Math.abs(grade + 0.05)) / TOBLER_FLAT);
 
-        if ((mobilityCondition === 'stroller' || mobilityCondition === 'cane') && grade > 0.12) {
-            speed *= 0.65;
-        }
         if (isSteps === 1) {
             speed *= (mobilityCondition === 'blind') ? 0.45 : 0.58;
         }
         if (mobilityCondition === 'blind') {
-            speed *= (hasTactile === 1) ? 1.08 : 0.78;
+            speed *= (hasTactile === 1) ? 1.12 : 0.62;
         }
 
-        speed = Math.max(0.15, speed);
+        speed = Math.max(0.14, speed);
         return length / speed;
     }
 
     /* =====================================================================
-       8. GERÇEK DİJKSTRA (PARENT + EXACT EDGE KAYDI)
+       8. GERÇEK DİJKSTRA (TACTILE METRESİ DAHİL)
        ===================================================================== */
     function runDijkstra(graph, startIdx) {
         const N = graph.nodes.length;
         const distTime = new Float64Array(N);
         const distMeters = new Float64Array(N);
+        const tactileMeters = new Float64Array(N);
         const elevGain = new Float64Array(N);
         const maxSlope = new Float32Array(N);
         const usedSteps = new Uint8Array(N);
@@ -1457,6 +1676,7 @@
                 if (nextTime < distTime[v]) {
                     distTime[v] = nextTime;
                     distMeters[v] = distMeters[u] + edge[2];
+                    tactileMeters[v] = tactileMeters[u] + (edge[5] === 1 ? edge[2] : 0);
                     const dz = nodes[v][2] - nodes[u][2];
                     elevGain[v] = elevGain[u] + (dz > 0 ? dz : 0);
                     maxSlope[v] = Math.max(maxSlope[u], Math.abs(edge[3]));
@@ -1468,15 +1688,14 @@
             }
         }
 
-        return { distTime, distMeters, elevGain, maxSlope, usedSteps, parent, parentEdge };
+        return { distTime, distMeters, tactileMeters, elevGain, maxSlope, usedSteps, parent, parentEdge };
     }
 
     async function runNetworkAnalysis() {
         const graph = await loadCityGraph(currentCityKey);
         if (!graph) return;
 
-        const requireNonStep = (mobilityCondition === 'stroller' || mobilityCondition === 'cane');
-        currentStartNode = findNearestNode(graph, currentClickLatLng[0], currentClickLatLng[1], requireNonStep);
+        currentStartNode = findNearestPassableNode(graph, currentClickLatLng[0], currentClickLatLng[1]);
 
         const t0 = performance.now();
         lastDijkstra = runDijkstra(graph, currentStartNode);
@@ -1489,7 +1708,7 @@
     }
 
     /* =====================================================================
-       9. SOKAK İZOKRONU VE DONATI LİSTESİ
+       9. SOKAK İZOKRONU, KILAVUZ İZLER, BARİYERLER VE DONATI ANALİZİ
        ===================================================================== */
     function renderCurrentAnalysis() {
         const graph = graphCache[currentCityKey];
@@ -1497,6 +1716,7 @@
 
         hullLayer.clearLayers();
         networkLayer.clearLayers();
+        tactileLayer.clearLayers();
         barrierLayer.clearLayers();
         poiLayer.clearLayers();
 
@@ -1509,22 +1729,22 @@
         if (homeMarker) map.removeLayer(homeMarker);
         homeMarker = L.circleMarker(startCoord, {
             radius: 7,
-            fillColor: '#ef4444',
+            fillColor: '#18181b',
             color: '#ffffff',
             weight: 2.5,
             fillOpacity: 1
         }).addTo(map).bindPopup(`
             <div style="font-family:var(--font-sans);">
-                <strong>Analiz Başlangıç Kavşağı</strong><br>
-                <span style="font-size:11px; color:#475569;">Rakım: ${nodes[currentStartNode][2].toFixed(1)} m</span><br>
-                <span style="font-size:11px; color:#0284c7;">Değiştirmek için haritada başka yere tıklayın.</span>
+                <strong style="color:var(--text-main);">Analiz Başlangıç Kavşağı</strong><br>
+                <span style="font-size:11px; color:var(--text-muted);">Rakım: ${nodes[currentStartNode][2].toFixed(1)} m</span><br>
+                <span style="font-size:11px; color:var(--primary);">Değiştirmek için haritada başka yere tıklayın.</span>
             </div>
         `);
 
-        const band1 = [], band2 = [], band3 = [], blockedStepsSegs = [];
+        const band1 = [], band2 = [], band3 = [];
+        const tactileSegs = [], barrierSegs = [];
         const seenUndirected = new Set();
-        let totalReachableMeters = 0, gradeWeightedSum = 0;
-        const stepBarrierMode = (mobilityCondition === 'stroller' || mobilityCondition === 'cane');
+        let totalReachableMeters = 0, gradeWeightedSum = 0, tactileReachableMeters = 0;
 
         for (let i = 0; i < edges.length; i++) {
             const e = edges[i];
@@ -1534,15 +1754,21 @@
             const key = u < v ? `${u}_${v}` : `${v}_${u}`;
             if (seenUndirected.has(key)) continue;
 
-            if (stepBarrierMode && e[4] === 1 && (tu <= limitSec || tv <= limitSec)) {
+            const seg = [[nodes[u][0], nodes[u][1]], [nodes[v][0], nodes[v][1]]];
+
+            if (!isEdgePassable(e) && (tu <= limitSec || tv <= limitSec)) {
                 seenUndirected.add(key);
-                blockedStepsSegs.push([[nodes[u][0], nodes[u][1]], [nodes[v][0], nodes[v][1]]]);
+                barrierSegs.push(seg);
                 continue;
             }
 
             if (tu <= limitSec && tv <= limitSec) {
                 seenUndirected.add(key);
-                const seg = [[nodes[u][0], nodes[u][1]], [nodes[v][0], nodes[v][1]]];
+                if (e[5] === 1) {
+                    tactileSegs.push(seg);
+                    tactileReachableMeters += e[2];
+                }
+
                 const tMax = Math.max(tu, tv);
                 if (tMax <= 300) band1.push(seg);
                 else if (tMax <= 600) band2.push(seg);
@@ -1553,15 +1779,25 @@
             }
         }
 
-        if (band3.length) L.polyline(band3, { renderer: canvasRenderer, color: '#2563eb', weight: 2.6, opacity: 0.72 }).addTo(networkLayer);
-        if (band2.length) L.polyline(band2, { renderer: canvasRenderer, color: '#38bdf8', weight: 2.8, opacity: 0.85 }).addTo(networkLayer);
-        if (band1.length) L.polyline(band1, { renderer: canvasRenderer, color: '#22d3ee', weight: 3.1, opacity: 0.95 }).addTo(networkLayer);
+        const baseOpacity = mobilityCondition === 'blind' ? 0.36 : 0.85;
+        if (band3.length) L.polyline(band3, { renderer: canvasRenderer, color: '#4f46e5', weight: 2.4, opacity: baseOpacity * 0.82 }).addTo(networkLayer);
+        if (band2.length) L.polyline(band2, { renderer: canvasRenderer, color: '#0284c7', weight: 2.6, opacity: baseOpacity }).addTo(networkLayer);
+        if (band1.length) L.polyline(band1, { renderer: canvasRenderer, color: '#0d9488', weight: 2.9, opacity: Math.min(0.95, baseOpacity + 0.1) }).addTo(networkLayer);
 
-        if (blockedStepsSegs.length) {
-            L.polyline(blockedStepsSegs, {
+        if (tactileSegs.length) {
+            L.polyline(tactileSegs, {
                 renderer: canvasRenderer,
-                color: '#f43f5e',
-                weight: 3.5,
+                color: '#9333ea',
+                weight: mobilityCondition === 'blind' ? 4.5 : 3.2,
+                opacity: mobilityCondition === 'blind' ? 0.98 : 0.78
+            }).addTo(tactileLayer);
+        }
+
+        if (barrierSegs.length) {
+            L.polyline(barrierSegs, {
+                renderer: canvasRenderer,
+                color: '#e11d48',
+                weight: 3.4,
                 dashArray: '4, 5',
                 opacity: 0.95
             }).addTo(barrierLayer);
@@ -1570,6 +1806,27 @@
         const avgGradePct = totalReachableMeters > 0 ? ((gradeWeightedSum / totalReachableMeters) * 100).toFixed(1) : '0.0';
         document.getElementById('tele-avg-grade').innerText = `%${avgGradePct}`;
         document.getElementById('stat-street-km').innerText = `${(totalReachableMeters / 1000).toFixed(1)} km`;
+
+        const stepsStatusEl = document.getElementById('tele-steps-status');
+        const barrierLabelEl = document.getElementById('tele-barrier-label');
+        if (mobilityCondition === 'blind') {
+            const tacPct = totalReachableMeters > 0 ? ((tactileReachableMeters / totalReachableMeters) * 100).toFixed(1) : '0.0';
+            barrierLabelEl.innerText = "Kılavuz İzli Ağ / Bariyer";
+            stepsStatusEl.innerText = `%${tacPct} İz • ${barrierSegs.length} Engel`;
+            stepsStatusEl.style.color = "var(--tactile)";
+        } else if (mobilityCondition === 'stroller') {
+            barrierLabelEl.innerText = "Engellenen Bariyer (>%13)";
+            stepsStatusEl.innerText = `${barrierSegs.length} Sokak Kapalı`;
+            stepsStatusEl.style.color = "var(--danger)";
+        } else if (mobilityCondition === 'cane') {
+            barrierLabelEl.innerText = "Engellenen Bariyer (>%10)";
+            stepsStatusEl.innerText = `${barrierSegs.length} Sokak Kapalı`;
+            stepsStatusEl.style.color = "var(--danger)";
+        } else {
+            barrierLabelEl.innerText = "Aktif Bariyer Durumu";
+            stepsStatusEl.innerText = "Tüm Yollar Açık";
+            stepsStatusEl.style.color = "var(--accent)";
+        }
 
         const gridMap = new Map();
         for (let i = 0; i < nodes.length; i++) {
@@ -1590,7 +1847,13 @@
             if (hull) {
                 areaKm2 = turf.area(hull) / 1e6;
                 L.geoJSON(hull, {
-                    style: { color: '#0284c7', weight: 2, dashArray: '5, 5', fillColor: '#38bdf8', fillOpacity: 0.14 }
+                    style: {
+                        color: mobilityCondition === 'blind' ? '#9333ea' : '#0f766e',
+                        weight: 2,
+                        dashArray: '5, 5',
+                        fillColor: mobilityCondition === 'blind' ? '#a855f7' : '#0d9488',
+                        fillOpacity: 0.10
+                    }
                 }).addTo(hullLayer);
             }
         }
@@ -1601,7 +1864,7 @@
 
     function renderPOIs(graph, limitSec) {
         const cfg = cityConfig[currentCityKey];
-        const { distTime, distMeters, elevGain, maxSlope, usedSteps } = lastDijkstra;
+        const { distTime, distMeters, tactileMeters, elevGain, maxSlope, usedSteps } = lastDijkstra;
         const poiContainer = document.getElementById('poi-container');
         const onlyReachable = document.getElementById('chk-only-reachable').checked;
         poiContainer.innerHTML = '';
@@ -1611,41 +1874,61 @@
 
         let selectedTotal = 0, selectedAccessible = 0;
         const enriched = [];
-        const stepBarrierMode = (mobilityCondition === 'stroller' || mobilityCondition === 'cane');
 
         cfg.pois.forEach(poi => {
-            const targetNode = stepBarrierMode ? poi.accessibleNodeIdx : poi.nodeIdx;
-            const timeSec = distTime[targetNode];
-            const meters = distMeters[targetNode];
-            const climb = elevGain[targetNode];
-            const slopeMax = maxSlope[targetNode];
-            const hasRoute = Number.isFinite(timeSec);
-            const isReachable = hasRoute && timeSec <= limitSec;
+            const targetNode = findNearestPassableNode(graph, poi.coords[0], poi.coords[1]);
+            const snapDistM = map.distance(poi.coords, [graph.nodes[targetNode][0], graph.nodes[targetNode][1]]);
 
-            if (isReachable) reachableCountsByCat[poi.cat]++;
+            const rawTime = distTime[targetNode];
+            const hasRoute = Number.isFinite(rawTime) && snapDistM <= 140;
+            const timeSec = hasRoute ? rawTime : Infinity;
+            const meters = hasRoute ? distMeters[targetNode] : Infinity;
+            const tacMeters = hasRoute ? tactileMeters[targetNode] : 0;
+            const tactileRatio = (hasRoute && meters > 0) ? (tacMeters / meters) : 0;
+            const climb = hasRoute ? elevGain[targetNode] : 0;
+            const slopeMax = hasRoute ? maxSlope[targetNode] : 0;
+
+            const inTime = hasRoute && timeSec <= limitSec;
+
+            let status = 'outside';
+            if (!hasRoute) {
+                status = 'blocked';
+            } else if (inTime) {
+                if (mobilityCondition === 'blind') {
+                    const hasTactileSupport = poi.tactileOk || tactileRatio >= 0.10;
+                    status = hasTactileSupport ? 'accessible' : 'limited';
+                } else {
+                    status = 'accessible';
+                }
+            }
+
+            if (status === 'accessible') reachableCountsByCat[poi.cat]++;
             if (!activeCategories.has(poi.cat)) return;
 
             selectedTotal++;
-            if (isReachable) selectedAccessible++;
+            if (status === 'accessible') selectedAccessible++;
 
             enriched.push({
-                poi, targetNode, timeSec, meters, climb, slopeMax, hasRoute, isReachable,
-                stepsUsed: usedSteps[targetNode] === 1
+                poi, targetNode, timeSec, meters, tacMeters, tactileRatio, climb, slopeMax,
+                hasRoute, status,
+                stepsUsed: hasRoute && usedSteps[targetNode] === 1
             });
         });
 
         renderCategoryChips(reachableCountsByCat);
-        enriched.sort((a, b) => a.timeSec - b.timeSec);
+
+        const rank = { accessible: 0, limited: 1, outside: 2, blocked: 3 };
+        enriched.sort((a, b) => (rank[a.status] - rank[b.status]) || (a.timeSec - b.timeSec));
 
         enriched.forEach(item => {
-            const { poi, timeSec, meters, climb, hasRoute, isReachable } = item;
+            const { poi, timeSec, meters, tactileRatio, climb, hasRoute, status } = item;
             const catCfg = categories[poi.cat];
-            if (onlyReachable && !isReachable) return;
+            if (onlyReachable && status !== 'accessible') return;
 
             const minsText = hasRoute ? `${Math.max(1, Math.round(timeSec / 60))} dk` : 'Yok';
             const distText = hasRoute ? `${Math.round(meters)} m` : 'Bariyer';
 
-            const iconClass = isReachable ? '' : (hasRoute ? 'outside' : 'blocked');
+            const iconClass = status === 'accessible' ? '' : status;
             const divIcon = L.divIcon({
                 className: '',
                 html: `<div class="custom-poi-icon ${iconClass}" style="width:26px;height:26px;background:${catCfg.color};">
@@ -1655,20 +1938,27 @@
                 iconAnchor: [13, 13]
             });
 
-            const statusLine = isReachable
-                ? `<span style="color:#059669; font-weight:700;">✅ ${targetMinutes} Dk İçinde Erişilebilir</span>`
-                : (!hasRoute
-                    ? `<span style="color:#dc2626; font-weight:700;">⛔ Merdiven Bariyeri (Ulaşım Kesik)</span>`
-                    : `<span style="color:#d97706; font-weight:700;">❌ Süre Dışı (${minsText} • ${distText})</span>`);
+            let statusLine = '';
+            if (status === 'accessible') {
+                statusLine = `<span style="color:var(--accent); font-weight:700;">✅ ${targetMinutes} Dk İçinde Bağımsız Erişilebilir</span>`;
+            } else if (status === 'limited') {
+                statusLine = `<span style="color:var(--tactile); font-weight:700;">⚠️ Kılavuz İz / Sesli Erişim Eksik (Refakatçi Gerekli)</span>`;
+            } else if (status === 'blocked') {
+                const reason = mobilityCondition === 'blind' ? 'Kılavuz İzsiz Merdiven Bariyeri' : 'Merdiven / Dik Eğim Bariyeri';
+                statusLine = `<span style="color:var(--danger); font-weight:700;">⛔ ${reason}</span>`;
+            } else {
+                statusLine = `<span style="color:var(--warning); font-weight:700;">❌ Süre Dışı (${minsText} • ${distText})</span>`;
+            }
 
             const marker = L.marker(poi.coords, { icon: divIcon }).addTo(poiLayer);
             marker.bindPopup(`
-                <div style="font-family:var(--font-sans); min-width:190px;">
+                <div style="font-family:var(--font-sans); min-width:200px;">
                     <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:${catCfg.color};">${catCfg.label}</div>
-                    <strong style="font-size:13px; color:#0f172a;">${poi.name}</strong>
-                    <div style="font-size:11px; color:#475569; margin:3px 0 6px;">
+                    <strong style="font-size:13px; color:var(--text-main);">${poi.name}</strong>
+                    <div style="font-size:11px; color:var(--text-muted); margin:3px 0 6px;">
                         ${poi.detail}<br>
-                        ${hasRoute ? `Gerçek Yol: <b>${distText}</b> • Tırmanış: <b>+${Math.round(climb)} m</b>` : 'Bu profil için merdivensiz rota yok'}
+                        ${hasRoute ? `Gerçek Yol: <b style="color:var(--text-main);">${distText}</b> • Tırmanış: <b style="color:var(--text-main);">+${Math.round(climb)} m</b>` : 'Bu profil için uygun rota yok'}
+                        ${mobilityCondition === 'blind' && hasRoute ? `<br>Rota Kılavuz İz Oranı: <b style="color:var(--text-main);">%${Math.round(tactileRatio * 100)}</b> • Donatı Uyumu: <b style="color:var(--text-main);">${poi.tactileOk ? 'Var' : 'Yok'}</b>` : ''}
                     </div>
                     <div style="font-size:11px;">${statusLine}</div>
                 </div>
@@ -1680,25 +1970,28 @@
 
             const card = document.createElement('div');
             card.className = `poi-card ${selectedPoiName === poi.name ? 'selected' : ''}`;
-            const shortStatus = isReachable ? 'Erişilebilir' : (!hasRoute ? 'Merdiven Engeli' : 'Menzil Dışı');
-            const shortColor = isReachable ? '#10b981' : (!hasRoute ? '#f43f5e' : '#64748b');
+
+            let shortStatus = 'Erişilebilir', shortColor = 'var(--accent)';
+            if (status === 'limited') { shortStatus = 'Kılavuz İz Yok'; shortColor = 'var(--tactile)'; }
+            else if (status === 'blocked') { shortStatus = 'Bariyer Engeli'; shortColor = 'var(--danger)'; }
+            else if (status === 'outside') { shortStatus = 'Menzil Dışı'; shortColor = 'var(--text-muted)'; }
 
             card.innerHTML = `
                 <div class="poi-left">
-                    <div class="poi-badge-icon" style="background:${catCfg.color}; opacity:${isReachable ? 1 : 0.42};">
+                    <div class="poi-badge-icon" style="background:${catCfg.color}; opacity:${status === 'accessible' ? 1 : (status === 'limited' ? 0.75 : 0.42)};">
                         <i class="fa-solid ${catCfg.icon}"></i>
                     </div>
                     <div>
                         <div class="poi-name" title="${poi.name}">${poi.name}</div>
                         <div class="poi-meta">
                             <span style="color:${shortColor}; font-weight:600;">${shortStatus}</span>
-                            <span style="color:#475569;">•</span>
-                            <span style="color:#94a3b8;">${hasRoute ? `+${Math.round(climb)}m ↑` : 'Rota Yok'}</span>
+                            <span style="color:var(--border-strong);">•</span>
+                            <span style="color:var(--text-muted);">${hasRoute ? `+${Math.round(climb)}m ↑` : 'Rota Yok'}</span>
                         </div>
                     </div>
                 </div>
                 <div class="poi-right">
-                    <div class="poi-time" style="color:${isReachable ? '#38bdf8' : '#94a3b8'}">${minsText}</div>
+                    <div class="poi-time" style="color:${status === 'accessible' ? 'var(--primary)' : (status === 'limited' ? 'var(--tactile)' : 'var(--text-muted)')}">${minsText}</div>
                     <div class="poi-dist">${distText}</div>
                 </div>
             `;
@@ -1714,18 +2007,18 @@
         });
 
         if (poiContainer.children.length === 0) {
-            poiContainer.innerHTML = `<div style="font-size:12px; color:#64748b; text-align:center; padding:18px 8px;">Seçili filtrelere uygun donatı yok. Sol panelden kategori seçin.</div>`;
+            poiContainer.innerHTML = `<div style="font-size:12px; color:var(--text-muted); text-align:center; padding:18px 8px;">Seçili filtrelere ve erişim kriterine uygun donatı bulunamadı.</div>`;
         }
 
         document.getElementById('stat-poi-count').innerText = `${selectedAccessible} / ${selectedTotal}`;
         const equity = selectedTotal > 0 ? Math.round((selectedAccessible / selectedTotal) * 100) : 0;
         const scoreEl = document.getElementById('stat-equity-score');
         scoreEl.innerText = `%${equity}`;
-        scoreEl.style.color = equity >= 65 ? '#10b981' : (equity >= 35 ? '#f59e0b' : '#f43f5e');
+        scoreEl.style.color = equity >= 65 ? 'var(--accent)' : (equity >= 35 ? 'var(--warning)' : 'var(--danger)');
     }
 
     /* =====================================================================
-       10. ADIM ADIM YOL TARİFİ (TURN-BY-TURN) & YÖNLÜ NAVİGASYON MOTORU
+       10. ADIM ADIM YOL TARİFİ & YÖNLÜ NAVİGASYON MOTORU
        ===================================================================== */
     function getManeuverInfo(deltaDeg, isStepsChanged, isNowSteps) {
         if (isStepsChanged) {
@@ -1733,7 +2026,7 @@
             return { icon: "fa-arrow-up", text: "Merdivenden çık, düz devam et" };
         }
         if (deltaDeg >= 125)  return { icon: "fa-share",      text: "Keskin sağa dön" };
-        if (deltaDeg >= 52)   return { icon: "fa-turn-up",    text: "Sağa dön",           flip: false, rot: 90 };
+        if (deltaDeg >= 52)   return { icon: "fa-turn-up",    text: "Sağa dön",           rot: 90 };
         if (deltaDeg >= 24)   return { icon: "fa-arrow-up",   text: "Hafif sağa sap",     rot: 45 };
         if (deltaDeg <= -125) return { icon: "fa-reply",      text: "Keskin sola dön" };
         if (deltaDeg <= -52)  return { icon: "fa-turn-up",    text: "Sola dön",           flip: true };
@@ -1763,7 +2056,8 @@
             endTime: segments[0].timeSec,
             length: segments[0].length,
             weightedGrade: segments[0].grade * segments[0].length,
-            isSteps: segments[0].isSteps
+            isSteps: segments[0].isSteps,
+            hasTactile: segments[0].hasTactile
         };
 
         for (let i = 1; i < segments.length; i++) {
@@ -1777,6 +2071,7 @@
                 curr.endDist += seg.length;
                 curr.endTime += seg.timeSec;
                 curr.weightedGrade += seg.grade * seg.length;
+                curr.hasTactile = curr.hasTactile || seg.hasTactile;
             } else {
                 steps.push(curr);
                 curr = {
@@ -1789,13 +2084,13 @@
                     endTime: seg.cumTimeEnd,
                     length: seg.length,
                     weightedGrade: seg.grade * seg.length,
-                    isSteps: seg.isSteps
+                    isSteps: seg.isSteps,
+                    hasTactile: seg.hasTactile
                 };
             }
         }
         steps.push(curr);
 
-        // Varış adımı
         const lastSeg = segments[segments.length - 1];
         steps.push({
             maneuver: { icon: "fa-flag-checkered", text: `${poiName} hedefine ulaştınız` },
@@ -1823,7 +2118,6 @@
         const nodes = graph.nodes;
         const { parent, parentEdge } = lastDijkstra;
 
-        // Yol segmentlerini baştan sona topla
         const edgeList = [];
         let curr = item.targetNode;
         let safety = 0;
@@ -1845,6 +2139,7 @@
             const len = edge[2];
             const grade = edge[3];
             const isSteps = edge[4];
+            const hasTactile = edge[5];
             const segTime = computeEdgeTravelTime(edge);
             const bearing = getBearing(n1[0], n1[1], n2[0], n2[1]);
 
@@ -1852,42 +2147,32 @@
             segments.push({
                 lat1: n1[0], lon1: n1[1], elev1: n1[2],
                 lat2: n2[0], lon2: n2[1], elev2: n2[2],
-                length: len,
-                grade,
-                isSteps,
-                timeSec: segTime,
-                bearing,
-                cumDistStart: cumDist,
-                cumDistEnd: cumDist + len,
-                cumTimeStart: cumTime,
-                cumTimeEnd: cumTime + segTime
+                length: len, grade, isSteps, hasTactile,
+                timeSec: segTime, bearing,
+                cumDistStart: cumDist, cumDistEnd: cumDist + len,
+                cumTimeStart: cumTime, cumTimeEnd: cumTime + segTime
             });
 
             cumDist += len;
             cumTime += segTime;
         }
 
-        // Rota çizgisi (gölge + turuncu ana yol)
-        L.polyline(pathCoords, { color: '#0f172a', weight: 8, opacity: 0.78 }).addTo(routeLayer);
-        const mainRouteLine = L.polyline(pathCoords, { color: '#f59e0b', weight: 4.5, opacity: 0.98 }).addTo(routeLayer);
+        const isLimited = item.status === 'limited';
+        L.polyline(pathCoords, { color: '#18181b', weight: 8, opacity: 0.72 }).addTo(routeLayer);
+        const mainRouteLine = L.polyline(pathCoords, {
+            color: isLimited ? '#a855f7' : '#f59e0b',
+            weight: 4.5,
+            dashArray: isLimited ? '7, 7' : null,
+            opacity: 0.98
+        }).addTo(routeLayer);
 
-        // Haritayı rotaya ortala
         map.fitBounds(mainRouteLine.getBounds(), { paddingTopLeft: [40, 40], paddingBottomRight: [370, 220], maxZoom: 17 });
 
-        // Adım adım talimatları oluştur
         const steps = buildTurnByTurnSteps(segments, item.poi.name);
-        activeRoute = {
-            segments,
-            steps,
-            totalMeters: cumDist,
-            totalTimeSec: cumTime,
-            item
-        };
+        activeRoute = { segments, steps, totalMeters: cumDist, totalTimeSec: cumTime, item };
 
-        // Başlangıç noktasında yönlü ikonu ilk sokağın açısına döndürerek yerleştir
         createOrUpdateNavMarker(segments[0].lat1, segments[0].lon1, segments[0].bearing);
 
-        // Panel metriklerini güncelle
         const catCfg = categories[item.poi.cat];
         document.getElementById('rc-cat').innerText = `${catCfg.label} • ${item.stepsUsed ? 'Merdiven İçeriyor' : 'Merdivensiz Gerçek Rota'}`;
         document.getElementById('rc-name').innerText = item.poi.name;
@@ -1896,9 +2181,16 @@
         document.getElementById('rc-climb').innerText = `+${Math.round(item.climb)} m`;
         document.getElementById('rc-slope').innerText = `%${(item.slopeMax * 100).toFixed(1)}`;
 
+        const warnEl = document.getElementById('route-warn-banner');
+        if (isLimited) {
+            warnEl.style.display = 'block';
+            warnEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> <b>Kılavuz İz Uyarısı:</b> Rota kılavuz iz oranı %${Math.round(item.tactileRatio * 100)} ve hedefte sesli/dokunsal yönlendirme kaydı yok. Bağımsız erişim kısıtlıdır (refakatçi önerilir).`;
+        } else {
+            warnEl.style.display = 'none';
+        }
+
         renderStepsList(0);
         updateLiveHUD(0, cumDist, segments[0].grade, segments[0].elev1, steps[0].length);
-
         document.getElementById('route-card').classList.add('open');
     }
 
@@ -1921,7 +2213,8 @@
                 const slopeStr = Math.abs(avgG) < 1.5
                     ? 'Düz yol'
                     : (avgG > 0 ? `Yokuş yukarı +%${avgG.toFixed(1)} ↑` : `Yokuş aşağı %${avgG.toFixed(1)} ↓`);
-                subText = st.isSteps ? `⚠️ Merdivenli geçiş • ${slopeStr}` : slopeStr;
+                const tacNote = (mobilityCondition === 'blind') ? (st.hasTactile ? ' • Kılavuz İzli' : ' • Kılavuz İz Yok') : '';
+                subText = (st.isSteps ? `⚠️ Merdiven • ${slopeStr}` : slopeStr) + tacNote;
             }
 
             row.innerHTML = `
@@ -1984,7 +2277,7 @@
     }
 
     /* =====================================================================
-       11. CANLI YÜRÜYÜŞ SİMÜLASYONU (TOBLER HIZIYLA ANİMASYON)
+       11. CANLI YÜRÜYÜŞ SİMÜLASYONU
        ===================================================================== */
     function toggleWalkSimulation() {
         if (!activeRoute) return;
@@ -1993,10 +2286,7 @@
         if (simState.running) {
             pauseWalkSimulation();
         } else {
-            // Bitti ise baştan başlat
-            if (simState.elapsedSimSec >= activeRoute.totalTimeSec) {
-                simState.elapsedSimSec = 0;
-            }
+            if (simState.elapsedSimSec >= activeRoute.totalTimeSec) simState.elapsedSimSec = 0;
             simState.running = true;
             simState.lastTs = performance.now();
             updatePlayButtonUI();
@@ -2053,13 +2343,9 @@
             return;
         }
 
-        // Mevcut zamanın düştüğü segmenti bul
         let segIdx = 0;
         for (let i = 0; i < segments.length; i++) {
-            if (simState.elapsedSimSec <= segments[i].cumTimeEnd) {
-                segIdx = i;
-                break;
-            }
+            if (simState.elapsedSimSec <= segments[i].cumTimeEnd) { segIdx = i; break; }
         }
 
         const seg = segments[segIdx];
@@ -2070,21 +2356,15 @@
         const curElev = seg.elev1 + (seg.elev2 - seg.elev1) * frac;
         const curDist = seg.cumDistStart + seg.length * frac;
 
-        // Yumuşak dönüş açısı
         const smoothBearing = lerpBearing(currentNavBearing, seg.bearing, Math.min(1, dtReal * 10));
         createOrUpdateNavMarker(curLat, curLon, smoothBearing);
         drawCompletedTrail(segIdx, curLat, curLon);
 
-        // Aktif adımı bul
         let activeStepIdx = 0;
         for (let i = 0; i < steps.length - 1; i++) {
-            if (curDist >= steps[i].startDist && curDist <= steps[i].endDist + 0.5) {
-                activeStepIdx = i;
-                break;
-            }
+            if (curDist >= steps[i].startDist && curDist <= steps[i].endDist + 0.5) { activeStepIdx = i; break; }
         }
-        const activeStep = steps[activeStepIdx];
-        const distToNextTurn = Math.max(0, activeStep.endDist - curDist);
+        const distToNextTurn = Math.max(0, steps[activeStepIdx].endDist - curDist);
 
         highlightActiveStep(activeStepIdx);
         updateLiveHUD(activeStepIdx, Math.max(0, totalMeters - curDist), seg.grade, curElev, distToNextTurn);
@@ -2097,15 +2377,13 @@
         if (!activeRoute) return;
         const segs = activeRoute.segments;
         const doneCoords = [[segs[0].lat1, segs[0].lon1]];
-        for (let i = 0; i < segIdx; i++) {
-            doneCoords.push([segs[i].lat2, segs[i].lon2]);
-        }
+        for (let i = 0; i < segIdx; i++) doneCoords.push([segs[i].lat2, segs[i].lon2]);
         doneCoords.push([curLat, curLon]);
-        L.polyline(doneCoords, { color: '#10b981', weight: 5, opacity: 0.95 }).addTo(progressLayer);
+        L.polyline(doneCoords, { color: '#059669', weight: 5, opacity: 0.95 }).addTo(progressLayer);
     }
 
     /* =====================================================================
-       12. CANLI GPS VE CİHAZ PUSULASI (MOBİL / GERÇEK KONUM)
+       12. CANLI GPS VE PUSULA
        ===================================================================== */
     function showGpsNote(msg) {
         const el = document.getElementById('gps-note');
@@ -2115,14 +2393,8 @@
     }
 
     async function toggleLiveGPS() {
-        if (gpsState.active) {
-            stopLiveGPS();
-            return;
-        }
-        if (!navigator.geolocation) {
-            showGpsNote("Tarayıcınız konum servisini (GPS) desteklemiyor.");
-            return;
-        }
+        if (gpsState.active) { stopLiveGPS(); return; }
+        if (!navigator.geolocation) { showGpsNote("Tarayıcınız GPS desteklemiyor."); return; }
 
         stopWalkSimulation();
         gpsState.active = true;
@@ -2131,7 +2403,6 @@
         btn.innerHTML = `<i class="fa-solid fa-compass fa-spin"></i> <span>GPS Aktif</span>`;
         showGpsNote("Konum ve pusula dinleniyor...");
 
-        // iOS 13+ pusula izni
         if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
             try { await DeviceOrientationEvent.requestPermission(); } catch (_) {}
         }
@@ -2139,11 +2410,8 @@
         gpsState.compassHandler = (ev) => {
             if (!gpsState.active) return;
             let heading = null;
-            if (typeof ev.webkitCompassHeading === 'number') {
-                heading = ev.webkitCompassHeading; // iOS gerçek kuzey
-            } else if (ev.alpha !== null) {
-                heading = (360 - ev.alpha) % 360;
-            }
+            if (typeof ev.webkitCompassHeading === 'number') heading = ev.webkitCompassHeading;
+            else if (ev.alpha !== null) heading = (360 - ev.alpha) % 360;
             if (heading !== null && navMarker) {
                 const pos = navMarker.getLatLng();
                 createOrUpdateNavMarker(pos.lat, pos.lng, heading);
@@ -2153,36 +2421,31 @@
 
         gpsState.watchId = navigator.geolocation.watchPosition(
             (pos) => {
-                const lat = pos.coords.latitude;
-                const lon = pos.coords.longitude;
-                const cityCenter = cityConfig[currentCityKey].center;
-                const distFromPilot = map.distance([lat, lon], cityCenter);
+                const lat = pos.coords.latitude, lon = pos.coords.longitude;
+                const distFromPilot = map.distance([lat, lon], cityConfig[currentCityKey].center);
 
                 let heading = pos.coords.heading;
                 if ((heading === null || isNaN(heading)) && gpsState.lastCoords) {
-                    const moved = map.distance(gpsState.lastCoords, [lat, lon]);
-                    if (moved > 2) {
+                    if (map.distance(gpsState.lastCoords, [lat, lon]) > 2) {
                         heading = getBearing(gpsState.lastCoords[0], gpsState.lastCoords[1], lat, lon);
                     }
                 }
                 gpsState.lastCoords = [lat, lon];
 
                 if (distFromPilot > 2500) {
-                    showGpsNote(`Şu an ${cityConfig[currentCityKey].name} pilot bölgesi dışındasınız (${(distFromPilot/1000).toFixed(1)} km). Pusula yönü aktif; demo için "Yürüyüşü Başlat"ı kullanabilirsiniz.`);
+                    showGpsNote(`Şu an ${cityConfig[currentCityKey].name} pilot bölgesi dışındasınız. Demo için "Yürüyüşü Başlat"ı kullanabilirsiniz.`);
                     if (heading !== null && !isNaN(heading) && navMarker) {
                         const p = navMarker.getLatLng();
                         createOrUpdateNavMarker(p.lat, p.lng, heading);
                     }
                     return;
                 }
-
                 showGpsNote(null);
-                const useHeading = (heading !== null && !isNaN(heading)) ? heading : currentNavBearing;
-                createOrUpdateNavMarker(lat, lon, useHeading);
+                createOrUpdateNavMarker(lat, lon, (heading !== null && !isNaN(heading)) ? heading : currentNavBearing);
                 map.panTo([lat, lon], { animate: true });
             },
             (err) => {
-                showGpsNote(`GPS alınamadı (${err.message}). Masaüstündeyseniz "Yürüyüşü Başlat" ile canlı yön simülasyonunu kullanabilirsiniz.`);
+                showGpsNote(`GPS alınamadı (${err.message}). Demo için "Yürüyüşü Başlat"ı kullanabilirsiniz.`);
                 stopLiveGPS(true);
             },
             { enableHighAccuracy: true, maximumAge: 2000, timeout: 10000 }
@@ -2191,14 +2454,8 @@
 
     function stopLiveGPS(keepMessage = false) {
         gpsState.active = false;
-        if (gpsState.watchId !== null) {
-            navigator.geolocation.clearWatch(gpsState.watchId);
-            gpsState.watchId = null;
-        }
-        if (gpsState.compassHandler) {
-            window.removeEventListener('deviceorientation', gpsState.compassHandler, true);
-            gpsState.compassHandler = null;
-        }
+        if (gpsState.watchId !== null) { navigator.geolocation.clearWatch(gpsState.watchId); gpsState.watchId = null; }
+        if (gpsState.compassHandler) { window.removeEventListener('deviceorientation', gpsState.compassHandler, true); gpsState.compassHandler = null; }
         const btn = document.getElementById('btn-live-gps');
         btn.classList.remove('active-gps');
         btn.innerHTML = `<i class="fa-solid fa-compass"></i> <span>Canlı Konum</span>`;
