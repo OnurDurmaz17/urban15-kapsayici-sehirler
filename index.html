@@ -450,12 +450,12 @@
             font-size: 12px;
         }
         .telemetry-row:last-child { border-bottom: none; }
-        .telemetry-val { font-family: var(--font-mono); font-weight: 600; color: var(--text-main); }
+        .telemetry-val { font-family: var(--font-mono); font-weight: 600; color: var(--text-main); text-align: right; }
 
         /* Harita */
         #map { flex: 1; height: 100%; background: var(--bg-base); }
 
-        /* Leaflet Kontrolleri & Popup Tema Uyumu */
+        /* Leaflet Kontrolleri, Popup & Bariyer Tooltip Tema Uyumu */
         .leaflet-control-zoom a,
         .leaflet-control-layers {
             background: var(--bg-card) !important;
@@ -473,6 +473,18 @@
             box-shadow: var(--shadow-md) !important;
         }
         .leaflet-popup-close-button { color: var(--text-muted) !important; }
+
+        .barrier-tooltip {
+            background: var(--bg-card) !important;
+            color: var(--text-main) !important;
+            border: 1px solid rgba(225, 29, 72, 0.55) !important;
+            border-radius: 8px !important;
+            padding: 6px 10px !important;
+            font-family: var(--font-sans) !important;
+            font-size: 11.5px !important;
+            box-shadow: var(--shadow-md) !important;
+        }
+        .barrier-tooltip::before { display: none !important; }
 
         /* Profile Göre Değişen Başlangıç Konum İkonu */
         .profile-pin-wrap {
@@ -1186,7 +1198,7 @@
         <div class="legend-item"><div class="legend-swatch" style="background:rgba(2,132,199,0.24); border-color:#0284c7;"></div><span>5–10 dk</span></div>
         <div class="legend-item"><div class="legend-swatch" style="background:rgba(79,70,229,0.22); border-color:#4f46e5;"></div><span>10–15+ dk</span></div>
         <div class="legend-item"><div class="legend-line" style="background:#9333ea;"></div><span>Kılavuz İz</span></div>
-        <div class="legend-item"><div class="legend-line" style="background:#e11d48;"></div><span>Bariyer</span></div>
+        <div class="legend-item"><div class="legend-line" style="background:#e11d48;"></div><span>Bariyer (Üzerine gel)</span></div>
     </div>
 </div>
 
@@ -1388,7 +1400,8 @@
     });
 
     L.control.zoom({ position: 'bottomleft' }).addTo(map);
-    const canvasRenderer = L.canvas({ padding: 0.5 });
+    // tolerance: 8 -> ince kırmızı bariyer çizgilerinin üzerine gelmeyi / tıklamayı kolaylaştırır
+    const canvasRenderer = L.canvas({ padding: 0.5, tolerance: 8 });
 
     const esriTopo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
         attribution: 'Tiles © Esri', maxNativeZoom: 19, maxZoom: 20
@@ -1414,7 +1427,6 @@
         "Uydu Görüntüsü": esriSat
     }, null, { position: 'bottomleft' }).addTo(map);
 
-    // Katman sırası: İzokron Alanı -> Sokak Buffer Koridoru -> Sokak Çizgileri -> Kılavuz İz -> Bariyer -> Rota -> POI
     const hullLayer = L.layerGroup().addTo(map);
     const bufferLayer = L.layerGroup().addTo(map);
     const networkLayer = L.layerGroup().addTo(map);
@@ -1499,7 +1511,6 @@
         return dirs[Math.round(((deg % 360) / 45)) % 8];
     }
 
-    // Seçili profile göre başlangıç konumu ikonu
     function buildProfileHomeIcon() {
         const meta = profileMeta[mobilityCondition] || profileMeta.standard;
         return L.divIcon({
@@ -1517,7 +1528,6 @@
         });
     }
 
-    // Dönen yön konisi + merkezde sabit dik duran aktif profil ikonu
     function createOrUpdateNavMarker(lat, lon, bearingDeg) {
         currentNavBearing = bearingDeg;
         const meta = profileMeta[mobilityCondition] || profileMeta.standard;
@@ -1632,24 +1642,129 @@
     }
 
     /* =====================================================================
-       7. PROFİL BAZLI GEÇİŞ KRİTERLERİ (TSE 9111 / ADA) & TOBLER MOTORU
+       7. PROFİL BAZLI GEÇİŞ & DETAYLI ENGEL SEBEBİ MODELİ (TSE 9111 / ADA)
        ===================================================================== */
-    function isEdgePassable(edge) {
-        const grade = edge[3];
-        const absGrade = Math.abs(grade);
-        const isSteps = edge[4];
-        const hasTactile = edge[5];
+    function getEdgeBarrierInfo(edge) {
+        const len = Math.round(edge[2]);
+        const absGrade = Math.abs(edge[3]);
+        const gradePct = (absGrade * 100).toFixed(1);
+        const isSteps = edge[4] === 1;
+        const hasTactile = edge[5] === 1;
 
         if (mobilityCondition === 'stroller') {
-            if (isSteps === 1) return false;
-            if (absGrade > 0.13) return false;
+            const tooSteep = absGrade > 0.13;
+            if (isSteps && tooSteep) {
+                return {
+                    type: 'both',
+                    icon: 'fa-stairs',
+                    title: 'Merdiven & Yüksek Eğim',
+                    shortLabel: 'Merdiven + Eğim',
+                    detail: `Merdivenli sokak ve %${gradePct} dik eğim (Puset sınırı: %13)`,
+                    gradePct, len
+                };
+            }
+            if (isSteps) {
+                return {
+                    type: 'steps',
+                    icon: 'fa-stairs',
+                    title: 'Merdiven Bariyeri',
+                    shortLabel: 'Merdiven',
+                    detail: `Pusetli/Hamile için merdiven geçişi kapalı (Eğim: %${gradePct})`,
+                    gradePct, len
+                };
+            }
+            if (tooSteep) {
+                return {
+                    type: 'slope',
+                    icon: 'fa-mountain',
+                    title: 'Yüksek Eğim Bariyeri',
+                    shortLabel: `Yüksek Eğim (%${gradePct})`,
+                    detail: `%${gradePct} dik yokuş — Pusetli/Hamile üst sınırı (%13) aşıldı`,
+                    gradePct, len
+                };
+            }
         } else if (mobilityCondition === 'cane') {
-            if (isSteps === 1) return false;
-            if (absGrade > 0.10) return false;
+            const tooSteep = absGrade > 0.10;
+            if (isSteps && tooSteep) {
+                return {
+                    type: 'both',
+                    icon: 'fa-stairs',
+                    title: 'Merdiven & Yüksek Eğim',
+                    shortLabel: 'Merdiven + Eğim',
+                    detail: `Merdivenli sokak ve %${gradePct} dik eğim (Baston/Yaşlı sınırı: %10)`,
+                    gradePct, len
+                };
+            }
+            if (isSteps) {
+                return {
+                    type: 'steps',
+                    icon: 'fa-stairs',
+                    title: 'Merdiven Bariyeri',
+                    shortLabel: 'Merdiven',
+                    detail: `Baston/Yaşlı profili için merdiven geçişi kapalı (Eğim: %${gradePct})`,
+                    gradePct, len
+                };
+            }
+            if (tooSteep) {
+                return {
+                    type: 'slope',
+                    icon: 'fa-mountain',
+                    title: 'Yüksek Eğim Bariyeri',
+                    shortLabel: `Yüksek Eğim (%${gradePct})`,
+                    detail: `%${gradePct} dik yokuş — Baston/Yaşlı üst sınırı (%10) aşıldı`,
+                    gradePct, len
+                };
+            }
         } else if (mobilityCondition === 'blind') {
-            if (isSteps === 1 && hasTactile === 0) return false;
+            if (isSteps && !hasTactile) {
+                return {
+                    type: 'blind_steps',
+                    icon: 'fa-stairs',
+                    title: 'Kılavuz İzsiz Merdiven',
+                    shortLabel: 'İzsiz Merdiven',
+                    detail: `Kılavuz izi (tactile) olmayan merdiven — Görme engelli güvenlik bariyeri (Eğim: %${gradePct})`,
+                    gradePct, len
+                };
+            }
         }
-        return true;
+        return null;
+    }
+
+    function isEdgePassable(edge) {
+        return getEdgeBarrierInfo(edge) === null;
+    }
+
+    // Bariyer nedeniyle erişilemeyen bir POI'nin neden kapalı olduğunu en yakın sokaklardan tespit et
+    function getPoiBlockedReason(graph, coords) {
+        const nodes = graph.nodes;
+        const adj = graph.adj;
+        const cosLat = Math.cos(coords[0] * Math.PI / 180);
+        let bestIdx = 0, bestD2 = Infinity;
+        for (let i = 0; i < nodes.length; i++) {
+            const dLat = nodes[i][0] - coords[0];
+            const dLon = (nodes[i][1] - coords[1]) * cosLat;
+            const d2 = dLat * dLat + dLon * dLon;
+            if (d2 < bestD2) { bestD2 = d2; bestIdx = i; }
+        }
+
+        let hasSteps = false, hasSlope = false, hasBlindSteps = false, maxG = 0;
+        const edges = adj[bestIdx] || [];
+        for (let i = 0; i < edges.length; i++) {
+            const info = getEdgeBarrierInfo(edges[i]);
+            if (!info) continue;
+            maxG = Math.max(maxG, parseFloat(info.gradePct));
+            if (info.type === 'both') { hasSteps = true; hasSlope = true; }
+            else if (info.type === 'steps') hasSteps = true;
+            else if (info.type === 'slope') hasSlope = true;
+            else if (info.type === 'blind_steps') hasBlindSteps = true;
+        }
+
+        if (hasBlindSteps) return { short: 'İzsiz Merdiven', full: 'Kılavuz İzsiz Merdiven Bariyeri' };
+        if (hasSteps && hasSlope) return { short: 'Merdiven + Eğim', full: `Merdiven ve Yüksek Eğim Bariyeri (%${maxG.toFixed(1)})` };
+        if (hasSteps) return { short: 'Merdiven Engeli', full: 'Merdiven Bariyeri (Geçiş Kapalı)' };
+        if (hasSlope) return { short: `Dik Eğim (%${maxG.toFixed(0)})`, full: `Yüksek Eğim Bariyeri (%${maxG.toFixed(1)})` };
+        if (mobilityCondition === 'blind') return { short: 'İzsiz Merdiven', full: 'Kılavuz İzsiz Merdiven Bariyeri' };
+        return { short: 'Merdiven / Eğim', full: 'Merdiven veya Yüksek Eğim Bariyeri' };
     }
 
     function calculatePhysiology() {
@@ -1793,7 +1908,7 @@
     }
 
     /* =====================================================================
-       9. KATMANLI BUFFER ALANLARI, SOKAK İZOKRONU VE DONATI ANALİZİ
+       9. KATMANLI BUFFER ALANLARI, ETKİLEŞİMLİ BARİYERLER VE DONATI ANALİZİ
        ===================================================================== */
     function buildConcaveBandHull(nodes, distTime, maxSec) {
         const gridMap = new Map();
@@ -1847,7 +1962,8 @@
         `);
 
         const band1 = [], band2 = [], band3 = [];
-        const tactileSegs = [], barrierSegs = [];
+        const tactileSegs = [], barrierItems = [];
+        const barrierCounts = { steps: 0, slope: 0, both: 0, blind_steps: 0 };
         const seenUndirected = new Set();
         let totalReachableMeters = 0, gradeWeightedSum = 0, tactileReachableMeters = 0;
 
@@ -1860,10 +1976,12 @@
             if (seenUndirected.has(key)) continue;
 
             const seg = [[nodes[u][0], nodes[u][1]], [nodes[v][0], nodes[v][1]]];
+            const barrierInfo = getEdgeBarrierInfo(e);
 
-            if (!isEdgePassable(e) && (tu <= limitSec || tv <= limitSec)) {
+            if (barrierInfo && (tu <= limitSec || tv <= limitSec)) {
                 seenUndirected.add(key);
-                barrierSegs.push(seg);
+                barrierItems.push({ seg, info: barrierInfo });
+                barrierCounts[barrierInfo.type] = (barrierCounts[barrierInfo.type] || 0) + 1;
                 continue;
             }
 
@@ -1884,7 +2002,7 @@
             }
         }
 
-        // 1. Katmanlı İzokron Buffer Bölgeleri (Dıştan İçe: 10-15+ dk -> 5-10 dk -> 0-5 dk)
+        // 1. Katmanlı İzokron Buffer Bölgeleri
         const hullOpacityScale = mobilityCondition === 'blind' ? 0.65 : 1.0;
         const bandConfigs = [];
         if (targetMinutes > 10) {
@@ -1914,7 +2032,7 @@
         });
         document.getElementById('stat-area').innerText = `${areaKm2.toFixed(2)} km²`;
 
-        // 2. Sokakları Takip Eden Yumuşak Buffer Koridoru (Canvas Halo)
+        // 2. Sokakları Takip Eden Yumuşak Buffer Koridoru
         const haloOpacity = mobilityCondition === 'blind' ? 0.10 : 0.19;
         if (band3.length) L.polyline(band3, { renderer: canvasRenderer, color: '#4f46e5', weight: 16, lineCap: 'round', lineJoin: 'round', opacity: haloOpacity * 0.85, interactive: false }).addTo(bufferLayer);
         if (band2.length) L.polyline(band2, { renderer: canvasRenderer, color: '#0284c7', weight: 16, lineCap: 'round', lineJoin: 'round', opacity: haloOpacity, interactive: false }).addTo(bufferLayer);
@@ -1922,31 +2040,70 @@
 
         // 3. Net Sokak Ağı Çizgileri
         const baseOpacity = mobilityCondition === 'blind' ? 0.36 : 0.88;
-        if (band3.length) L.polyline(band3, { renderer: canvasRenderer, color: '#4f46e5', weight: 2.4, opacity: baseOpacity * 0.82 }).addTo(networkLayer);
-        if (band2.length) L.polyline(band2, { renderer: canvasRenderer, color: '#0284c7', weight: 2.6, opacity: baseOpacity }).addTo(networkLayer);
-        if (band1.length) L.polyline(band1, { renderer: canvasRenderer, color: '#0d9488', weight: 2.9, opacity: Math.min(0.95, baseOpacity + 0.08) }).addTo(networkLayer);
+        if (band3.length) L.polyline(band3, { renderer: canvasRenderer, color: '#4f46e5', weight: 2.4, opacity: baseOpacity * 0.82, interactive: false }).addTo(networkLayer);
+        if (band2.length) L.polyline(band2, { renderer: canvasRenderer, color: '#0284c7', weight: 2.6, opacity: baseOpacity, interactive: false }).addTo(networkLayer);
+        if (band1.length) L.polyline(band1, { renderer: canvasRenderer, color: '#0d9488', weight: 2.9, opacity: Math.min(0.95, baseOpacity + 0.08), interactive: false }).addTo(networkLayer);
 
-        // 4. Kılavuz İzli Yollar & Bariyerler
+        // 4. Kılavuz İzli Yollar
         if (tactileSegs.length) {
             L.polyline(tactileSegs, {
                 renderer: canvasRenderer,
                 color: '#9333ea',
                 weight: mobilityCondition === 'blind' ? 4.5 : 3.2,
-                opacity: mobilityCondition === 'blind' ? 0.98 : 0.78
+                opacity: mobilityCondition === 'blind' ? 0.98 : 0.78,
+                interactive: false
             }).addTo(tactileLayer);
         }
 
-        if (barrierSegs.length) {
-            L.polyline(barrierSegs, {
+        // 5. Etkileşimli Bariyer Segmentleri (Üzerine gelince / tıklayınca engel sebebi)
+        barrierItems.forEach(({ seg, info }) => {
+            const line = L.polyline(seg, {
                 renderer: canvasRenderer,
                 color: '#e11d48',
-                weight: 3.4,
+                weight: 4,
                 dashArray: '4, 5',
-                opacity: 0.95
+                opacity: 0.96,
+                interactive: true
             }).addTo(barrierLayer);
-        }
 
-        // Telemetri Güncelleme
+            const tooltipHtml = `
+                <div style="display:flex; align-items:center; gap:6px; font-weight:700; color:#e11d48;">
+                    <i class="fa-solid ${info.icon}"></i>
+                    <span>${info.title}</span>
+                </div>
+                <div style="font-size:10.5px; color:var(--text-muted); margin-top:2px;">
+                    ${info.detail} • ${info.len} m
+                </div>
+            `;
+
+            line.bindTooltip(tooltipHtml, {
+                sticky: true,
+                direction: 'top',
+                offset: [0, -8],
+                className: 'barrier-tooltip'
+            });
+
+            line.bindPopup(`
+                <div style="font-family:var(--font-sans); min-width:190px;">
+                    <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:var(--danger); display:flex; align-items:center; gap:5px;">
+                        <i class="fa-solid ${info.icon}"></i> ERİŞİM BARİYERİ
+                    </div>
+                    <strong style="font-size:13px; color:var(--text-main); display:block; margin-top:2px;">${info.title}</strong>
+                    <div style="font-size:11px; color:var(--text-muted); margin-top:4px; line-height:1.4;">
+                        ${info.detail}<br>
+                        Segment Uzunluğu: <b style="color:var(--text-main);">${info.len} m</b>
+                    </div>
+                </div>
+            `);
+
+            // Bariyere tıklayınca haritanın başlangıç noktası değişmesin
+            line.on('click', (ev) => {
+                L.DomEvent.stopPropagation(ev);
+                line.openPopup(ev.latlng);
+            });
+        });
+
+        // Telemetri Güncelleme (Sebep kırılımlı)
         const avgGradePct = totalReachableMeters > 0 ? ((gradeWeightedSum / totalReachableMeters) * 100).toFixed(1) : '0.0';
         document.getElementById('tele-avg-grade').innerText = `%${avgGradePct}`;
         document.getElementById('stat-street-km').innerText = `${(totalReachableMeters / 1000).toFixed(1)} km`;
@@ -1955,16 +2112,15 @@
         const barrierLabelEl = document.getElementById('tele-barrier-label');
         if (mobilityCondition === 'blind') {
             const tacPct = totalReachableMeters > 0 ? ((tactileReachableMeters / totalReachableMeters) * 100).toFixed(1) : '0.0';
-            barrierLabelEl.innerText = "Kılavuz İzli Ağ / Bariyer";
-            stepsStatusEl.innerText = `%${tacPct} İz • ${barrierSegs.length} Engel`;
+            barrierLabelEl.innerText = "Kılavuz İz / Bariyer";
+            stepsStatusEl.innerText = `%${tacPct} İz • ${barrierCounts.blind_steps} İzsiz Mrd.`;
             stepsStatusEl.style.color = "var(--tactile)";
-        } else if (mobilityCondition === 'stroller') {
-            barrierLabelEl.innerText = "Engellenen Bariyer (>%13)";
-            stepsStatusEl.innerText = `${barrierSegs.length} Sokak Kapalı`;
-            stepsStatusEl.style.color = "var(--danger)";
-        } else if (mobilityCondition === 'cane') {
-            barrierLabelEl.innerText = "Engellenen Bariyer (>%10)";
-            stepsStatusEl.innerText = `${barrierSegs.length} Sokak Kapalı`;
+        } else if (mobilityCondition === 'stroller' || mobilityCondition === 'cane') {
+            const limitLabel = mobilityCondition === 'stroller' ? '%13' : '%10';
+            const totalSteps = barrierCounts.steps + barrierCounts.both;
+            const totalSlope = barrierCounts.slope + barrierCounts.both;
+            barrierLabelEl.innerText = `Engeller (Mrd. / >${limitLabel})`;
+            stepsStatusEl.innerText = `${totalSteps} Merdiven • ${totalSlope} Dik Eğim`;
             stepsStatusEl.style.color = "var(--danger)";
         } else {
             barrierLabelEl.innerText = "Aktif Bariyer Durumu";
@@ -2004,8 +2160,10 @@
             const inTime = hasRoute && timeSec <= limitSec;
 
             let status = 'outside';
+            let blockedReason = null;
             if (!hasRoute) {
                 status = 'blocked';
+                blockedReason = getPoiBlockedReason(graph, poi.coords);
             } else if (inTime) {
                 if (mobilityCondition === 'blind') {
                     const hasTactileSupport = poi.tactileOk || tactileRatio >= 0.10;
@@ -2023,7 +2181,7 @@
 
             enriched.push({
                 poi, targetNode, timeSec, meters, tacMeters, tactileRatio, climb, slopeMax,
-                hasRoute, status,
+                hasRoute, status, blockedReason,
                 stepsUsed: hasRoute && usedSteps[targetNode] === 1
             });
         });
@@ -2034,12 +2192,12 @@
         enriched.sort((a, b) => (rank[a.status] - rank[b.status]) || (a.timeSec - b.timeSec));
 
         enriched.forEach(item => {
-            const { poi, timeSec, meters, tactileRatio, climb, hasRoute, status } = item;
+            const { poi, timeSec, meters, tactileRatio, climb, hasRoute, status, blockedReason } = item;
             const catCfg = categories[poi.cat];
             if (onlyReachable && status !== 'accessible') return;
 
-            const minsText = hasRoute ? `${Math.max(1, Math.round(timeSec / 60))} dk` : 'Yok';
-            const distText = hasRoute ? `${Math.round(meters)} m` : 'Bariyer';
+            const minsText = hasRoute ? `${Math.max(1, Math.round(timeSec / 60))} dk` : 'Kapalı';
+            const distText = hasRoute ? `${Math.round(meters)} m` : (blockedReason ? blockedReason.short : 'Bariyer');
 
             const iconClass = status === 'accessible' ? '' : status;
             const divIcon = L.divIcon({
@@ -2057,20 +2215,19 @@
             } else if (status === 'limited') {
                 statusLine = `<span style="color:var(--tactile); font-weight:700;">⚠️ Kılavuz İz / Sesli Erişim Eksik (Refakatçi Gerekli)</span>`;
             } else if (status === 'blocked') {
-                const reason = mobilityCondition === 'blind' ? 'Kılavuz İzsiz Merdiven Bariyeri' : 'Merdiven / Dik Eğim Bariyeri';
-                statusLine = `<span style="color:var(--danger); font-weight:700;">⛔ ${reason}</span>`;
+                statusLine = `<span style="color:var(--danger); font-weight:700;">⛔ ${blockedReason ? blockedReason.full : 'Bariyer Engeli'}</span>`;
             } else {
                 statusLine = `<span style="color:var(--warning); font-weight:700;">❌ Süre Dışı (${minsText} • ${distText})</span>`;
             }
 
             const marker = L.marker(poi.coords, { icon: divIcon }).addTo(poiLayer);
             marker.bindPopup(`
-                <div style="font-family:var(--font-sans); min-width:200px;">
+                <div style="font-family:var(--font-sans); min-width:205px;">
                     <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:${catCfg.color};">${catCfg.label}</div>
                     <strong style="font-size:13px; color:var(--text-main);">${poi.name}</strong>
                     <div style="font-size:11px; color:var(--text-muted); margin:3px 0 6px;">
                         ${poi.detail}<br>
-                        ${hasRoute ? `Gerçek Yol: <b style="color:var(--text-main);">${distText}</b> • Tırmanış: <b style="color:var(--text-main);">+${Math.round(climb)} m</b>` : 'Bu profil için uygun rota yok'}
+                        ${hasRoute ? `Gerçek Yol: <b style="color:var(--text-main);">${distText}</b> • Tırmanış: <b style="color:var(--text-main);">+${Math.round(climb)} m</b>` : `Engel Sebebi: <b style="color:var(--danger);">${blockedReason ? blockedReason.full : 'Erişim Kesik'}</b>`}
                         ${mobilityCondition === 'blind' && hasRoute ? `<br>Rota Kılavuz İz Oranı: <b style="color:var(--text-main);">%${Math.round(tactileRatio * 100)}</b> • Donatı Uyumu: <b style="color:var(--text-main);">${poi.tactileOk ? 'Var' : 'Yok'}</b>` : ''}
                     </div>
                     <div style="font-size:11px;">${statusLine}</div>
@@ -2086,7 +2243,7 @@
 
             let shortStatus = 'Erişilebilir', shortColor = 'var(--accent)';
             if (status === 'limited') { shortStatus = 'Kılavuz İz Yok'; shortColor = 'var(--tactile)'; }
-            else if (status === 'blocked') { shortStatus = 'Bariyer Engeli'; shortColor = 'var(--danger)'; }
+            else if (status === 'blocked') { shortStatus = blockedReason ? blockedReason.short : 'Bariyer Engeli'; shortColor = 'var(--danger)'; }
             else if (status === 'outside') { shortStatus = 'Menzil Dışı'; shortColor = 'var(--text-muted)'; }
 
             card.innerHTML = `
@@ -2099,13 +2256,13 @@
                         <div class="poi-meta">
                             <span style="color:${shortColor}; font-weight:600;">${shortStatus}</span>
                             <span style="color:var(--border-strong);">•</span>
-                            <span style="color:var(--text-muted);">${hasRoute ? `+${Math.round(climb)}m ↑` : 'Rota Yok'}</span>
+                            <span style="color:var(--text-muted);">${hasRoute ? `+${Math.round(climb)}m ↑` : 'Ulaşım Kesik'}</span>
                         </div>
                     </div>
                 </div>
                 <div class="poi-right">
-                    <div class="poi-time" style="color:${status === 'accessible' ? 'var(--primary)' : (status === 'limited' ? 'var(--tactile)' : 'var(--text-muted)')}">${minsText}</div>
-                    <div class="poi-dist">${distText}</div>
+                    <div class="poi-time" style="color:${status === 'accessible' ? 'var(--primary)' : (status === 'limited' ? 'var(--tactile)' : (status === 'blocked' ? 'var(--danger)' : 'var(--text-muted)'))}">${minsText}</div>
+                    <div class="poi-dist">${hasRoute ? distText : 'Bariyer'}</div>
                 </div>
             `;
             card.onclick = () => {
@@ -2271,12 +2428,13 @@
         }
 
         const isLimited = item.status === 'limited';
-        L.polyline(pathCoords, { color: '#18181b', weight: 8, opacity: 0.72 }).addTo(routeLayer);
+        L.polyline(pathCoords, { color: '#18181b', weight: 8, opacity: 0.72, interactive: false }).addTo(routeLayer);
         const mainRouteLine = L.polyline(pathCoords, {
             color: isLimited ? '#a855f7' : '#f59e0b',
             weight: 4.5,
             dashArray: isLimited ? '7, 7' : null,
-            opacity: 0.98
+            opacity: 0.98,
+            interactive: false
         }).addTo(routeLayer);
 
         map.fitBounds(mainRouteLine.getBounds(), { paddingTopLeft: [40, 40], paddingBottomRight: [370, 220], maxZoom: 17 });
@@ -2493,7 +2651,7 @@
         const doneCoords = [[segs[0].lat1, segs[0].lon1]];
         for (let i = 0; i < segIdx; i++) doneCoords.push([segs[i].lat2, segs[i].lon2]);
         doneCoords.push([curLat, curLon]);
-        L.polyline(doneCoords, { color: '#059669', weight: 5, opacity: 0.95 }).addTo(progressLayer);
+        L.polyline(doneCoords, { color: '#059669', weight: 5, opacity: 0.95, interactive: false }).addTo(progressLayer);
     }
 
     /* =====================================================================
