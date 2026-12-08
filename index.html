@@ -1790,10 +1790,39 @@
         return { short: 'Merdiven / dik yokuş', full: `Merdiven veya eğimi ${limitTxt}'ten fazla dik yokuş engeli` };
     }
 
+const physLimits = {
+        'inp-age':    { min: 6,   max: 95,  def: 24 },
+        'inp-height': { min: 100, max: 220, def: 175 },
+        'inp-weight': { min: 25,  max: 180, def: 69 }
+    };
+
+    function getClampedVal(id) {
+        const el = document.getElementById(id);
+        const { min, max, def } = physLimits[id];
+        let val = parseFloat(el.value);
+        if (isNaN(val)) return def;
+        if (val > max) { val = max; el.value = max; }
+        if (val < 0)   { val = min; el.value = min; }
+        return Math.max(min, Math.min(max, val));
+    }
+
+    Object.entries(physLimits).forEach(([id, { min, max, def }]) => {
+        const el = document.getElementById(id);
+        el.addEventListener('keydown', (e) => {
+            if (['e', 'E', '+', '-'].includes(e.key)) e.preventDefault();
+        });
+        el.addEventListener('blur', () => {
+            let val = parseFloat(el.value);
+            if (isNaN(val)) val = def;
+            el.value = Math.max(min, Math.min(max, val));
+            calculatePhysiology();
+        });
+    });
+
     function calculatePhysiology() {
-        const age = parseFloat(document.getElementById('inp-age').value) || 25;
-        const height = parseFloat(document.getElementById('inp-height').value) || 175;
-        const weight = parseFloat(document.getElementById('inp-weight').value) || 70;
+        const age = getClampedVal('inp-age');
+        const height = getClampedVal('inp-height');
+        const weight = getClampedVal('inp-weight');
         const gender = document.getElementById('inp-gender').value;
         const activity = document.getElementById('inp-activity').value;
 
