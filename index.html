@@ -448,9 +448,30 @@
             padding: 6px 0;
             border-bottom: 1px solid var(--divider);
             font-size: 12px;
+            gap: 8px;
         }
         .telemetry-row:last-child { border-bottom: none; }
         .telemetry-val { font-family: var(--font-mono); font-weight: 600; color: var(--text-main); text-align: right; }
+
+        /* Sade Engel Özeti Satırı */
+        .telemetry-row.barrier-summary-row {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            padding: 8px 0;
+        }
+        .barrier-summary-val {
+            font-family: var(--font-sans);
+            font-size: 11.5px;
+            font-weight: 600;
+            line-height: 1.4;
+            text-align: left;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: 7px;
+            padding: 6px 9px;
+            width: 100%;
+        }
 
         /* Harita */
         #map { flex: 1; height: 100%; background: var(--bg-base); }
@@ -486,11 +507,11 @@
         }
         .barrier-tooltip::before { display: none !important; }
 
-        /* Profile Göre Değişen Başlangıç Konum İkonu */
+        /* Her Profil İçin Siyah Yüksek Kontrastlı Konum İkonu */
         .profile-pin-wrap {
             position: relative;
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -499,27 +520,29 @@
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            opacity: 0.28;
+            background: #18181b;
+            opacity: 0.30;
             animation: profilePulse 2.2s ease-out infinite;
         }
         .profile-pin-badge {
             position: relative;
-            width: 30px;
-            height: 30px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
+            background: #18181b;
             border: 2.5px solid #ffffff;
             color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 13px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+            font-size: 13.5px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42);
             z-index: 2;
         }
         @keyframes profilePulse {
             0%   { transform: scale(0.85); opacity: 0.42; }
-            70%  { transform: scale(1.45); opacity: 0; }
-            100% { transform: scale(1.45); opacity: 0; }
+            70%  { transform: scale(1.48); opacity: 0; }
+            100% { transform: scale(1.48); opacity: 0; }
         }
 
         /* Özel Harita İkonları */
@@ -550,11 +573,11 @@
             box-shadow: 0 0 0 2.5px rgba(225, 29, 72, 0.5);
         }
 
-        /* Yöne Göre Dönen Navigasyon İkonu + Merkezde Sabit Profil İkonu */
+        /* Yöne Göre Dönen Navigasyon İkonu + Merkezde Sabit Siyah Profil İkonu */
         .nav-puck-wrap {
             position: relative;
-            width: 62px;
-            height: 62px;
+            width: 64px;
+            height: 64px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -563,24 +586,25 @@
         .nav-puck-rotator {
             position: absolute;
             inset: 0;
-            width: 62px;
-            height: 62px;
+            width: 64px;
+            height: 64px;
             transform-origin: 50% 50%;
             will-change: transform;
-            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.3));
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
         }
         .nav-puck-center {
             position: relative;
-            width: 28px;
-            height: 28px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
+            background: #18181b;
             border: 2.5px solid #ffffff;
             color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 12px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            font-size: 12.5px;
+            box-shadow: 0 3px 9px rgba(0, 0, 0, 0.45);
             z-index: 2;
         }
 
@@ -1022,12 +1046,12 @@
                 <button class="mobility-btn" onclick="setCondition('stroller', this)">
                     <i class="fa-solid fa-baby-carriage"></i>
                     <span>Pusetli / Hamile</span>
-                    <small>Merdiven ve >%13 eğim bariyeri</small>
+                    <small>Merdiven ve %13'ten dik yokuş kapalı</small>
                 </button>
                 <button class="mobility-btn" onclick="setCondition('cane', this)">
                     <i class="fa-solid fa-person-cane"></i>
                     <span>Baston / Yaşlı</span>
-                    <small>Merdiven ve >%10 eğim bariyeri</small>
+                    <small>Merdiven ve %10'dan dik yokuş kapalı</small>
                 </button>
                 <button class="mobility-btn" onclick="setCondition('blind', this)">
                     <i class="fa-solid fa-person-walking-with-cane"></i>
@@ -1082,9 +1106,9 @@
                 <span style="color:var(--text-muted);">Erişilen Ağ Ort. Eğimi</span>
                 <span class="telemetry-val" id="tele-avg-grade" style="color:var(--primary);">—</span>
             </div>
-            <div class="telemetry-row">
-                <span style="color:var(--text-muted);" id="tele-barrier-label">Aktif Kriter / Bariyer</span>
-                <span class="telemetry-val" id="tele-steps-status" style="color:var(--accent);">Engelsiz</span>
+            <div class="telemetry-row barrier-summary-row">
+                <span style="color:var(--text-muted);" id="tele-barrier-label">Yol Engelleri Özeti</span>
+                <div class="barrier-summary-val" id="tele-steps-status" style="color:var(--accent);">Engel yok — tüm sokaklar kullanıma açık</div>
             </div>
             <div class="telemetry-row">
                 <span style="color:var(--text-muted);">Tahmini Enerji (15 dk)</span>
@@ -1198,7 +1222,7 @@
         <div class="legend-item"><div class="legend-swatch" style="background:rgba(2,132,199,0.24); border-color:#0284c7;"></div><span>5–10 dk</span></div>
         <div class="legend-item"><div class="legend-swatch" style="background:rgba(79,70,229,0.22); border-color:#4f46e5;"></div><span>10–15+ dk</span></div>
         <div class="legend-item"><div class="legend-line" style="background:#9333ea;"></div><span>Kılavuz İz</span></div>
-        <div class="legend-item"><div class="legend-line" style="background:#e11d48;"></div><span>Bariyer (Üzerine gel)</span></div>
+        <div class="legend-item"><div class="legend-line" style="background:#e11d48;"></div><span>Engel (Üzerine gel)</span></div>
     </div>
 </div>
 
@@ -1239,13 +1263,13 @@
     })();
 
     /* =====================================================================
-       1. PROFİL İKONLARI, KATEGORİLER VE GERÇEK DONATI (POI) VERİ TABANI
+       1. PROFİL İKONLARI (HERKES İÇİN YÜKSEK KONTRASTLI SİYAH), KATEGORİLER & POI
        ===================================================================== */
     const profileMeta = {
         standard: { label: "Engelsiz / Serbest", icon: "fa-person-walking",           color: "#18181b" },
-        stroller: { label: "Pusetli / Hamile",   icon: "fa-baby-carriage",            color: "#0f766e" },
-        cane:     { label: "Baston / Yaşlı",     icon: "fa-person-cane",              color: "#d97706" },
-        blind:    { label: "Görme Engelli",      icon: "fa-person-walking-with-cane", color: "#7e22ce" }
+        stroller: { label: "Pusetli / Hamile",   icon: "fa-baby-carriage",            color: "#18181b" },
+        cane:     { label: "Baston / Yaşlı",     icon: "fa-person-cane",              color: "#18181b" },
+        blind:    { label: "Görme Engelli",      icon: "fa-person-walking-with-cane", color: "#18181b" }
     };
 
     const categories = {
@@ -1400,7 +1424,6 @@
     });
 
     L.control.zoom({ position: 'bottomleft' }).addTo(map);
-    // tolerance: 8 -> ince kırmızı bariyer çizgilerinin üzerine gelmeyi / tıklamayı kolaylaştırır
     const canvasRenderer = L.canvas({ padding: 0.5, tolerance: 8 });
 
     const esriTopo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
@@ -1477,7 +1500,7 @@
     });
 
     /* =====================================================================
-       5. YÖN / AÇI (BEARING) VE PROFİLE DUYARLI KONUM İKONLARI
+       5. YÖN / AÇI (BEARING) VE HER PROFİL İÇİN SİYAH KONUM İKONLARI
        ===================================================================== */
     function getBearing(lat1, lon1, lat2, lon2) {
         const toRad = Math.PI / 180;
@@ -1517,14 +1540,14 @@
             className: '',
             html: `
                 <div class="profile-pin-wrap">
-                    <div class="profile-pin-pulse" style="background:${meta.color};"></div>
-                    <div class="profile-pin-badge" style="background:${meta.color};">
+                    <div class="profile-pin-pulse"></div>
+                    <div class="profile-pin-badge">
                         <i class="fa-solid ${meta.icon}"></i>
                     </div>
                 </div>
             `,
-            iconSize: [38, 38],
-            iconAnchor: [19, 19]
+            iconSize: [40, 40],
+            iconAnchor: [20, 20]
         });
     }
 
@@ -1535,25 +1558,25 @@
         const html = `
             <div class="nav-puck-wrap">
                 <div class="nav-puck-rotator" style="transform: rotate(${bearingDeg.toFixed(1)}deg);">
-                    <svg viewBox="0 0 64 64" width="62" height="62" xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <linearGradient id="fovCone" x1="0" y1="1" x2="0" y2="0">
-                                <stop offset="0%" stop-color="${meta.color}" stop-opacity="0.58"/>
-                                <stop offset="100%" stop-color="${meta.color}" stop-opacity="0"/>
+                                <stop offset="0%" stop-color="#18181b" stop-opacity="0.52"/>
+                                <stop offset="100%" stop-color="#18181b" stop-opacity="0"/>
                             </linearGradient>
                         </defs>
                         <path d="M32 32 L13 4 A30 30 0 0 1 51 4 Z" fill="url(#fovCone)"/>
-                        <path d="M32 10 L37 19 L27 19 Z" fill="${meta.color}" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+                        <path d="M32 9 L37.5 19 L26.5 19 Z" fill="#18181b" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
                     </svg>
                 </div>
-                <div class="nav-puck-center" style="background:${meta.color};">
+                <div class="nav-puck-center">
                     <i class="fa-solid ${meta.icon}"></i>
                 </div>
             </div>
         `;
 
         if (!navMarker) {
-            const icon = L.divIcon({ className: '', html, iconSize: [62, 62], iconAnchor: [31, 31] });
+            const icon = L.divIcon({ className: '', html, iconSize: [64, 64], iconAnchor: [32, 32] });
             navMarker = L.marker([lat, lon], { icon, zIndexOffset: 1000 }).addTo(map);
         } else {
             navMarker.setLatLng([lat, lon]);
@@ -1642,7 +1665,7 @@
     }
 
     /* =====================================================================
-       7. PROFİL BAZLI GEÇİŞ & DETAYLI ENGEL SEBEBİ MODELİ (TSE 9111 / ADA)
+       7. PROFİL BAZLI GEÇİŞ & SADE DİLLİ ENGEL SEBEBİ MODELİ (TSE 9111 / ADA)
        ===================================================================== */
     function getEdgeBarrierInfo(edge) {
         const len = Math.round(edge[2]);
@@ -1657,9 +1680,9 @@
                 return {
                     type: 'both',
                     icon: 'fa-stairs',
-                    title: 'Merdiven & Yüksek Eğim',
-                    shortLabel: 'Merdiven + Eğim',
-                    detail: `Merdivenli sokak ve %${gradePct} dik eğim (Puset sınırı: %13)`,
+                    title: 'Merdivenli ve Çok Dik Yol',
+                    shortLabel: 'Merdiven + Dik Yokuş',
+                    detail: `Merdiven var ve eğim %${gradePct} (puset/hamile için %13'ten fazla eğim geçilemez)`,
                     gradePct, len
                 };
             }
@@ -1667,9 +1690,9 @@
                 return {
                     type: 'steps',
                     icon: 'fa-stairs',
-                    title: 'Merdiven Bariyeri',
-                    shortLabel: 'Merdiven',
-                    detail: `Pusetli/Hamile için merdiven geçişi kapalı (Eğim: %${gradePct})`,
+                    title: 'Merdivenli Yol (Geçilemez)',
+                    shortLabel: 'Merdivenli Yol',
+                    detail: `Pusetli ve hamile bireyler bu merdivenli sokaktan geçemez (Eğim: %${gradePct})`,
                     gradePct, len
                 };
             }
@@ -1677,9 +1700,9 @@
                 return {
                     type: 'slope',
                     icon: 'fa-mountain',
-                    title: 'Yüksek Eğim Bariyeri',
-                    shortLabel: `Yüksek Eğim (%${gradePct})`,
-                    detail: `%${gradePct} dik yokuş — Pusetli/Hamile üst sınırı (%13) aşıldı`,
+                    title: `Çok Dik Yokuş (%${gradePct})`,
+                    shortLabel: `Eğim %13'ten Fazla`,
+                    detail: `Bu yolun eğimi %${gradePct} — pusetli/hamile için güvenli sınır (%13) aşılıyor`,
                     gradePct, len
                 };
             }
@@ -1689,9 +1712,9 @@
                 return {
                     type: 'both',
                     icon: 'fa-stairs',
-                    title: 'Merdiven & Yüksek Eğim',
-                    shortLabel: 'Merdiven + Eğim',
-                    detail: `Merdivenli sokak ve %${gradePct} dik eğim (Baston/Yaşlı sınırı: %10)`,
+                    title: 'Merdivenli ve Çok Dik Yol',
+                    shortLabel: 'Merdiven + Dik Yokuş',
+                    detail: `Merdiven var ve eğim %${gradePct} (bastonlu/yaşlı için %10'dan fazla eğim geçilemez)`,
                     gradePct, len
                 };
             }
@@ -1699,9 +1722,9 @@
                 return {
                     type: 'steps',
                     icon: 'fa-stairs',
-                    title: 'Merdiven Bariyeri',
-                    shortLabel: 'Merdiven',
-                    detail: `Baston/Yaşlı profili için merdiven geçişi kapalı (Eğim: %${gradePct})`,
+                    title: 'Merdivenli Yol (Geçilemez)',
+                    shortLabel: 'Merdivenli Yol',
+                    detail: `Bastonlu ve yaşlı bireyler için merdiven geçişi güvenli değil (Eğim: %${gradePct})`,
                     gradePct, len
                 };
             }
@@ -1709,9 +1732,9 @@
                 return {
                     type: 'slope',
                     icon: 'fa-mountain',
-                    title: 'Yüksek Eğim Bariyeri',
-                    shortLabel: `Yüksek Eğim (%${gradePct})`,
-                    detail: `%${gradePct} dik yokuş — Baston/Yaşlı üst sınırı (%10) aşıldı`,
+                    title: `Çok Dik Yokuş (%${gradePct})`,
+                    shortLabel: `Eğim %10'dan Fazla`,
+                    detail: `Bu yolun eğimi %${gradePct} — bastonlu/yaşlı için güvenli sınır (%10) aşılıyor`,
                     gradePct, len
                 };
             }
@@ -1720,9 +1743,9 @@
                 return {
                     type: 'blind_steps',
                     icon: 'fa-stairs',
-                    title: 'Kılavuz İzsiz Merdiven',
-                    shortLabel: 'İzsiz Merdiven',
-                    detail: `Kılavuz izi (tactile) olmayan merdiven — Görme engelli güvenlik bariyeri (Eğim: %${gradePct})`,
+                    title: 'Görme Engelli Yolunda Engel (Kılavuz İzsiz Merdiven)',
+                    shortLabel: 'Kılavuz İzsiz Merdiven',
+                    detail: `Kılavuz izi (hissedilebilir yüzey) bulunmayan merdiven — tek başına geçiş riskli (Eğim: %${gradePct})`,
                     gradePct, len
                 };
             }
@@ -1734,7 +1757,6 @@
         return getEdgeBarrierInfo(edge) === null;
     }
 
-    // Bariyer nedeniyle erişilemeyen bir POI'nin neden kapalı olduğunu en yakın sokaklardan tespit et
     function getPoiBlockedReason(graph, coords) {
         const nodes = graph.nodes;
         const adj = graph.adj;
@@ -1759,12 +1781,13 @@
             else if (info.type === 'blind_steps') hasBlindSteps = true;
         }
 
-        if (hasBlindSteps) return { short: 'İzsiz Merdiven', full: 'Kılavuz İzsiz Merdiven Bariyeri' };
-        if (hasSteps && hasSlope) return { short: 'Merdiven + Eğim', full: `Merdiven ve Yüksek Eğim Bariyeri (%${maxG.toFixed(1)})` };
-        if (hasSteps) return { short: 'Merdiven Engeli', full: 'Merdiven Bariyeri (Geçiş Kapalı)' };
-        if (hasSlope) return { short: `Dik Eğim (%${maxG.toFixed(0)})`, full: `Yüksek Eğim Bariyeri (%${maxG.toFixed(1)})` };
-        if (mobilityCondition === 'blind') return { short: 'İzsiz Merdiven', full: 'Kılavuz İzsiz Merdiven Bariyeri' };
-        return { short: 'Merdiven / Eğim', full: 'Merdiven veya Yüksek Eğim Bariyeri' };
+        const limitTxt = mobilityCondition === 'cane' ? '%10' : '%13';
+        if (hasBlindSteps) return { short: 'Kılavuz izsiz merdiven', full: 'Görme engelli yolunda engel: Kılavuz izi olmayan merdiven' };
+        if (hasSteps && hasSlope) return { short: 'Merdiven + dik yokuş', full: `Merdivenli ve eğimi ${limitTxt}'ten fazla dik yol (%${maxG.toFixed(1)})` };
+        if (hasSteps) return { short: 'Merdivenli yol', full: 'Merdivenli sokak nedeniyle geçiş kapalı' };
+        if (hasSlope) return { short: `Eğim ${limitTxt}'ten fazla`, full: `Çok dik yokuş (%${maxG.toFixed(1)} — ${limitTxt} sınırından fazla)` };
+        if (mobilityCondition === 'blind') return { short: 'Görme engelli engeli', full: 'Görme engelli yolunda kılavuz izsiz merdiven engeli' };
+        return { short: 'Merdiven / dik yokuş', full: `Merdiven veya eğimi ${limitTxt}'ten fazla dik yokuş engeli` };
     }
 
     function calculatePhysiology() {
@@ -1946,7 +1969,7 @@
         const limitSec = targetMinutes * 60;
         const meta = profileMeta[mobilityCondition] || profileMeta.standard;
 
-        // Profile göre değişen başlangıç konum ikonu
+        // Her profil için siyah yüksek kontrastlı konum ikonu
         const startCoord = [nodes[currentStartNode][0], nodes[currentStartNode][1]];
         if (homeMarker) map.removeLayer(homeMarker);
         homeMarker = L.marker(startCoord, {
@@ -1954,7 +1977,7 @@
             zIndexOffset: 600
         }).addTo(map).bindPopup(`
             <div style="font-family:var(--font-sans);">
-                <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:${meta.color};">${meta.label}</div>
+                <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:var(--primary);">${meta.label}</div>
                 <strong style="color:var(--text-main);">Analiz Başlangıç Konumu</strong><br>
                 <span style="font-size:11px; color:var(--text-muted);">Rakım: ${nodes[currentStartNode][2].toFixed(1)} m</span><br>
                 <span style="font-size:11px; color:var(--primary);">Değiştirmek için haritada başka yere tıklayın.</span>
@@ -2055,7 +2078,7 @@
             }).addTo(tactileLayer);
         }
 
-        // 5. Etkileşimli Bariyer Segmentleri (Üzerine gelince / tıklayınca engel sebebi)
+        // 5. Etkileşimli Bariyer Segmentleri (Sade ve anlaşılır engel açıklamaları)
         barrierItems.forEach(({ seg, info }) => {
             const line = L.polyline(seg, {
                 renderer: canvasRenderer,
@@ -2084,47 +2107,52 @@
             });
 
             line.bindPopup(`
-                <div style="font-family:var(--font-sans); min-width:190px;">
+                <div style="font-family:var(--font-sans); min-width:205px;">
                     <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:var(--danger); display:flex; align-items:center; gap:5px;">
-                        <i class="fa-solid ${info.icon}"></i> ERİŞİM BARİYERİ
+                        <i class="fa-solid ${info.icon}"></i> GEÇİLEMEYEN YOL ENGELİ
                     </div>
                     <strong style="font-size:13px; color:var(--text-main); display:block; margin-top:2px;">${info.title}</strong>
-                    <div style="font-size:11px; color:var(--text-muted); margin-top:4px; line-height:1.4;">
+                    <div style="font-size:11px; color:var(--text-muted); margin-top:4px; line-height:1.45;">
                         ${info.detail}<br>
-                        Segment Uzunluğu: <b style="color:var(--text-main);">${info.len} m</b>
+                        Yol Uzunluğu: <b style="color:var(--text-main);">${info.len} m</b>
                     </div>
                 </div>
             `);
 
-            // Bariyere tıklayınca haritanın başlangıç noktası değişmesin
             line.on('click', (ev) => {
                 L.DomEvent.stopPropagation(ev);
                 line.openPopup(ev.latlng);
             });
         });
 
-        // Telemetri Güncelleme (Sebep kırılımlı)
+        // Telemetri Güncelleme — Herkesin anlayacağı sade açıklamalar
         const avgGradePct = totalReachableMeters > 0 ? ((gradeWeightedSum / totalReachableMeters) * 100).toFixed(1) : '0.0';
         document.getElementById('tele-avg-grade').innerText = `%${avgGradePct}`;
         document.getElementById('stat-street-km').innerText = `${(totalReachableMeters / 1000).toFixed(1)} km`;
 
         const stepsStatusEl = document.getElementById('tele-steps-status');
         const barrierLabelEl = document.getElementById('tele-barrier-label');
+
         if (mobilityCondition === 'blind') {
             const tacPct = totalReachableMeters > 0 ? ((tactileReachableMeters / totalReachableMeters) * 100).toFixed(1) : '0.0';
-            barrierLabelEl.innerText = "Kılavuz İz / Bariyer";
-            stepsStatusEl.innerText = `%${tacPct} İz • ${barrierCounts.blind_steps} İzsiz Mrd.`;
+            barrierLabelEl.innerText = "Görme Engelli Yol & Engel Durumu";
+            stepsStatusEl.innerHTML = `%${tacPct} kılavuz izli güvenli yol<br>${barrierCounts.blind_steps} kılavuz izi olmayan merdiven (engel)`;
             stepsStatusEl.style.color = "var(--tactile)";
-        } else if (mobilityCondition === 'stroller' || mobilityCondition === 'cane') {
-            const limitLabel = mobilityCondition === 'stroller' ? '%13' : '%10';
+        } else if (mobilityCondition === 'stroller') {
             const totalSteps = barrierCounts.steps + barrierCounts.both;
             const totalSlope = barrierCounts.slope + barrierCounts.both;
-            barrierLabelEl.innerText = `Engeller (Mrd. / >${limitLabel})`;
-            stepsStatusEl.innerText = `${totalSteps} Merdiven • ${totalSlope} Dik Eğim`;
+            barrierLabelEl.innerText = "Pusetli / Hamile İçin Kapalı Yollar";
+            stepsStatusEl.innerHTML = `${totalSteps} merdivenli sokak geçilemiyor<br>${totalSlope} çok dik yokuş (eğim %13'ten fazla)`;
+            stepsStatusEl.style.color = "var(--danger)";
+        } else if (mobilityCondition === 'cane') {
+            const totalSteps = barrierCounts.steps + barrierCounts.both;
+            const totalSlope = barrierCounts.slope + barrierCounts.both;
+            barrierLabelEl.innerText = "Baston / Yaşlı İçin Kapalı Yollar";
+            stepsStatusEl.innerHTML = `${totalSteps} merdivenli sokak geçilemiyor<br>${totalSlope} çok dik yokuş (eğim %10'dan fazla)`;
             stepsStatusEl.style.color = "var(--danger)";
         } else {
-            barrierLabelEl.innerText = "Aktif Bariyer Durumu";
-            stepsStatusEl.innerText = "Tüm Yollar Açık";
+            barrierLabelEl.innerText = "Yol Engelleri Özeti";
+            stepsStatusEl.innerText = "Engel yok — merdiven ve tüm yokuşlar kullanıma açık";
             stepsStatusEl.style.color = "var(--accent)";
         }
 
@@ -2197,7 +2225,7 @@
             if (onlyReachable && status !== 'accessible') return;
 
             const minsText = hasRoute ? `${Math.max(1, Math.round(timeSec / 60))} dk` : 'Kapalı';
-            const distText = hasRoute ? `${Math.round(meters)} m` : (blockedReason ? blockedReason.short : 'Bariyer');
+            const distText = hasRoute ? `${Math.round(meters)} m` : (blockedReason ? blockedReason.short : 'Engelli');
 
             const iconClass = status === 'accessible' ? '' : status;
             const divIcon = L.divIcon({
@@ -2215,14 +2243,14 @@
             } else if (status === 'limited') {
                 statusLine = `<span style="color:var(--tactile); font-weight:700;">⚠️ Kılavuz İz / Sesli Erişim Eksik (Refakatçi Gerekli)</span>`;
             } else if (status === 'blocked') {
-                statusLine = `<span style="color:var(--danger); font-weight:700;">⛔ ${blockedReason ? blockedReason.full : 'Bariyer Engeli'}</span>`;
+                statusLine = `<span style="color:var(--danger); font-weight:700;">⛔ ${blockedReason ? blockedReason.full : 'Yol Engeli'}</span>`;
             } else {
                 statusLine = `<span style="color:var(--warning); font-weight:700;">❌ Süre Dışı (${minsText} • ${distText})</span>`;
             }
 
             const marker = L.marker(poi.coords, { icon: divIcon }).addTo(poiLayer);
             marker.bindPopup(`
-                <div style="font-family:var(--font-sans); min-width:205px;">
+                <div style="font-family:var(--font-sans); min-width:210px;">
                     <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:${catCfg.color};">${catCfg.label}</div>
                     <strong style="font-size:13px; color:var(--text-main);">${poi.name}</strong>
                     <div style="font-size:11px; color:var(--text-muted); margin:3px 0 6px;">
@@ -2242,9 +2270,9 @@
             card.className = `poi-card ${selectedPoiName === poi.name ? 'selected' : ''}`;
 
             let shortStatus = 'Erişilebilir', shortColor = 'var(--accent)';
-            if (status === 'limited') { shortStatus = 'Kılavuz İz Yok'; shortColor = 'var(--tactile)'; }
-            else if (status === 'blocked') { shortStatus = blockedReason ? blockedReason.short : 'Bariyer Engeli'; shortColor = 'var(--danger)'; }
-            else if (status === 'outside') { shortStatus = 'Menzil Dışı'; shortColor = 'var(--text-muted)'; }
+            if (status === 'limited') { shortStatus = 'Kılavuz iz eksik'; shortColor = 'var(--tactile)'; }
+            else if (status === 'blocked') { shortStatus = blockedReason ? blockedReason.short : 'Yol engeli'; shortColor = 'var(--danger)'; }
+            else if (status === 'outside') { shortStatus = 'Süre dışında'; shortColor = 'var(--text-muted)'; }
 
             card.innerHTML = `
                 <div class="poi-left">
@@ -2256,13 +2284,13 @@
                         <div class="poi-meta">
                             <span style="color:${shortColor}; font-weight:600;">${shortStatus}</span>
                             <span style="color:var(--border-strong);">•</span>
-                            <span style="color:var(--text-muted);">${hasRoute ? `+${Math.round(climb)}m ↑` : 'Ulaşım Kesik'}</span>
+                            <span style="color:var(--text-muted);">${hasRoute ? `+${Math.round(climb)}m ↑` : 'Ulaşım yok'}</span>
                         </div>
                     </div>
                 </div>
                 <div class="poi-right">
                     <div class="poi-time" style="color:${status === 'accessible' ? 'var(--primary)' : (status === 'limited' ? 'var(--tactile)' : (status === 'blocked' ? 'var(--danger)' : 'var(--text-muted)'))}">${minsText}</div>
-                    <div class="poi-dist">${hasRoute ? distText : 'Bariyer'}</div>
+                    <div class="poi-dist">${hasRoute ? distText : 'Engel'}</div>
                 </div>
             `;
             card.onclick = () => {
